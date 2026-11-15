@@ -102,8 +102,10 @@ Each use case uses the same structure so the test cases can map onto it field-by
 - **5a — no photo:** the citizen submits without a photo. This is valid; the report
   is stored without an image. *(The photo is explicitly optional.)*
 - **7a — submission fails (no connection / server error):** the system informs the
-  citizen the report could not be sent and the data is kept so they can retry; nothing
-  is stored on the server.
+  citizen the report could not be sent. The form keeps the values the citizen already
+  entered (in memory) so they can press submit again without re-typing; nothing is
+  stored on the server. *(This is a simple "don't discard the input on error" — not an
+  offline queue or automatic resend, and it does not survive the app being closed.)*
 
 **Postcondition**
 A new report exists in the system, visible to staff via UC-2, with category,

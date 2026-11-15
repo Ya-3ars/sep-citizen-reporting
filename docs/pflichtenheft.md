@@ -72,16 +72,24 @@ use cases and not planned for this iteration unless core work finishes early.
 
 ## 5. Non-functional requirements
 
-| ID | Requirement | Category | Priority | Rationale / source |
-|----|-------------|----------|----------|--------------------|
-| **NFR-01** | Data is held in a **persistent, real database** (PostgreSQL via Supabase), not an in-memory store. | Reliability / data | Core | Explicit Melcher requirement; citizen reports must survive restarts and be shared across clients. |
-| **NFR-02** | Citizen and staff clients communicate with the backend over a documented **REST/HTTP API** returning JSON. | Interoperability | Core | Two heterogeneous clients (Android + web) must share one backend. See architecture / Schnittstellen. |
-| **NFR-03** | The citizen submit flow is **usable on a phone, outdoors, one-handed**, and requires no account. | Usability | Core | Persona Markus; Melcher stressed Bedienerfreundlichkeit + a graphically appealing UI. |
-| **NFR-04** | The staff dashboard is a **wide-screen web UI** suited to processing many reports. | Usability | Core | Persona Sabine; matches the hybrid architecture decision. |
-| **NFR-05** | The system is implemented in **Java (backend + Android) and JavaScript/TypeScript (web)**; mobile client is **Android**. | Constraint | Core | Mandatory language/platform constraint from the brief. |
-| **NFR-06** | Map data and rendering use **OpenStreetMap** (Leaflet on web, OSMDroid on Android). | Constraint / tech | Core | Recommended by the brief; map is core functionality. |
-| **NFR-07** | Every action gives the user clear **feedback** (success confirmation or a specific error message). | Usability | Core | Required by the use cases' exception flows and the test cases; Melcher wants feedback described. |
-| **NFR-08** | Invalid input is **rejected with a specific message** and never silently stored. | Robustness | Core | Derived from UC-1/UC-3 exception flows. |
+Unlike functional requirements, NFRs are cross-cutting (they constrain *all* use
+cases), so most are **not** verified by a single `input → expected result` test case.
+Each therefore carries a **verification method**: *Inspection* (static check of
+code/config/stack — the Softwareinspektion half of V&V), *Integration test*, or
+*UAT / Oberflächentest* (manual walkthrough against the personas). Two of them
+(NFR-07, NFR-08) are the generalised rule behind functional test cases that already
+exist, so they are verified by those TCs.
+
+| ID | Requirement | Category | Priority | Verification method | Rationale / source |
+|----|-------------|----------|----------|---------------------|--------------------|
+| **NFR-01** | Data is held in a **persistent, real database** (PostgreSQL via Supabase), not an in-memory store. | Reliability / data | Core | Inspection (config) + integration test: write then read back via a separate connection | Explicit Melcher requirement; reports must survive restarts and be shared across clients. |
+| **NFR-02** | Citizen and staff clients communicate with the backend over a documented **REST/HTTP API** returning JSON. | Interoperability | Core | Inspection (API docs) + system level: both clients consume the same API | Two heterogeneous clients (Android + web) share one backend. See Schnittstellen. |
+| **NFR-03** | The citizen submit flow is **usable on a phone, outdoors, one-handed**, and requires no account. | Usability | Core | UAT / Oberflächentest against persona Markus | Persona Markus; Melcher stressed Bedienerfreundlichkeit + appealing UI. |
+| **NFR-04** | The staff dashboard is a **wide-screen web UI** suited to processing many reports. | Usability | Core | UAT / Oberflächentest against persona Sabine | Persona Sabine; matches the hybrid architecture decision. |
+| **NFR-05** | The system is implemented in **Java (backend + Android) and JavaScript/TypeScript (web)**; mobile client is **Android**. | Constraint | Core | Inspection (codebase / build files) | Mandatory language/platform constraint from the brief. |
+| **NFR-06** | Map data and rendering use **OpenStreetMap** (Leaflet on web, OSMDroid on Android). | Constraint / tech | Core | Inspection (dependencies) + UAT: map renders and is interactive | Recommended by the brief; map is core functionality. |
+| **NFR-07** | Every action gives the user clear **feedback** (success confirmation or a specific error message). | Usability | Core | Covered by functional test cases TC-1.1, TC-1.3–1.5, TC-3.1–3.2, TC-4.1 (+ UAT) | Generalises the use cases' feedback flows; Melcher wants feedback described. |
+| **NFR-08** | Invalid input is **rejected with a specific message** and never silently stored. | Robustness | Core | Covered by functional test cases TC-1.3, TC-1.4, TC-3.2 | Generalises the UC-1/UC-3 exception flows. |
 
 ## 6. Traceability summary
 

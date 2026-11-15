@@ -30,7 +30,7 @@ flows from that use case.
 | TC-1.2 | App open, backend reachable | Category = pollution, description = "Overflowing bin", location tapped, **no photo** | Submit the report | Report is stored **without** a photo (photo is optional). Citizen sees the same success confirmation. |
 | TC-1.3 | App open | Description + category set, **no location** | Attempt to submit | Submission is rejected; **citizen sees a message that a location is required.** Nothing is stored. |
 | TC-1.4 | App open | Category + location set, **empty description** | Attempt to submit | Submission is rejected; **citizen sees a prompt to enter a description.** Nothing is stored. |
-| TC-1.5 | App open, **backend unreachable** (no connection) | Otherwise valid report | Submit the report | **Citizen sees a message that the report could not be sent**; the entered data is preserved for retry. Nothing is stored on the server. |
+| TC-1.5 | App open, **backend unreachable** (no connection) | Otherwise valid report | Submit the report | **Citizen sees a message that the report could not be sent.** The form still holds the entered values (in memory) so the citizen can press submit again without re-typing. Nothing is stored on the server. |
 
 ## UC-2 — View all reports
 
