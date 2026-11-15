@@ -35,21 +35,15 @@ it cannot silently return.
 
 ## 3. Test cases (derived from use-cases)
 
-> **TODO — pending use-cases.** The formal test cases will be written
-> here once the UML use-case diagram is defined, since each test case is derived
-> directly from a use-case. The required format for every case is:
-> **ID · Vorbedingung (precondition) · Eingabedaten (input) · Aktion (action) · erwartetes Ergebnis (expected result).**
->
-> Example of the intended format (to be expanded from the real use-cases):
->
-> | ID | Precondition | Input | Action | Expected result |
-> |----|--------------|-------|--------|-----------------|
-> | TC-01 | app running | valid title, description, lat/long | POST /api/reports | HTTP 201; report saved; status = OPEN; created_at set |
-> | TC-02 | app running | latitude missing | POST /api/reports | HTTP 400; validation error; nothing saved |
-> | TC-03 | 1 report exists | that report's id | DELETE /api/reports/{id} | HTTP 204; report and its photos removed |
->
-> Target: at least one test case per use-case, including the main (happy) path and
-> the key error/edge cases.
+The formal test cases live in **[`test-cases.md`](test-cases.md)**. Each is derived
+directly from a use case (`use-cases.md`) and uses the format
+**ID · Vorbedingung (precondition) · Eingabedaten (input) · Aktion (action) ·
+erwartetes Ergebnis (expected result)**, with the expected result describing the
+system's user-visible feedback (per Melcher: tests described in text incl.
+*Rückmeldungen*).
+
+There is at least one case per use case, covering the main (happy) path and the key
+error/edge cases, and a mapping of each behaviour onto the four test levels below.
 
 ## 4. Test data
 
