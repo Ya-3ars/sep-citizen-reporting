@@ -34,6 +34,7 @@ public class MainActivity extends AppCompatActivity {
     private final ActivityResultLauncher<android.net.Uri> camera=registerForActivityResult(new ActivityResultContracts.TakePicture(),success -> {
         String path=model.text("camera");
         if(success && !path.isEmpty()) model.preparePhoto(android.net.Uri.fromFile(new File(path)));
+        else if(!path.isEmpty()) { new File(path).delete(); model.state.remove("camera"); }
     });
     private MapView map;
     private Marker marker;
@@ -83,7 +84,9 @@ public class MainActivity extends AppCompatActivity {
             if(ContextCompat.checkSelfPermission(this,Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED) locate();
             else permission.launch(new String[]{Manifest.permission.ACCESS_COARSE_LOCATION,Manifest.permission.ACCESS_FINE_LOCATION});
         });
-        setupForm(); renderPosition();
+        setupForm();
+        for(int id:new int[]{R.id.description_error,R.id.location_feedback,R.id.tile_feedback}) hideWhenEmpty(findViewById(id));
+        renderPosition();
     }
     private void locate() {
         if(model.locked() || model.busy()) return;
@@ -106,16 +109,28 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    private void hideWhenEmpty(TextView view) {
+        view.setVisibility(view.length()==0 ? android.view.View.GONE : android.view.View.VISIBLE);
+        view.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s,int start,int count,int after) {}
+            public void onTextChanged(CharSequence s,int start,int before,int count) { view.setVisibility(s.length()==0 ? android.view.View.GONE : android.view.View.VISIBLE); }
+            public void afterTextChanged(android.text.Editable value) {}
+        });
+    }
     private void setupForm() {
         description=findViewById(R.id.description); category=findViewById(R.id.category);
         description.setText(model.text("description")); category.setSelection(model.category());
         description.addTextChangedListener(new android.text.TextWatcher() {
             public void beforeTextChanged(CharSequence s,int start,int count,int after) {}
-            public void onTextChanged(CharSequence s,int start,int before,int count) { if(!rendering && !model.locked()) model.state.set("description",s.toString()); }
+            public void onTextChanged(CharSequence s,int start,int before,int count) { if(!rendering && !model.locked()) {
+                model.state.set("description",s.toString()); model.draftChanged();
+                TextView error=findViewById(R.id.description_error);
+                if(error.length()>0) error.setText(SubmissionRules.descriptionError(s.toString()));
+            } }
             public void afterTextChanged(android.text.Editable e) {}
         });
         category.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
-            public void onItemSelected(android.widget.AdapterView<?> parent,android.view.View view,int position,long id) { if(!rendering && !model.locked()) model.state.set("category",position); }
+            public void onItemSelected(android.widget.AdapterView<?> parent,android.view.View view,int position,long id) { if(!rendering && !model.locked() && model.category()!=position) { model.state.set("category",position); model.draftChanged(); } }
             public void onNothingSelected(android.widget.AdapterView<?> parent) {}
         });
         findViewById(R.id.pick_photo).setOnClickListener(v -> picker.launch("image/*"));
@@ -133,7 +148,7 @@ public class MainActivity extends AppCompatActivity {
             String error=model.locked() ? null : model.validate();
             ((TextView)findViewById(R.id.description_error)).setText(SubmissionRules.descriptionError(model.text("description")));
             if(error!=null) {
-                model.message(error);
+                model.error(error);
                 android.view.View invalid=model.category()==0 ? category : SubmissionRules.descriptionError(model.text("description"))!=null ? description : map;
                 invalid.requestFocus(); invalid.getParent().requestChildFocus(invalid,invalid);
             } else model.submit();
@@ -154,6 +169,8 @@ public class MainActivity extends AppCompatActivity {
         submit.setText(model.busy() ? "Bitte warten …" : model.locked() ? "Erneut versuchen" : getString(R.string.submit));
         findViewById(R.id.new_report).setVisibility(model.locked() && !model.busy() ? android.view.View.VISIBLE : android.view.View.GONE);
         TextView feedback=findViewById(R.id.feedback); feedback.setText(model.text("message"));
+        feedback.setTextColor(ContextCompat.getColor(this,Boolean.TRUE.equals(model.state.get("error")) ? R.color.error : R.color.ink));
+        feedback.setVisibility(model.text("message").isEmpty() ? android.view.View.GONE : android.view.View.VISIBLE);
         String path=model.text("photo"); android.widget.ImageView preview=findViewById(R.id.preview);
         if(!previewPath.equals(path)) { preview.setImageURI(path.isEmpty() ? null : android.net.Uri.fromFile(new File(path))); previewPath=path; }
         preview.setVisibility(path.isEmpty() ? android.view.View.GONE : android.view.View.VISIBLE);

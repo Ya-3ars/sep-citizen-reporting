@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-06T21:46:10+0100",
+  "revision": "e49fab278e6edfdf8732c099f9a746009023324d",
+  "backendRestart": "all fields/IDs/photo hashes match",
+  "databaseOutage": 503,
+  "databaseRestart": "all fields/IDs/photo hashes match",
+  "backupRestore": {
+    "reports": 484,
+    "photoHashes": {
+      "52": "6b1048f8a6d40bac0b2954c18fefa40c4ea7a96120fc2e54b7317c0e43c2bbec",
+      "51": "6b1048f8a6d40bac0b2954c18fefa40c4ea7a96120fc2e54b7317c0e43c2bbec"
+    },
+    "dumpBytes": 156160,
+    "comparison": "all fields and image hashes match in a separate restored database"
+  }
+}

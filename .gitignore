@@ -13,3 +13,7 @@ platform-comparison.backup2.html
 
 # IDE
 .idea/
+
+# Local demo runtime and user backups
+.run/
+cityreports-backup*.sql

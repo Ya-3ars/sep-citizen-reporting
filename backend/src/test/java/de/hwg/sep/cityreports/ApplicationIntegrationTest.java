@@ -244,4 +244,19 @@ class ApplicationIntegrationTest {
             } finally { st.execute("DROP TRIGGER fail_delete ON photo"); st.execute("DROP FUNCTION fail_delete()"); }
         }
     }
+
+    @Test void failingStaffUpdatePreservesStoredFieldsAndVersion() throws Exception {
+        var r=reports.saveAndFlush(report());
+        try (var c=DatabaseTestSupport.connection(); var st=c.createStatement()) {
+            st.execute("SET search_path TO "+SCHEMA);
+            st.execute("CREATE FUNCTION fail_update() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'injected update failure'; END $$");
+            st.execute("CREATE TRIGGER fail_update BEFORE UPDATE ON report FOR EACH ROW EXECUTE FUNCTION fail_update()");
+            try {
+                update(r.getId(),0,"Not committed","POLLUTION","RESOLVED")
+                        .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isInternalServerError());
+                assertThat(service.get(r.getId()).description()).isEqualTo("Testmeldung");
+                assertThat(service.get(r.getId()).version()).isZero();
+            } finally { st.execute("DROP TRIGGER fail_update ON report"); st.execute("DROP FUNCTION fail_update()"); }
+        }
+    }
 }

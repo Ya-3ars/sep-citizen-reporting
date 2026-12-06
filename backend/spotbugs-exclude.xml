@@ -1,0 +1,7 @@
+<FindBugsFilter>
+    <!-- Spring intentionally injects shared container-managed collaborators. -->
+    <Match><Class name="de.hwg.sep.cityreports.controller.ReportController"/><Method name="&lt;init&gt;"/><Bug pattern="EI_EXPOSE_REP2"/></Match>
+    <Match><Class name="de.hwg.sep.cityreports.service.ReportService"/><Method name="&lt;init&gt;"/><Bug pattern="EI_EXPOSE_REP2"/></Match>
+    <!-- JPA entity associations retain identity within the persistence context. -->
+    <Match><Class name="de.hwg.sep.cityreports.entity.Photo"/><Method name="~(getReport|setReport)"/><Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/></Match>
+</FindBugsFilter>

@@ -20,6 +20,6 @@ public class Photo {
     public void setReport(Report value) { report = value; }
     public String getMimeType() { return mimeType; }
     public void setMimeType(String value) { mimeType = value; }
-    public byte[] getBytes() { return bytes; }
-    public void setBytes(byte[] value) { bytes = value; }
+    public byte[] getBytes() { return bytes == null ? null : bytes.clone(); }
+    public void setBytes(byte[] value) { bytes = value == null ? null : value.clone(); }
 }

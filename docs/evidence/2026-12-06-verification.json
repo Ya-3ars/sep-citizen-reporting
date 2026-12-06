@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-06",
+  "baseRevision": "e49fab2",
+  "state": "T07 working tree committed with this evidence",
+  "backendTests": 37,
+  "androidUnitTests": 5,
+  "androidDeviceTests": 9,
+  "webUnitComponentTests": 6,
+  "webBrowserScenarios": 2,
+  "backendCoverage": {
+    "INSTRUCTION": {
+      "covered": 1274,
+      "missed": 94
+    },
+    "BRANCH": {
+      "covered": 113,
+      "missed": 18
+    },
+    "LINE": {
+      "covered": 189,
+      "missed": 14
+    },
+    "COMPLEXITY": {
+      "covered": 132,
+      "missed": 26
+    },
+    "METHOD": {
+      "covered": 84,
+      "missed": 8
+    },
+    "CLASS": {
+      "covered": 18,
+      "missed": 0
+    }
+  },
+  "spotBugsMediumOrHigherFindings": 0,
+  "androidLintErrors": 0,
+  "humanUAT": "pending"
+}

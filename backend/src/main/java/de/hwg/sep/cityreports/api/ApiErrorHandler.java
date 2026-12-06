@@ -21,7 +21,9 @@ import java.util.Map;
 @RestControllerAdvice
 public class ApiErrorHandler {
     private static final Logger LOG = LoggerFactory.getLogger(ApiErrorHandler.class);
-    public record ErrorBody(String code, String message, Map<String,String> fieldErrors) {}
+    public record ErrorBody(String code, String message, Map<String,String> fieldErrors) {
+        public ErrorBody { fieldErrors = Map.copyOf(fieldErrors); }
+    }
     private ResponseEntity<ErrorBody> response(HttpStatus status, String code, String message, Map<String,String> fields) {
         return ResponseEntity.status(status).body(new ErrorBody(code,message,fields));
     }
@@ -57,6 +59,7 @@ public class ApiErrorHandler {
     }
     @ExceptionHandler(Exception.class)
     ResponseEntity<ErrorBody> unexpected(Exception e) {
+        if (DatabaseFailures.unavailable(e)) return unavailable(e);
         LOG.error("Unexpected API failure",e);
         return response(HttpStatus.INTERNAL_SERVER_ERROR,"INTERNAL_ERROR","Die Aktion konnte nicht bestätigt werden. Bitte versuchen Sie es erneut.",Map.of());
     }

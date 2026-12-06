@@ -53,3 +53,7 @@ whose name ends in `_test`; each suite uses a unique schema and cleans only its
 own schema. Override `TEST_DB_URL`, `TEST_DB_USER`, and `TEST_DB_PASSWORD` when
 needed. CI provisions PostgreSQL 16 and runs the same wrapper command. The test
 credentials default to the local Compose values.
+
+For combined startup, the emulator, seeded demo data and backup/recovery exercises,
+see [the demo guide](../docs/demo.md). Maven verify also runs JaCoCo coverage and
+SpotBugs; CI retains those reports alongside JUnit results.

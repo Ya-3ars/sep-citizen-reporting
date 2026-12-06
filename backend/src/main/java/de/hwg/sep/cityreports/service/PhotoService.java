@@ -13,7 +13,10 @@ import java.util.Locale;
 @Service
 public class PhotoService {
     public static final int MAX_BYTES = 5 * 1024 * 1024;
-    public record ValidatedPhoto(String mimeType, byte[] bytes) {}
+    public record ValidatedPhoto(String mimeType, byte[] bytes) {
+        public ValidatedPhoto { bytes = bytes.clone(); }
+        @Override public byte[] bytes() { return bytes.clone(); }
+    }
     public ValidatedPhoto validate(MultipartFile file) {
         if (file == null) return null;
         if (file.getSize() > MAX_BYTES) throw new ApiException(HttpStatus.PAYLOAD_TOO_LARGE,"PHOTO_TOO_LARGE","Das Foto darf höchstens 5 MiB groß sein.");

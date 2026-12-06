@@ -6,6 +6,7 @@
         <item name="android:textColor">@color/ink</item><item name="colorPrimary">@color/ink</item>
         <item name="colorSecondary">@color/ink</item><item name="colorError">@color/error</item>
         <item name="android:colorAccent">@color/ink</item>
+        <item name="shapeAppearanceMediumComponent">@style/SquareShape</item>
         <item name="buttonStyle">@style/QuietButton</item>
     </style>
     <style name="Theme.CityReports" parent="Base.Theme.CityReports" />
@@ -15,4 +16,5 @@
         <item name="android:minHeight">@dimen/control_height</item><item name="backgroundTint">@null</item><item name="android:textColor">@color/ink</item><item name="android:background">@drawable/control</item><item name="android:stateListAnimator">@null</item>
         <item name="android:paddingLeft">16dp</item><item name="android:paddingRight">16dp</item>
     </style>
+    <style name="SquareShape" parent="ShapeAppearance.MaterialComponents.MediumComponent"><item name="cornerSize">0dp</item></style>
 </resources>

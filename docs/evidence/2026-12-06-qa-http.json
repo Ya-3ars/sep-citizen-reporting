@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-06T20:46:13.307Z",
+  "node": "v26.5.0",
+  "base": "http://127.0.0.1:8081",
+  "seed": 42,
+  "checks": {
+    "fuzz": {
+      "cases": 100,
+      "valid": 50,
+      "invalid": 50,
+      "countsCorrect": true
+    },
+    "security": {
+      "sqlAndHtmlStoredLiterally": true,
+      "pathFilenameIgnored": true,
+      "mimeMismatch": 415,
+      "corruptImage": 400,
+      "httpByteLimit": 413,
+      "unknownFields": 400,
+      "invalidIds": 400
+    },
+    "lostResponse": {
+      "retryStatus": 200,
+      "id": 52,
+      "imageHash": "6b1048f8a6d40bac0b2954c18fefa40c4ea7a96120fc2e54b7317c0e43c2bbec"
+    },
+    "recoveryAfterLoad": 484
+  },
+  "load": [
+    {
+      "concurrency": 5,
+      "seconds": 30,
+      "requests": 885,
+      "created": 68,
+      "errors": 0,
+      "requestsPerSecond": 29.44077562759573,
+      "p50ms": 18.296290999998746,
+      "p95ms": 30.243709000000308,
+      "countCorrect": true
+    },
+    {
+      "concurrency": 10,
+      "seconds": 30,
+      "requests": 1750,
+      "created": 164,
+      "errors": 0,
+      "requestsPerSecond": 58.107727258217764,
+      "p50ms": 20.49949999999808,
+      "p95ms": 33.253249999994296,
+      "countCorrect": true
+    },
+    {
+      "concurrency": 20,
+      "seconds": 30,
+      "requests": 3683,
+      "created": 200,
+      "errors": 0,
+      "requestsPerSecond": 122.29332948698688,
+      "p50ms": 11.206291000009514,
+      "p95ms": 23.844582999998238,
+      "countCorrect": true
+    }
+  ],
+  "resources": {
+    "samples": 90,
+    "maxCpuPercent": 84.5,
+    "maxRssKiB": 309920,
+    "measurement": "ps process CPU percentage and resident memory sampled each second; CPU is OS-reported process average"
+  }
+}

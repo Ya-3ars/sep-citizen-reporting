@@ -1,6 +1,7 @@
 # Test Cases — City Reports
 
-Status — specification updated 2026-12-06. Owner Louis. Execution pending.
+Status — specification updated 2026-12-06. Planned owner Louis. Technical execution
+is recorded in test-results.md; human UAT is pending.
 There are 25 functional cases. QA-01–QA-10 in test-plan.md cover the wider methods.
 Issues #11 (test plan), #12 (use cases).
 

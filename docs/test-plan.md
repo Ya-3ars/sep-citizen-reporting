@@ -69,7 +69,7 @@ system under the team's control.
 
 Implement load/stress with a small Node script using built-in HTTP/fetch. Make
 concurrency, duration, seed, and summary reproducible. Cap creation at 200 synthetic
-reports per run. Collect results after each stage. Record CPU/memory observations
+reports per load stage (600 maximum over all three stages). Collect results after each stage. Record CPU/memory observations
 as dynamic-analysis evidence. Generated load targets the app API, leaving external
 tile services outside the experiment.
 

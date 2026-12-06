@@ -74,39 +74,35 @@ Code and actual test runs establish what has been implemented.
 
 **Implementation snapshot**
 
-Base revision was 0a3ad829e9344652544a3ab04a11d6dcd68b73f6 on local/GitHub main,
-committed 2026-11-15. GitHub returned only main and no pull requests during review.
+T01–T07 are implemented and technically verified on 2026-12-06. Spring Boot 3.3.5 /
+Java17 uses PostgreSQL16, Flyway migrations, JPA validation, DTOs, transactional
+BYTEA photos, stable creation UUIDs and optimistic versions. Existing database data
+is preserved; legacy file-photo rows require explicit import. No auth scaffold remains
+active. Unused legacy columns/tables may remain. The initial application DB was empty.
 
-T01 is implemented and verified. Backend uses Spring Boot 3.3.5 / Java 17,
-Maven wrapper 3.9.9, Flyway 10.10.0, JPA schema validation, and PostgreSQL 16.
-Report/Photo mappings include BYTEA, retry identity/hash, and optimistic version.
-Unused authentication classes/routes and Spring Security dependencies are removed.
-Legacy columns/account tables remain unmapped to preserve data. The V1 migration
-handles clean/empty scaffold databases, backfills report rows, and refuses legacy
-photo paths requiring explicit import. Six PostgreSQL tests passed, including
-migration preservation and repository round-trip/cascade/version/uniqueness.
-The application database was backed up to /private/tmp/sep-before-implementation.sql
-and successfully migrated at startup. Its report/photo/app_user tables are empty.
-T02 create/list/detail/photo routes are implemented; 29 backend tests pass.
-T03 versioned edits/deletion are implemented; all 33 backend tests pass.
+Android Java/XML supplies the full form, map/manual location, precise/approximate GPS
+with bounded fallback, camera/picker, prepared JPEGs and retained uncertain submissions.
+It uses minSdk24, compile/target37, AGP9.4.1, Gradle9.6.0, JDK25 (source compatibility11).
+The tested platform package is platforms;android-37.0, emulator Medium_Phone_API_37.0.
+The API base is http://127.0.0.1:8080; reapply adb reverse after emulator cold boot.
+OSMDroid is archived; API24 and physical devices remain unverified.
 
-Android has minSdk 24, compile/target SDK 37, AGP 9.4.1, Gradle 9.6.0, JDK 25 for
-Gradle, Java source compatibility 11, and a working map/GPS Activity with SavedStateHandle selection. Its base is
-http://127.0.0.1:8080. Re-run adb reverse tcp:8080 tcp:8080 after emulator cold boot.
-SDK location is ~/Library/Android/sdk. The installed AVD is Medium_Phone_API_37.0.
-The map probe app was removed. The emulator is running for product verification.
+React19/Vite8 provides the German staff register/detail, Leaflet, photos, category/
+description/status editing, stale-write recovery and confirmed deletion. The relative
+/api proxy keeps requests same-origin. UI follows the approved serif/monochrome style.
 
-Web has React 19.3.1, Vite 8.3.5 in the lockfile, oxlint, a fetch helper and initial
-loading/error/empty/table states. CRUD/detail/map screens are implemented with German feedback and conflict handling.
-Web lint/build and six component/unit tests pass; the Chrome/API lifecycle test passes.
+Verified: 37 backend tests plus SpotBugs/JaCoCo; five Android unit and nine device
+tests plus lint; six web unit/component tests, two real-browser scenarios, lint/build.
+Cross-client camera-photo/no-photo workflows and bounded fuzz/load/security/recovery
+exercises are recorded in test-results.md. Human usability/acceptance is still pending.
+No exhaustive path, accessibility certification or production-readiness claim is made.
 
-Maven is available through IntelliJ at /Applications/IntelliJ IDEA.app/Contents/
-plugins/maven/lib/maven3/bin/mvn, while the shell PATH lacks mvn. T01 adds a wrapper.
-Java 17, 21, and 25 are installed. Docker CLI and standalone docker-compose use
-Colima. Colima and the PostgreSQL 16.16 container are running after preparation.
-The named volume is sep-cityreports_postgres-data. Committed text/BYTEA survived
-a container restart. The temporary probe schema and backend process were cleaned
-up. Product persistence/backup tests remain in QA-05. See test-results.md.
+Use ../README.md and demo.md for reproducible startup/verification; scripts/dev.py
+starts the existing Compose volume, API and site without deleting data. Java17 is at
+/Users/I750121/Library/Java/JavaVirtualMachines/temurin-17.0.21/Contents/Home on this Mac.
+SDK: ~/Library/Android/sdk. Docker uses Colima and standalone docker-compose;
+volume sep-cityreports_postgres-data. Test databases/schemas are separate. Recovery
+checks compare all stored report fields and photo hashes after restart and restore.
 
 **GitHub and process**
 
@@ -114,19 +110,13 @@ Repository https://github.com/Ya-3ars/sep-citizen-reporting contains source/issu
 Project https://github.com/users/Ya-3ars/projects/1 adds Status and custom Owner to
 those issues. Existing gh login works with approved network access.
 
-At onboarding there were 37 items, with 12 Done, 2 In Progress, and 23 Todo.
-Closed design/scaffold cards represent delivered planning/setup. Requirements #14
-and QA #11 had documents but pending review/tooling/execution. The implementation
-plan maps T01–T09 to existing issues. Refresh live state when acting on a task.
-Preparation updated and verified 33 issue bodies and three titles. Issue/board
-statuses were left unchanged. Preparation and T01 are published. T01–T03 are verified; T04 map/GPS is verified on the API 37 emulator; T05 submission is implemented and verified; T06 staff dashboard is verified; next task is T07 integrated QA.
-Ensure preparation is checkpointed before feature edits. Each meaningful
-task includes report evidence, test results, and a current-state update. Add the
-component's repeatable local/CI checks as specified in implementation-plan.md.
-For a whole-app implementation request, continue through T01–T07 automatically
-with verified task checkpoints and feasible UI polish. The run contract defines
-the expected technical handoff. Prepare volunteer UAT materials; real sessions
-and final coursework review remain separate human activities. T01–T06 are complete; T07 is next. The backend/test GitHub cards are In Progress.
+Implementation milestones are committed on main and published to GitHub. The task
+board records verified delivery separately from human acceptance and final coursework.
+T01–T07 are complete. T08 materials are in uat.md; next human work is two volunteer
+sessions, observation/feedback, fixes and retest. T09 final report/presentation remains
+pending. Recheck current GitHub status and CI when resuming; use test-results.md and
+report-evidence.md for substantiated claims. Keep recording report material with each
+substantive change. Do not maintain historical HTML.
 
 Planned roles are Simon architecture/backend, Anna PM, Yoana Android, Charlene web,
 and Louis QA/documentation. Kanban uses Todo/In Progress/Done, pull-based work,

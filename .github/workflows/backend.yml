@@ -31,4 +31,7 @@ jobs:
         if: always()
         with:
           name: backend-test-results
-          path: backend/target/surefire-reports
+          path: |
+            backend/target/surefire-reports
+            backend/target/site/jacoco
+            backend/target/spotbugsXml.xml

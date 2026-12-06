@@ -216,3 +216,34 @@ hit areas, post-delete focus and enlarged-layout behavior. The resulting contain
 queries respond to usable content width. This supplies GUI iteration, component/
 system testing and regression evidence (test-results.md). Screenshots show the real
 application with synthetic test data. Codex implemented/reviewed; UAT remains pending.
+
+### E-010 — T07 integrated QA and recovery, 2026-12-06
+
+Codex added structural GPS/EXIF tests, rollback and connection-classification tests,
+static analysis/coverage, browser failure scenarios and isolated HTTP/recovery scripts.
+Real DB outage testing exposed a masked connection error; exception-chain inspection
+fixed 503 feedback and the complete backup/recovery exercise passed. Defensive copies
+resolved mutable-representation findings. Boundary, random, structural, concurrency,
+recovery, bounded load/stress and focused security checks provide distinct evidence
+for Dorrhauer's verification methods (SE pp.145–167). Backend coverage is 93.1% lines /
+86.3% branches; it is not exhaustive path coverage. Actual results, limitations and
+significant defect/retest records are in [test-results.md](test-results.md), with
+[measurement](evidence/2026-12-06-qa-http.json),
+[recovery](evidence/2026-12-06-qa-recovery.json) and
+[suite](evidence/2026-12-06-verification.json) summaries. Codex implemented, inspected
+and ran these checks; planned issue owners did not thereby become actual reviewers.
+
+### E-011 — Working-client polish and handoff, 2026-12-06
+
+Codex exercised Android camera/picker cancellation, permission denial/approximate
+location and enlarged text. Two Android-created reports traversed real staff editing,
+status changes and deletion. Screenshots of the [citizen form](evidence/2026-12-06-android-form.png),
+[photo preview](evidence/2026-12-06-android-photo.png),
+[large text](evidence/2026-12-06-android-large-text.png) and
+[staff view of the captured photo](evidence/2026-12-06-cross-client-24.png) show the
+implemented application with synthetic content. Inspection prompted clearing stale
+success feedback when a new draft begins; regression passed. Empty messages and
+unnecessary UI decoration were removed in the subtraction pass. This is internal
+GUI verification, not volunteer acceptance. [Startup/demo instructions](demo.md),
+seeded examples and [UAT materials](uat.md) are ready. Actual volunteers, final paper,
+presentation and independent human review remain T08/T09. Codex performed this work.

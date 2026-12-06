@@ -132,3 +132,109 @@ from actual available width. Retest passed. Two synthetic IDs from the first tim
 out browser run were explicitly cleaned up; later tests clean their own IDs.
 No historical HTML source was edited. Framework-generated ignored build HTML is
 not maintained as project documentation.
+
+## T07 — Integrated verification and polish, 2026-12-06
+
+Codex implemented and inspected these changes and ran the checks; no independent
+human review or volunteer results are claimed. Evidence belongs to the T07 commit
+following e49fab2. Environment: macOS, Java17, PostgreSQL16.16/Colima, Node26.5.0,
+Chrome, JDK25/Gradle9.6, Android17/API37 emulator. Commands are in demo.md.
+
+**Automated checks.** Maven clean verify: 37 tests, zero failures/skips; SpotBugs
+at Medium threshold: zero findings after narrow documented exclusions for Spring
+DI collaborators/JPA identity. JaCoCo: 189/203 lines (93.1%), 113/131 branches
+(86.3%). These measurements do not establish exhaustive path coverage. Android:
+five unit tests and nine device tests passed; lint has zero errors. The 26 lint
+warnings concern pinned dependency versions/catalog use, German string construction,
+and map touch accessibility. Web: six unit/component cases, lint/build and both
+Chrome/API scenarios passed. Failure-path browser checks exercise network load
+failure, cancelled edit, failed save/delete, stale delete and deleted-elsewhere
+feedback. Summaries: [verification JSON](evidence/2026-12-06-verification.json).
+
+**Recovery and security.** The first real DB outage exposed a rollback exception
+masking a disconnected JDBC connection, producing 500. A cause/SQL-state classifier
+now returns 503 for connection loss; three unit tests protect classification and
+cycle handling. Full rerun passed. In disposable databases, all 484 report records
+and both photo hashes matched after backend restart, PostgreSQL restart, and dump/
+restore into a separate database. A proxy deliberately discarded a committed POST
+response; exact retry returned 200 and changed content 409. Injected failing update,
+photo insert and photo delete transactions preserved consistency. Only owned QA
+DBs/schemas were dropped; application data and its named volume remained intact.
+See [recovery results](evidence/2026-12-06-qa-recovery.json).
+
+Seed42 generated 100 mixed requests: 50 valid/50 invalid, exact row counts. Real HTTP
+checks rejected oversized upload413, MIME mismatch415, corrupt image400, unknown
+fields400 and invalid IDs400. SQL/XSS strings stayed literal; path-like filenames
+did not influence storage. Browser rendering of script-looking text was inert.
+This is a bounded local security exercise, not a comprehensive penetration audit.
+
+| Concurrent clients | Duration | Requests | Errors | p50 / p95 (ms) | Successful creates |
+|---|---|---|---|---|---|
+| 5 | 30s | 885 | 0 | 18.3 / 30.2 | 68 |
+| 10 | 30s | 1750 | 0 | 20.5 / 33.3 | 164 |
+| 20 | 30s | 3683 | 0 | 11.2 / 23.8 | 200 |
+
+All counts matched; service remained responsive afterward. Read/write mix was
+approximately 90/10 until the 200-create stage cap, with 150ms pacing. No saturation
+was demonstrated. Across 90 process samples, maximum OS-reported average CPU was
+84.5%, resident memory 309920KiB. These local measurements establish no production
+SLA. [HTTP QA summary](evidence/2026-12-06-qa-http.json); scripts/qa-recovery.py and
+qa-http.mjs reproduce the exercises without targeting map tile services.
+
+**Android and cross-client walkthrough.** Real camera capture produced an attached
+preview, and cancelling camera/picker preserved the draft. Description/category and
+selected point survived camera/picker transitions. Actual permission denial showed
+manual-location guidance; a manual tap still selected a point. Choosing approximate
+permission returned a fresh coarse point with correction available. Earlier precise
+GPS and provider-disabled fallback also passed. Injected source tests cover overall
+deadline, network-to-GPS fallback, stale callbacks and cancellation; these are not
+claimed as physical GPS tests. EXIF 90-degree rotation and reflection preserve pixel
+orientation; an 1800×900 input is resized to 1600×800. API37 recreation retains form
+and retry state. Font scale 1.5 remained operable; restored to 1.0 afterward.
+
+Android-created IDs 24 (real emulator camera scene) and 25 (without photo, at 150%
+font scale) were viewed in Chrome, edited in description/category, moved through
+In Bearbeitung and Erledigt, and deleted after cancellation was exercised. ID24's
+browser helper initially expected different confirmation wording and timed out after
+deletion; its actual operations had completed. The helper now checks the implemented
+feedback. ID25 passed the complete helper. Artifacts: cross-client-24.png,
+cross-client-25.png/json, android-form.png, android-photo.png and
+android-large-text.png, all prefixed2026-12-06 under evidence/. Screenshots show the
+working application with synthetic data, not human UAT.
+
+**Defects and retests.** SpotBugs identified exposed mutable arrays/error maps;
+defensive copies fixed these. Android tests raced animated/recreated layouts;
+visible-bounds map tapping and immediate synchronized submission scrolling now pass
+in the full suite. Inspection found an old success message remaining when a new
+report began; draft changes now clear it, with a regression assertion. Corrected
+field errors clear when the description becomes valid. Empty feedback is hidden,
+errors use the approved red, dialogs are square, and camera source files are removed
+after preparation/cancellation. The final Android suite passed again after this fix.
+A Play Store ANR and overlapping UIAutomator commands disrupted an early manual
+walkthrough; sequential inspection resumed successfully. No product crash was found.
+
+**Inspection checklist (QA-10).** Data: validation, immutable DTO maps/image arrays,
+coordinate/text/image boundaries and timestamp precision reviewed. Control: stable
+UUID retries, optimistic versions, fresh/late GPS and draft lock/reset reviewed.
+I/O: image decoding/EXIF, safe text, visible errors and retained drafts reviewed.
+Interfaces: multipart names, schema/DTO/routes and same-origin proxy agree. Resources:
+stream closing, bitmap recycling, camera cache cleanup, request cancellation and
+map lifecycle reviewed. Exceptions: injected transaction failures and real DB outage
+retained safe behavior. Codex performed this inspection; it is not a separate-person
+PR review. No material unresolved defect was identified in the exercised scope.
+
+**Traceability and limits.** TC-1.1/2 and TC-2.1/3.1/3.5/4.1/4.2 have cross-client
+UI evidence. TC-1.3/4/9 and TC-3.2 have boundary/service/component checks and observed
+validation feedback. TC-1.5/10 have transport/lost-response and actual-HTTP retry
+checks. TC-1.6–8 have the location/lifecycle checks above; all permutations of tile
+outage, OS process death and GPS state are not exhaustively combined. TC-2.2/2.3,
+TC-3.3/3.4/3.6/3.7 and TC-4.3–5 are covered across component/browser/API/transaction
+checks. QA-01–03/05–08/10 are executed. QA-04 and external QA-09 remain pending in
+uat.md. API24/physical-device runtime, full assistive-technology testing and real
+volunteer usability remain unverified. Uncached maps require internet.
+
+**Startup.** scripts/dev.py successfully started persistent Compose PostgreSQL,
+built the backend, installed locked web dependencies and served API/site. SIGINT
+(the Ctrl+C path) stopped only its API/site; ports 8080/5173 were released and the DB
+was retained. The fixture script created only its two marked DEMO reports and
+recorded IDs in .run/demo-data.json. Human UAT and the final paper remain separate.

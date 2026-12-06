@@ -44,13 +44,19 @@ public class SubmissionIntegrationTest {
                     if(photo) { assertFalse(model.text("photo").isEmpty()); var opts=new android.graphics.BitmapFactory.Options(); opts.inJustDecodeBounds=true;
                         android.graphics.BitmapFactory.decodeFile(model.text("photo"),opts); assertEquals(1600,opts.outWidth); assertEquals(800,opts.outHeight); }
                 });
-                scenario.onActivity(a -> ((android.widget.ScrollView)a.findViewById(R.id.main)).fullScroll(android.view.View.FOCUS_DOWN));
+                // Wait for recreation/photo layout, then scroll immediately (fullScroll animates).
+                androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().waitForIdleSync();
+                scenario.onActivity(a -> { var scroll=(android.widget.ScrollView)a.findViewById(R.id.main);
+                    scroll.setSmoothScrollingEnabled(false); scroll.scrollTo(0,scroll.getChildAt(0).getHeight()); });
+                androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().waitForIdleSync();
                 onView(withId(R.id.submit)).perform(click());
                 await(scenario,model -> model.text("message").startsWith("Ihre Meldung wurde"));
                 AtomicReference<String> message=new AtomicReference<>();
                 scenario.onActivity(a -> { var model=new ViewModelProvider(a).get(ReportViewModel.class);
                     assertFalse(model.locked()); assertFalse(model.hasPosition()); assertEquals("",model.text("description")); message.set(model.text("message")); });
                 id=Long.parseLong(message.get().substring(message.get().lastIndexOf(' ')+1));
+                scenario.onActivity(a -> { var model=new ViewModelProvider(a).get(ReportViewModel.class);
+                    model.select(0,0); assertEquals("",model.text("message")); });
                 var connection=(HttpURLConnection)new URL(ApiConfig.BASE_URL+"/api/reports/"+id).openConnection();
                 JsonObject stored;
                 try(InputStream in=connection.getInputStream()) { stored=JsonParser.parseReader(new InputStreamReader(in)).getAsJsonObject(); }
