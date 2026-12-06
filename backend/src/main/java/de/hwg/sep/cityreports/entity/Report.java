@@ -33,10 +33,10 @@ public class Report {
     private String submissionHash;
 
     @PrePersist void created() {
-        createdAt = Instant.now();
+        createdAt = Instant.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS);
         updatedAt = createdAt;
     }
-    @PreUpdate void updated() { updatedAt = Instant.now(); }
+    @PreUpdate void updated() { updatedAt = Instant.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS); }
     public Long getId() { return id; }
     public String getDescription() { return description; }
     public void setDescription(String value) { description = value; }
@@ -50,7 +50,7 @@ public class Report {
     public void setLongitude(BigDecimal value) { longitude = value; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
-    public void setUpdatedAt(Instant value) { updatedAt = value; }
+    public void setUpdatedAt(Instant value) { updatedAt = value.truncatedTo(java.time.temporal.ChronoUnit.MICROS); }
     public Long getVersion() { return version; }
     public UUID getClientRequestId() { return clientRequestId; }
     public void setClientRequestId(UUID value) { clientRequestId = value; }

@@ -86,3 +86,9 @@ Visual review replaced Material's black button and default green hand pin with
 outlined controls and a monochrome marker. Screenshot: evidence/2026-12-06-android-map.png
 (before final pin replacement). Permission-denial/timeout/approximate and full form
 checks continue in T05/T07. API24/physical-device runtime remains unverified.
+
+T03 CI portability follow-up: Linux supplies nanosecond Instant values while
+PostgreSQL stores microseconds. CI detected a creation timestamp changing precision
+between POST and GET/PUT. Entity timestamps now normalize to microseconds before
+persistence, keeping returned metadata stable across operating systems. Local and
+CI reruns verify the existing immutability assertion.
