@@ -302,3 +302,9 @@ restoration preserve unfinished IDs as well as485 synthetic reports/photo hashes
 bounded HTTP/random/security/load checks also passed again. Dated artifacts are in
 test-results.md. The production demo's original data remained intact. This supplies
 regression evidence for the new durable state rather than relying on the prior run.
+
+Publication: backend0f0d938 and client/QA7603aa0 are pushed; all three CI workflows
+passed for7603aa0 (links in test-results.md). The
+[rework Kanban snapshot](evidence/2026-12-07-kanban-handoff.json) records delivery and
+pending human coursework. Historical HTML remains untouched. Future sessions should
+start from project-context.md and rework-plan.md.

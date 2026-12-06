@@ -333,3 +333,15 @@ capacity claim. Resource samples and precise timings are in the JSON artifact.
 
 User-requested rework is documented as real design feedback. QA-04/external QA-09
 remain pending human sessions in uat.md; technical checks do not substitute for them.
+
+**Published verification.** Code milestone7603aa0 passed all three Linux CI jobs:
+[Backend](https://github.com/Ya-3ars/sep-citizen-reporting/actions/runs/47718469983),
+[Android](https://github.com/Ya-3ars/sep-citizen-reporting/actions/runs/47718469908),
+[Web](https://github.com/Ya-3ars/sep-citizen-reporting/actions/runs/47718469840).
+CI runs backend verification, Android unit/lint/build, and web unit/lint/build.
+The14 emulator and2 browser scenarios were verified locally. Original data remains
+preserved, the final app is installed on the emulator at home with normal text size,
+and the API/site are running through scripts/dev.py --no-build. No tracked HTML
+changed relative to the prior0c03e0a handoff. The dated
+[Kanban snapshot](evidence/2026-12-07-kanban-handoff.json) records technical completion
+separately from pending human UAT/final-report work.

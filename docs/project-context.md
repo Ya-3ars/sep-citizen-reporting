@@ -3,7 +3,8 @@
 Updated 2026-12-07. Approved rework is implemented: guided Android reporting,
 shared reserved IDs, status-only tracking and revised staff layout. See rework-plan.md
 for the change contract and test-results.md for current evidence. Backend milestone
-0f0d938 is committed; client verification is complete and publication is in progress.
+0f0d938 and client/QA milestone7603aa0 are published; backend/Android/web CI all passed.
+Technical rework is complete. Next work is human UAT (T08) and final coursework (T09).
 Start here, then read the relevant contract/task in implementation-plan.md.
 
 **Current decisions**
@@ -102,8 +103,8 @@ runtime remain unverified. React19/Vite8 uses relative /api proxy and responsive
 register/detail, all four editable categories and padded shared IDs. Detail/masthead
 are centered, map/photo framed; table columns Meldung/Status/Eingang/Kategorie.
 
-Current verification:41 backend tests +SpotBugs;5 Android local unit tests +14 device
-tests +lint;6 web component/unit tests,2 browser scenarios +lint/build. Device checks
+Current verification: 41 backend tests + SpotBugs; 5 Android local unit tests + 14 device
+tests + lint; 6 web component/unit tests, 2 browser scenarios + lint/build. Device checks
 cover gating/back/cancel, map lifecycle/GPS, photo/no-photo API submission, lost
 responses, restored state and obsolete tracking callbacks. Actual camera/Chrome/
 Android tracking walkthrough and screenshots are in dated evidence. Bounded
