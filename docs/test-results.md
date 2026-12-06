@@ -259,3 +259,20 @@ are Done; #15/#16/#24 remain open for actual user feedback and #28 for final dem
 report preparation. The application, demo database and emulator are available locally.
 
 The [final Kanban snapshot](evidence/2026-12-06-kanban-handoff.json) retains dated task states and planned owners for the report.
+
+## 2026-12-07 — Approved flow/tracking rework
+
+**Backend.** Java17 Maven clean verify passed41 tests (17 application integration,
+13 validation,5 migration,3 image,3 DB-error classification); SpotBugs0 findings.
+New coverage: stable/concurrent reservations; exact ID on submission; status-only
+response and no-store; all four categories; missing/unsubmitted/deleted tracking;
+retired UUID rejection;999999 allocation followed by controlled503; reserved photo
+insertion rollback followed by successful retry. Clean and legacy migrations preserve
+existing IDs/photos. The old Hibernate enum constraint required explicitly dropping
+both category constraints before permitting DAMAGE; migration regression passes.
+
+The local API restarted against the original Compose volume. A pre-change pg_dump
+was compared with every existing report column and each photo byte digest. IDs22/23,
+timestamps, description, coordinates, status, version, original UUID/hash and photo
+remain unchanged; old DEFECT becomes DAMAGE, retaining the visible label Schaden.
+[Preservation evidence](evidence/2026-12-07-migration-preservation.json). No HTML edits.

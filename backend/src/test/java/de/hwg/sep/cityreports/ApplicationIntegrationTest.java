@@ -1,6 +1,9 @@
 package de.hwg.sep.cityreports;
 
 import de.hwg.sep.cityreports.entity.*;
+import de.hwg.sep.cityreports.dto.CreateReportRequest;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import de.hwg.sep.cityreports.repository.*;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -130,7 +133,7 @@ class ApplicationIntegrationTest {
         } finally { pool.shutdownNow(); }
     }
     @Test void rejectsInvalidJsonFieldClassesAndMultiplePhotos() throws Exception {
-        String[][] variants={{"category","null"},{"category","1"},{"category","\"PARKING\""},
+        String[][] variants={{"category","null"},{"category","1"},
                 {"category","\"UNKNOWN\""},{"latitude","null"},{"latitude","90.0000001"},
                 {"longitude","-180.0000001"},{"clientRequestId","null"},{"clientRequestId","\"invalid\""},
                 {"description","null"}};
@@ -159,18 +162,23 @@ class ApplicationIntegrationTest {
                 .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isBadRequest());
     }
     @Test void failedPhotoInsertionRollsBackItsReport() throws Exception {
+        UUID key=UUID.randomUUID(); long reserved=reserve(key);
         try (var c=DatabaseTestSupport.connection(); var statement=c.createStatement()) {
             statement.execute("SET search_path TO "+SCHEMA);
             statement.execute("CREATE FUNCTION fail_photo() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'injected test failure'; END $$");
             statement.execute("CREATE TRIGGER fail_photo BEFORE INSERT ON photo FOR EACH ROW EXECUTE FUNCTION fail_photo()");
             try {
-                create(UUID.randomUUID(),"Rollback",PhotoServiceTest.image("png",1,1))
+                create(key,"Rollback",PhotoServiceTest.image("png",1,1))
                         .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isInternalServerError());
                 assertThat(reports.count()).isZero(); assertThat(photos.count()).isZero();
             } finally {
                 statement.execute("DROP TRIGGER fail_photo ON photo"); statement.execute("DROP FUNCTION fail_photo()");
             }
         }
+        assertThat(reserve(key)).isEqualTo(reserved);
+        mvc.perform(get("/api/report-status/"+reserved)).andExpect(status().isNotFound());
+        create(key,"Rollback",PhotoServiceTest.image("png",1,1)).andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").value(reserved));
     }
 
     org.springframework.test.web.servlet.ResultActions update(long id, long version, String description, String category, String status) throws Exception {
@@ -204,7 +212,7 @@ class ApplicationIntegrationTest {
     @Test void invalidEditsPreserveDataAndLegacyParkingCanBeRetained() throws Exception {
         var r=reports.saveAndFlush(report()); long id=r.getId();
         update(id,0," ","DEFECT","OPEN").andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isBadRequest());
-        update(id,0,"Test","PARKING","OPEN").andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isBadRequest());
+        update(id,0,"Test","UNKNOWN","OPEN").andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isBadRequest());
         update(id,-1,"Test","DEFECT","OPEN").andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isBadRequest());
         for (String field: java.util.List.of("description","category","status","version")) {
             var body=json.createObjectNode().put("description","Test").put("category","DEFECT").put("status","OPEN").put("version",0);
@@ -257,6 +265,78 @@ class ApplicationIntegrationTest {
                 assertThat(service.get(r.getId()).description()).isEqualTo("Testmeldung");
                 assertThat(service.get(r.getId()).version()).isZero();
             } finally { st.execute("DROP TRIGGER fail_update ON report"); st.execute("DROP FUNCTION fail_update()"); }
+        }
+    }
+    long reserve(UUID key) throws Exception {
+        var response=mvc.perform(post("/api/report-reservations").contentType("application/json")
+                .content(json.writeValueAsBytes(java.util.Map.of("clientRequestId",key))))
+                .andExpect(status().isOk()).andExpect(header().string("Cache-Control","no-store"))
+                .andReturn().getResponse();
+        var body=json.readTree(response.getContentAsString());
+        assertThat(body.size()).isEqualTo(1);
+        return body.get("id").asLong();
+    }
+    @Test void reservationSubmissionAndStatusUseOneIdWithoutExposingReportContent() throws Exception {
+        UUID key=UUID.randomUUID(); long id=reserve(key);
+        assertThat(reserve(key)).isEqualTo(id); assertThat(reports.count()).isZero();
+        mvc.perform(get("/api/report-status/"+id)).andExpect(status().isNotFound());
+        var created=create(key,"Private description",PhotoServiceTest.image("png",2,2))
+                .andExpect(status().isCreated()).andReturn().getResponse();
+        assertThat(json.readTree(created.getContentAsString()).get("id").asLong()).isEqualTo(id);
+        for (String value:new String[]{"OPEN","IN_PROGRESS","RESOLVED"}) {
+            var report=service.get(id);
+            update(id,report.version(),report.description(),"DAMAGE",value).andExpect(status().isOk());
+            mvc.perform(get("/api/report-status/"+String.format("%06d",id)))
+                    .andExpect(status().isOk()).andExpect(header().string("Cache-Control","no-store"))
+                    .andExpect(content().json("{\"status\":\""+value+"\"}",true));
+        }
+        service.delete(id,service.get(id).version());
+        mvc.perform(get("/api/report-status/"+id)).andExpect(status().isNotFound());
+        create(key,"Private description",PhotoServiceTest.image("png",2,2))
+                .andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("REQUEST_ID_RETIRED"));
+        assertThat(reports.count()).isZero();
+        assertThat(reserve(UUID.randomUUID())).isGreaterThan(id);
+    }
+    @Test void concurrentReservationsAgreeAndFourCategoriesRoundTrip() throws Exception {
+        UUID key=UUID.randomUUID(); var pool=java.util.concurrent.Executors.newFixedThreadPool(4);
+        try {
+            var ids=new java.util.HashSet<Long>();
+            var futures=new java.util.ArrayList<java.util.concurrent.Future<Long>>();
+            for(int i=0;i<4;i++) futures.add(pool.submit(() -> reserve(key)));
+            for(var result:futures) ids.add(result.get(10,java.util.concurrent.TimeUnit.SECONDS));
+            assertThat(ids).hasSize(1);
+        } finally { pool.shutdownNow(); }
+        for(Category category:Category.values()) {
+            var created=service.create(new CreateReportRequest(UUID.randomUUID(),"Kategorie",category,
+                    BigDecimal.ZERO,BigDecimal.ZERO),null).report();
+            assertThat(service.get(created.id()).category()).isEqualTo(category);
+        }
+        mvc.perform(post("/api/report-reservations").contentType("application/json").content("{}"))
+                .andExpect(status().isBadRequest());
+        for(String invalid:new String[]{"0","1000000","abc"})
+            mvc.perform(get("/api/report-status/"+invalid)).andExpect(status().isBadRequest());
+    }
+
+    @Test void sixDigitBoundaryStopsAllocationWithoutBreakingReservedSubmissions() throws Exception {
+        UUID last=UUID.randomUUID();
+        try(var c=DatabaseTestSupport.connection(); var st=c.createStatement()) {
+            st.execute("SET search_path TO "+SCHEMA);
+            long previous;
+            try(var row=st.executeQuery("SELECT last_value FROM report_id_seq")) { row.next(); previous=row.getLong(1); }
+            try {
+                st.execute("SELECT setval('report_id_seq',999998,true)");
+                assertThat(reserve(last)).isEqualTo(999999);
+                mvc.perform(post("/api/report-reservations").contentType("application/json")
+                        .content(json.writeValueAsBytes(java.util.Map.of("clientRequestId",UUID.randomUUID()))))
+                        .andExpect(status().isServiceUnavailable()).andExpect(jsonPath("$.code").value("NUMBER_RANGE_EXHAUSTED"));
+                assertThat(reserve(last)).isEqualTo(999999);
+                create(last,"Letzte Nummer",null).andExpect(status().isCreated()).andExpect(jsonPath("$.id").value(999999));
+                mvc.perform(get("/api/report-status/999999")).andExpect(status().isOk());
+            } finally {
+                reports.deleteAll();
+                st.execute("DELETE FROM report_reservation WHERE report_id=999999");
+                st.execute("SELECT setval('report_id_seq',"+previous+",true)");
+            }
         }
     }
 }

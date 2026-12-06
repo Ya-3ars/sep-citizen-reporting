@@ -25,28 +25,35 @@ public class ReportService {
     private final PhotoService photoService;
     private final ObjectMapper mapper;
     private final TransactionTemplate transaction;
+    private final ReservationService reservations;
     public record Creation(ReportDto report, boolean created) {}
     public ReportService(ReportRepository reports, PhotoRepository photos, PhotoService photoService,
-            ObjectMapper mapper, PlatformTransactionManager manager) {
+            ObjectMapper mapper, PlatformTransactionManager manager, ReservationService reservations) {
         this.reports=reports; this.photos=photos; this.photoService=photoService; this.mapper=mapper;
         transaction=new TransactionTemplate(manager);
+        this.reservations=reservations;
     }
     public Creation create(CreateReportRequest input, MultipartFile file) {
         var request=ReportRules.normalize(input);
         var photo=photoService.validate(file);
         String hash=fingerprint(request,photo);
+        reservations.reserve(request.clientRequestId());
         try {
             return transaction.execute(state -> {
+                var reservation=reservations.lock(request.clientRequestId());
                 var existing=reports.findByClientRequestId(request.clientRequestId());
                 if (existing.isPresent()) return replay(existing.get(),hash);
-                Report r=new Report(); r.setDescription(request.description()); r.setCategory(request.category());
-                r.setLatitude(request.latitude()); r.setLongitude(request.longitude());
-                r.setClientRequestId(request.clientRequestId()); r.setSubmissionHash(hash);
-                reports.saveAndFlush(r);
+                if (reservation.submitted()) throw new ApiException(HttpStatus.CONFLICT,"REQUEST_ID_RETIRED",
+                        "Diese Meldung wurde bereits übermittelt und später gelöscht. Bitte beginnen Sie bei Bedarf eine neue Meldung.");
+                reports.insertReserved(reservation.id(),request.description(),request.category().name(),
+                        request.latitude(),request.longitude(),java.time.Instant.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS),
+                        request.clientRequestId(),hash);
+                Report r=reports.findById(reservation.id()).orElseThrow();
                 if (photo != null) {
                     Photo p=new Photo(); p.setReport(r); p.setMimeType(photo.mimeType()); p.setBytes(photo.bytes());
                     photos.saveAndFlush(p);
                 }
+                reservations.submitted(request.clientRequestId());
                 return new Creation(ReportDto.from(r,photo != null),true);
             });
         } catch (DataIntegrityViolationException e) {
@@ -85,6 +92,12 @@ public class ReportService {
     @Transactional(readOnly=true)
     public ReportDto get(long id) { return ReportDto.from(find(id),photos.existsByReportId(id)); }
     @Transactional(readOnly=true)
+    public ReportStatus status(long id) {
+        ReportRules.id(id);
+        if (id > 999999) throw ApiException.invalid("id","Bitte geben Sie eine sechsstellige Tracking-ID ein.");
+        return reports.findStatusById(id).orElseThrow(ApiException::missingReport);
+    }
+    @Transactional(readOnly=true)
     public PhotoService.ValidatedPhoto photo(long id) {
         find(id);
         var p=photos.findByReportId(id).orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND,"PHOTO_NOT_FOUND","Zu dieser Meldung gibt es kein Foto."));
@@ -99,8 +112,8 @@ public class ReportService {
         if (input == null) throw ApiException.invalid("report","Die Angaben fehlen.");
         checkVersion(r,input.version());
         String description=ReportRules.description(input.description());
-        if (input.category() == null || (input.category() == Category.PARKING && r.getCategory() != Category.PARKING))
-            throw ApiException.invalid("category","Bitte wählen Sie Schaden oder Verunreinigung.");
+        if (input.category() == null)
+            throw ApiException.invalid("category","Bitte wählen Sie eine Kategorie.");
         if (input.status() == null) throw ApiException.invalid("status","Bitte wählen Sie einen Status.");
         r.setDescription(description); r.setCategory(input.category()); r.setStatus(input.status());
         r.setUpdatedAt(java.time.Instant.now());

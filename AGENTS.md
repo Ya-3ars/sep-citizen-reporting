@@ -13,8 +13,10 @@ Selected architecture is Java/XML Android, React JavaScript, Spring Boot Java 17
 and persistent local PostgreSQL 16. Citizen reports require category, description,
 and a map position, with an optional photo. Staff view, edit, and delete reports.
 The user also selected GPS prefill with manual fallback and status tracking.
-Staff description/category editing remains part of the core. The overview map,
-parking category, staff login, geocoding, and offline queues are deferred.
+Staff description/category editing remains part of the core. The 2026-12-07 user
+rework adds four categories, a five-screen citizen flow, shared reserved report IDs
+and status-only tracking. Read docs/rework-plan.md for the superseding contract.
+The overview map, staff login, geocoding, and offline queues remain deferred.
 
 Use the precise DTO/schema/retry/version contract and T01–T09 order in the plan.
 Preserve existing FR/NFR/UC/TC IDs. Reuse appropriate existing code. Record real

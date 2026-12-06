@@ -250,3 +250,25 @@ presentation and independent human review remain T08/T09. Codex performed this w
 
 Final handoff: code commit 7d243bb passed backend/Android/web CI. The
 [dated Kanban snapshot](evidence/2026-12-06-kanban-handoff.json) records completed technical cards and pending human/report work. Final system-picker selection/removal and startup restart checks are recorded in test-results.md.
+
+### E-012 — Shared report ID, status lookup and migration, 2026-12-07
+
+The user requested a five-step flow and anonymous status lookup after discussing
+tracking with Melcher. The approved design uses the existing report ID on both
+clients, padded to six digits. Reserving the ID before confirmation avoids displaying
+one number and submitting another. A durable UUID reservation and row lock reconcile
+concurrent/retried requests; abandoned numbers remain gaps and submitted reservations
+survive deletion. Allocation stops after999999. The status endpoint returns exactly
+one status property, with no-store, within the existing local-demo access model.
+Four categories distinguish Defekt/Schaden and enable the selected parking extension.
+V2 preserves the old visible Schaden meaning by migrating DEFECT to DAMAGE.
+
+Codex implemented/inspected this change; the user supplied and approved the behavior.
+All41 backend tests and SpotBugs passed, including schema upgrade/photo preservation,
+reservation concurrency, status-only responses, reserved rollback retry, deleted UUID
+retirement and the numeric limit. The actual application DB also migrated successfully;
+[backup comparison](evidence/2026-12-07-migration-preservation.json) confirms every
+pre-existing report field and photo bytes, apart from the approved category code
+change. This is requirements evolution, transactional design, interface minimization,
+boundary testing and regression evidence. It does not establish public deployment
+security or volunteer acceptance. See rework-plan.md and test-results.md.

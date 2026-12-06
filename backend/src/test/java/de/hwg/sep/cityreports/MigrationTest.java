@@ -35,7 +35,7 @@ class MigrationTest {
             """);
     }
     @Test void cleanDatabaseAndRepeatStartup() {
-        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(1);
+        assertThat(flyway().migrate().migrationsExecuted).isEqualTo(2);
         assertThat(flyway().migrate().migrationsExecuted).isZero();
         flyway().validate();
     }
@@ -58,5 +58,20 @@ class MigrationTest {
         assertThatThrownBy(() -> flyway().migrate()).hasMessageContaining("Legacy photo rows");
         assertThat(scalar("select file_path from photo")).isEqualTo("old.jpg");
         assertThat(scalar("select title from report")).isEqualTo("Alt");
+    }
+    @Test void existingDamagePhotoAndIdentitySurviveCategoryAndReservationMigration() throws Exception {
+        Flyway.configure().dataSource(DatabaseTestSupport.scopedUrl(schema),DatabaseTestSupport.USER,
+                DatabaseTestSupport.PASSWORD).schemas(schema).target("1").load().migrate();
+        sql("""
+            ALTER TABLE report ADD CONSTRAINT report_category_check CHECK(category IN ('DEFECT','POLLUTION','PARKING'));
+            INSERT INTO report(description,category,status,latitude,longitude,created_at,updated_at,client_request_id,submission_hash)
+            VALUES('Vorhandener Schaden','DEFECT','OPEN',49,8,now(),now(),gen_random_uuid(),repeat('a',64));
+            INSERT INTO photo(report_id,mime_type,bytes) VALUES(1,'image/png',decode('1234','hex'));
+            """);
+        flyway().migrate();
+        assertThat(scalar("select category from report where id=1")).isEqualTo("DAMAGE");
+        assertThat(scalar("select encode(bytes,'hex') from photo where report_id=1")).isEqualTo("1234");
+        assertThat(scalar("select count(*) from report_reservation where report_id=1 and submitted")).isEqualTo("1");
+        assertThat(scalar("select nextval(pg_get_serial_sequence('report','id'))")).isEqualTo("2");
     }
 }

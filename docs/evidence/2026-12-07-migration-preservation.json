@@ -1,0 +1,17 @@
+{
+  "preMigrationBackup": "local pg_dump taken before V2",
+  "verification": "Compared every pre-existing report column and photo byte digest after V2; only approved DEFECT to DAMAGE code change",
+  "reports": [
+    {
+      "id": 23,
+      "allStoredFieldsPreserved": true,
+      "categoryLabelPreserved": true
+    },
+    {
+      "id": 22,
+      "allStoredFieldsPreserved": true,
+      "categoryLabelPreserved": true,
+      "photoBytesPreserved": true
+    }
+  ]
+}

@@ -28,8 +28,8 @@ public final class ReportRules {
     public static CreateReportRequest normalize(CreateReportRequest value) {
         if (value == null) throw ApiException.invalid("report","Die Angaben zur Meldung fehlen.");
         if (value.clientRequestId() == null) throw ApiException.invalid("clientRequestId","Die Kennung der Meldung fehlt.");
-        if (value.category() != Category.DEFECT && value.category() != Category.POLLUTION)
-            throw ApiException.invalid("category","Bitte wählen Sie Schaden oder Verunreinigung.");
+        if (value.category() == null)
+            throw ApiException.invalid("category","Bitte wählen Sie eine Kategorie.");
         return new CreateReportRequest(value.clientRequestId(),description(value.description()),value.category(),
                 coordinate(value.latitude(),"latitude",90),coordinate(value.longitude(),"longitude",180));
     }
