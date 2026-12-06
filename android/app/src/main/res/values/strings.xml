@@ -1,3 +1,6 @@
 <resources>
-    <string name="app_name">City Reports</string>
+<string name="app_name">City Reports</string><string name="report_heading">Meldung erfassen</string>
+<string name="location_label">Ort</string><string name="map_description">Karte: Tippen Sie auf den Ort der Meldung.</string>
+<string name="attribution">© OpenStreetMap-Mitwirkende · openstreetmap.org/copyright</string>
+<string name="choose_location">Bitte wählen Sie einen Ort auf der Karte.</string><string name="use_location">Standort verwenden</string>
 </resources>

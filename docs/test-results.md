@@ -67,3 +67,22 @@ removal and repeated-delete 404. Two simultaneous staff writes returned 200/409
 with one version increment. An injected photo-delete failure retained both rows.
 Inspection checked transaction boundaries, flush-time conflicts, and no-op updates
 (which still advance version/time). Published T01 backend CI also passed.
+
+## T04 — Product map/GPS, 2026-12-06
+
+Codex ran Gradle unit/lint/build and connected tests on Medium_Phone_API_37.0.
+Three unit tests (two location boundary tests, one scaffold) and two device tests
+(one map tap/recreation test, one scaffold) passed. Manual product walkthrough
+confirmed real tiles, tap/pan, background/resume, GPS at synthetic emulator position
+49.4774/8.4452 and disabled-provider manual fallback. The landscape shell assertion
+could not see the offscreen coordinate label; the lifecycle test directly verified
+retained latitude/longitude after recreation. No data-loss finding resulted.
+
+Initial lint caught API27/29-only theme attributes; compatibility handling fixed
+both. Initial Espresso 3.5.1 injection failed on Android17; 3.7.0 and test-ext1.3.0
+passed on rerun. Remaining lint warnings concern pinned library versions, resource
+localization/catalog use and the map touch interceptor; T05/T07 continue inspection.
+Visual review replaced Material's black button and default green hand pin with
+outlined controls and a monochrome marker. Screenshot: evidence/2026-12-06-android-map.png
+(before final pin replacement). Permission-denial/timeout/approximate and full form
+checks continue in T05/T07. API24/physical-device runtime remains unverified.

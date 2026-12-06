@@ -180,3 +180,15 @@ survives staff changes so lost-response retries still reconcile correctly. All 3
 backend tests passed (test-results.md). This supplies concrete concurrency, CRUD,
 rollback and regression evidence for architecture/QA. Browser interaction remains
 pending T06; Codex performed implementation and inspection.
+
+### E-007 — T04 citizen map and location, 2026-12-06
+
+Codex implemented lifecycle-aware OSMDroid and foreground location lookup with a
+single ten-second deadline, bounded network-provider fallback, manual selection,
+and SavedStateHandle coordinates. Cancellation prevents late GPS overwriting a
+manual choice. Map viewport and selected position are distinct; zero is valid.
+The actual API37 app rendered tiles and passed map/recreation, GPS and fallback
+checks (test-results.md). Early screen review corrected inherited Material styling.
+This links GUI design, resource lifetime, failure paths and test-driven defect
+correction to concrete code. OSMDroid's archived status remains a limitation.
+Codex implemented/reviewed; volunteer usability remains pending.

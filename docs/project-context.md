@@ -91,10 +91,10 @@ T02 create/list/detail/photo routes are implemented; 29 backend tests pass.
 T03 versioned edits/deletion are implemented; all 33 backend tests pass.
 
 Android has minSdk 24, compile/target SDK 37, AGP 9.4.1, Gradle 9.6.0, JDK 25 for
-Gradle, Java source compatibility 11, and a connection-test Activity. Its base is
+Gradle, Java source compatibility 11, and a working map/GPS Activity with SavedStateHandle selection. Its base is
 http://127.0.0.1:8080. Re-run adb reverse tcp:8080 tcp:8080 after emulator cold boot.
 SDK location is ~/Library/Android/sdk. The installed AVD is Medium_Phone_API_37.0.
-The map probe app was removed and the emulator stopped after verification.
+The map probe app was removed. The emulator is running for product verification.
 
 Web has React 19.3.1, Vite 8.3.5 in the lockfile, oxlint, a fetch helper and initial
 loading/error/empty/table states. Actual CRUD/detail/map screens are pending.
@@ -119,14 +119,14 @@ Closed design/scaffold cards represent delivered planning/setup. Requirements #1
 and QA #11 had documents but pending review/tooling/execution. The implementation
 plan maps T01–T09 to existing issues. Refresh live state when acting on a task.
 Preparation updated and verified 33 issue bodies and three titles. Issue/board
-statuses were left unchanged. Preparation and T01 are published. T01–T03 are verified; next task is T04 Android map/GPS.
+statuses were left unchanged. Preparation and T01 are published. T01–T03 are verified; T04 map/GPS is verified on the API 37 emulator; next task is T05 submission.
 Ensure preparation is checkpointed before feature edits. Each meaningful
 task includes report evidence, test results, and a current-state update. Add the
 component's repeatable local/CI checks as specified in implementation-plan.md.
 For a whole-app implementation request, continue through T01–T07 automatically
 with verified task checkpoints and feasible UI polish. The run contract defines
 the expected technical handoff. Prepare volunteer UAT materials; real sessions
-and final coursework review remain separate human activities. T01–T03 are complete; T04 is next. The backend/test GitHub cards are In Progress.
+and final coursework review remain separate human activities. T01–T04 are complete; T05 is next. The backend/test GitHub cards are In Progress.
 
 Planned roles are Simon architecture/backend, Anna PM, Yoana Android, Charlene web,
 and Louis QA/documentation. Kanban uses Todo/In Progress/Done, pull-based work,
