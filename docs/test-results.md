@@ -45,3 +45,14 @@ The app started against the backed-up existing database and migrated it successf
 GET /api/reports returned the expected scaffold 501. Product API tests follow T02.
 Static review checked migration transaction safety, legacy-data preservation, DB
 constraints, bytea mapping and test-database isolation. Backend CI now runs this suite.
+
+## T02 — Create/read API, 2026-12-06
+
+Codex ran ./mvnw -B clean verify on Java 17/PostgreSQL 16.16: 29 tests
+passed, none skipped. TC-1/TC-2 backend portions cover required text/category/
+coordinates, UTF-16 boundaries, malformed JSON, optional/invalid images, MIME/byte/
+dimension limits, list order, detail/photo absence, exact retries and conflicts.
+Four simultaneous equal request IDs produced one report. A failing photo-insert
+trigger rolled back the report too. Test schemas are isolated from application data.
+Inspection added explicit rejection of NUL/unpaired surrogates before PostgreSQL
+storage; regression passed. Client and real HTTP upload-limit tests remain pending.

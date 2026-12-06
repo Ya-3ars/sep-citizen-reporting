@@ -14,6 +14,7 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.*;
 
 @SpringBootTest
+@org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc
 class ApplicationIntegrationTest {
     static final String SCHEMA = DatabaseTestSupport.schema();
     @DynamicPropertySource static void database(DynamicPropertyRegistry registry) throws Exception {
@@ -24,6 +25,9 @@ class ApplicationIntegrationTest {
         registry.add("spring.flyway.schemas", () -> SCHEMA);
     }
     @AfterAll static void cleanup() throws Exception { DatabaseTestSupport.drop(SCHEMA); }
+    @Autowired org.springframework.test.web.servlet.MockMvc mvc;
+    @Autowired com.fasterxml.jackson.databind.ObjectMapper json;
+    @Autowired de.hwg.sep.cityreports.service.ReportService service;
     @Autowired ReportRepository reports;
     @Autowired PhotoRepository photos;
     @Autowired PlatformTransactionManager manager;
@@ -55,5 +59,117 @@ class ApplicationIntegrationTest {
         var r = reports.saveAndFlush(report()); var duplicate = report(); duplicate.setClientRequestId(r.getClientRequestId());
         assertThatThrownBy(() -> reports.saveAndFlush(duplicate)).isInstanceOf(org.springframework.dao.DataIntegrityViolationException.class);
         assertThat(reports.count()).isEqualTo(1);
+    }
+
+    org.springframework.mock.web.MockMultipartFile part(UUID requestId, String description) throws Exception {
+        var request=new de.hwg.sep.cityreports.dto.CreateReportRequest(requestId,description,Category.DEFECT,
+                new BigDecimal("49.4774"),new BigDecimal("8.4452"));
+        return new org.springframework.mock.web.MockMultipartFile("report","","application/json",json.writeValueAsBytes(request));
+    }
+    org.springframework.test.web.servlet.ResultActions create(UUID key, String description, byte[] photo) throws Exception {
+        var request=org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart("/api/reports").file(part(key,description));
+        if (photo != null) request.file(new org.springframework.mock.web.MockMultipartFile("photo","photo.png","image/png",photo));
+        return mvc.perform(request);
+    }
+    @Test void createReadPhotoAndExactRetryContract() throws Exception {
+        UUID key=UUID.randomUUID(); byte[] bytes=PhotoServiceTest.image("png",10,10);
+        var result=create(key,"  Defekte Laterne  ",bytes).andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isCreated()).andReturn();
+        var dto=json.readTree(result.getResponse().getContentAsString()); long id=dto.get("id").asLong();
+        assertThat(dto.get("description").asText()).isEqualTo("Defekte Laterne");
+        assertThat(dto.get("status").asText()).isEqualTo("OPEN");
+        assertThat(dto.get("version").asLong()).isZero();
+        assertThat(dto.has("submissionHash")).isFalse();
+        assertThat(result.getResponse().getHeader("Location")).isEqualTo("/api/reports/"+id);
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/api/reports/"+id))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk());
+        var image=mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/api/reports/"+id+"/photo"))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk()).andReturn().getResponse();
+        assertThat(image.getContentAsByteArray()).isEqualTo(bytes);
+        assertThat(image.getContentType()).isEqualTo("image/png");
+        create(key,"Defekte Laterne",bytes).andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk());
+        create(key,"Anderer Inhalt",bytes).andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isConflict());
+        assertThat(reports.count()).isEqualTo(1); assertThat(photos.count()).isEqualTo(1);
+    }
+    @Test void noPhotoEmptyListAndMissingObjects() throws Exception {
+        assertThat(mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/api/reports"))
+                .andReturn().getResponse().getContentAsString()).isEqualTo("[]");
+        var response=create(UUID.randomUUID(),"Ohne Foto",null).andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isCreated()).andReturn();
+        var dto=json.readTree(response.getResponse().getContentAsString());
+        assertThat(dto.get("photoUrl").isNull()).isTrue();
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/api/reports/"+dto.get("id").asLong()+"/photo"))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isNotFound());
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/api/reports/999999"))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isNotFound());
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/api/reports/-1"))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isBadRequest());
+    }
+    @Test void invalidCreateAndUnknownServerFieldsStoreNothing() throws Exception {
+        create(UUID.randomUUID(),"  ",null).andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isBadRequest());
+        var node=json.readTree(part(UUID.randomUUID(),"Test").getBytes());
+        ((com.fasterxml.jackson.databind.node.ObjectNode)node).put("status","RESOLVED");
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart("/api/reports")
+                .file(new org.springframework.mock.web.MockMultipartFile("report","","application/json",json.writeValueAsBytes(node))))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isBadRequest());
+        create(UUID.randomUUID(),"Test",new byte[]{1,2,3}).andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isBadRequest());
+        assertThat(reports.count()).isZero(); assertThat(photos.count()).isZero();
+    }
+    @Test void simultaneousIdenticalSubmissionsProduceOneReport() throws Exception {
+        UUID key=UUID.randomUUID(); var pool=java.util.concurrent.Executors.newFixedThreadPool(4);
+        var start=new java.util.concurrent.CountDownLatch(1);
+        try {
+            var futures=new java.util.ArrayList<java.util.concurrent.Future<Long>>();
+            for (int i=0;i<4;i++) futures.add(pool.submit(() -> {
+                start.await();
+                var result=create(key,"Gleichzeitig",null).andReturn().getResponse();
+                assertThat(result.getStatus()).isIn(200,201);
+                return json.readTree(result.getContentAsString()).get("id").asLong();
+            }));
+            start.countDown(); var ids=new java.util.HashSet<Long>();
+            for (var future:futures) ids.add(future.get(10,java.util.concurrent.TimeUnit.SECONDS));
+            assertThat(ids).hasSize(1); assertThat(reports.count()).isEqualTo(1);
+        } finally { pool.shutdownNow(); }
+    }
+    @Test void rejectsInvalidJsonFieldClassesAndMultiplePhotos() throws Exception {
+        String[][] variants={{"category","null"},{"category","1"},{"category","\"PARKING\""},
+                {"category","\"UNKNOWN\""},{"latitude","null"},{"latitude","90.0000001"},
+                {"longitude","-180.0000001"},{"clientRequestId","null"},{"clientRequestId","\"invalid\""},
+                {"description","null"}};
+        for (String[] variant:variants) {
+            var body=(com.fasterxml.jackson.databind.node.ObjectNode)json.readTree(part(UUID.randomUUID(),"Test").getBytes());
+            body.set(variant[0],json.readTree(variant[1]));
+            mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart("/api/reports")
+                    .file(new org.springframework.mock.web.MockMultipartFile("report","","application/json",json.writeValueAsBytes(body))))
+                    .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isBadRequest());
+        }
+        var photo=new org.springframework.mock.web.MockMultipartFile("photo","x.png","image/png",PhotoServiceTest.image("png",1,1));
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart("/api/reports")
+                .file(part(UUID.randomUUID(),"Test")).file(photo).file(photo))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isBadRequest());
+        assertThat(reports.count()).isZero();
+    }
+    @Test void listIsNewestFirstAndMalformedOrUnsupportedRequestsAreControlled() throws Exception {
+        create(UUID.randomUUID(),"First",null); create(UUID.randomUUID(),"Second",null);
+        var result=mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/api/reports")).andReturn();
+        assertThat(json.readTree(result.getResponse().getContentAsString()).get(0).get("description").asText()).isEqualTo("Second");
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/reports")
+                .contentType("application/json").content("{}"))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isUnsupportedMediaType());
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart("/api/reports")
+                .file(new org.springframework.mock.web.MockMultipartFile("report","","application/json","{broken".getBytes())))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isBadRequest());
+    }
+    @Test void failedPhotoInsertionRollsBackItsReport() throws Exception {
+        try (var c=DatabaseTestSupport.connection(); var statement=c.createStatement()) {
+            statement.execute("SET search_path TO "+SCHEMA);
+            statement.execute("CREATE FUNCTION fail_photo() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'injected test failure'; END $$");
+            statement.execute("CREATE TRIGGER fail_photo BEFORE INSERT ON photo FOR EACH ROW EXECUTE FUNCTION fail_photo()");
+            try {
+                create(UUID.randomUUID(),"Rollback",PhotoServiceTest.image("png",1,1))
+                        .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isInternalServerError());
+                assertThat(reports.count()).isZero(); assertThat(photos.count()).isZero();
+            } finally {
+                statement.execute("DROP TRIGGER fail_photo ON photo"); statement.execute("DROP FUNCTION fail_photo()");
+            }
+        }
     }
 }

@@ -1,70 +1,39 @@
 package de.hwg.sep.cityreports.controller;
 
-import de.hwg.sep.cityreports.dto.CreateReportRequest;
-import de.hwg.sep.cityreports.dto.UpdateReportRequest;
-import de.hwg.sep.cityreports.entity.Report;
-import org.springframework.http.ResponseEntity;
+import de.hwg.sep.cityreports.api.ApiException;
+import de.hwg.sep.cityreports.dto.*;
+import de.hwg.sep.cityreports.service.ReportService;
+import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
+import org.springframework.web.multipart.MultipartHttpServletRequest;
+import java.net.URI;
 import java.util.List;
 
-/**
- * Reports + their photos. Photo routes are sub-resources of a report
- * (no standalone PhotoController, by the YAGNI decision in the architecture).
- *
- * Endpoints are stubbed (HTTP 501) until ReportService / PhotoService land.
- */
 @RestController
 @RequestMapping("/api/reports")
 public class ReportController {
-
-    // ── Reports ────────────────────────────────────────────────
-
-    /** Public: citizen submits a report. Server sets id, status=OPEN, created_at. */
-    @PostMapping
-    public ResponseEntity<Report> create(@RequestBody CreateReportRequest body) {
+    private final ReportService service;
+    public ReportController(ReportService service) { this.service=service; }
+    @PostMapping(consumes=MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<ReportDto> create(@RequestPart("report") CreateReportRequest report,
+            @RequestPart(value="photo",required=false) MultipartFile photo, MultipartHttpServletRequest request) {
+        if (request.getFiles("photo").size() > 1) throw ApiException.invalid("photo","Bitte wählen Sie höchstens ein Foto.");
+        var result=service.create(report,photo);
+        return ResponseEntity.status(result.created() ? HttpStatus.CREATED : HttpStatus.OK)
+                .location(URI.create("/api/reports/" + result.report().id())).body(result.report());
+    }
+    @GetMapping public List<ReportDto> list() { return service.list(); }
+    @GetMapping("/{id}") public ReportDto get(@PathVariable long id) { return service.get(id); }
+    @GetMapping("/{id}/photo") public ResponseEntity<byte[]> photo(@PathVariable long id) {
+        var photo=service.photo(id);
+        return ResponseEntity.ok().contentType(MediaType.parseMediaType(photo.mimeType()))
+                .cacheControl(CacheControl.noStore()).header("X-Content-Type-Options","nosniff").body(photo.bytes());
+    }
+    @PutMapping("/{id}") public ResponseEntity<Void> update(@PathVariable long id, @RequestBody UpdateReportRequest body) {
         return ResponseEntity.status(501).build();
     }
-
-    /** Staff: paginated list, optionally filtered by status/category. */
-    @GetMapping
-    public ResponseEntity<List<Report>> list(
-            @RequestParam(required = false) String status,
-            @RequestParam(required = false) String category,
-            @RequestParam(defaultValue = "0") int page) {
-        return ResponseEntity.status(501).build();
-    }
-
-    /** Staff: one report's full detail. 404 if id unknown. */
-    @GetMapping("/{id}")
-    public ResponseEntity<Report> getOne(@PathVariable Long id) {
-        return ResponseEntity.status(501).build();
-    }
-
-    /** Staff: edit a report. Server sets updated_at and updated_by. */
-    @PutMapping("/{id}")
-    public ResponseEntity<Report> update(@PathVariable Long id, @RequestBody UpdateReportRequest body) {
-        return ResponseEntity.status(501).build();
-    }
-
-    /** Staff: delete a report. Photos are cascade-deleted by the DB. */
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        return ResponseEntity.status(501).build();
-    }
-
-    // ── Photo sub-routes ───────────────────────────────────────
-
-    /** Public: attach a photo to a report. */
-    @PostMapping("/{id}/photo")
-    public ResponseEntity<?> uploadPhoto(@PathVariable Long id, @RequestParam("file") MultipartFile file) {
-        return ResponseEntity.status(501).build();
-    }
-
-    /** Public: download/display the report's photo. 404 if none attached. */
-    @GetMapping("/{id}/photo")
-    public ResponseEntity<byte[]> getPhoto(@PathVariable Long id) {
+    @DeleteMapping("/{id}") public ResponseEntity<Void> delete(@PathVariable long id, @RequestParam long version) {
         return ResponseEntity.status(501).build();
     }
 }

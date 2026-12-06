@@ -157,3 +157,15 @@ backend/src/test for evidence. This supports persistence design, interface consi
 verification and regression testing (Dorrhauer pp.145–167). T01 is verified; API and
 client flows remain pending. Codex implemented and inspected the change; planned
 issue ownership remains distinct from actual work.
+
+### E-005 — T02 atomic submission and reads, 2026-12-06
+
+Codex implemented DTO-based multipart creation, image validation, metadata reads,
+and centralized German errors. An immutable submission fingerprint and unique UUID
+make uncertain retries safe; collision recovery runs outside the failed transaction.
+Photos share the report transaction and are loaded separately from list metadata.
+These demonstrate interface contracts, separation of responsibilities, transactional
+consistency, equivalence classes/boundaries and structural failure-path testing.
+All 29 backend tests passed, including concurrent requests and injected rollback;
+see test-results.md. Actual client flows remain pending. Codex implemented and
+reviewed this milestone; no independent human acceptance is claimed.

@@ -81,7 +81,7 @@ version. [SE lecture, pages 157–167](../3Software%20Engineering%20ohne%20pw.pd
 
 | Input | Values |
 |---|---|
-| Description | absent/null/empty/whitespace, 1/2000/2001 UTF-16 units after strip, umlauts, line breaks, literal HTML |
+| Description | absent/null/empty/whitespace, 1/2000/2001 UTF-16 units after strip, umlauts, emoji, line breaks, literal HTML, rejected NUL/unpaired surrogates |
 | Category | DEFECT/POLLUTION, null/unknown, PARKING on new creation, existing legacy PARKING record |
 | Coordinates | absent/null, 0/0, inclusive ±90/±180, just outside limits, six-decimal rounding boundaries |
 | Photo | absent, valid JPEG/PNG, zero bytes, MIME mismatch, corrupt bytes, 5 MiB and one byte over, dimension/pixel limits and one over |

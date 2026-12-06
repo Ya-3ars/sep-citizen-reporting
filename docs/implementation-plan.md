@@ -81,6 +81,8 @@ List/detail queries return metadata without loading image bodies.
 Use non-null constraints for required columns, enum/range checks, the request-ID
 and photo/report uniqueness constraints, and an index on (created_at DESC, id DESC).
 Service validation owns the UTF-16 description length rule.
+Reject NUL and unpaired UTF-16 surrogates in descriptions with a field error; they
+cannot reliably round-trip through PostgreSQL UTF-8 text storage.
 
 Accept JPEG and PNG, up to 5 MiB (5,242,880 bytes), positive dimensions, maximum
 4096 pixels on either side and maximum 12 million pixels total. Verify the actual
