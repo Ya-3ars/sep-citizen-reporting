@@ -77,13 +77,17 @@ Code and actual test runs establish what has been implemented.
 Base revision was 0a3ad829e9344652544a3ab04a11d6dcd68b73f6 on local/GitHub main,
 committed 2026-11-15. GitHub returned only main and no pull requests during review.
 
-Backend has Spring Boot 3.3.5, JPA entities/repositories, DTOs and eight HTTP 501
-endpoint stubs. Business services, CRUD, and validation still need implementation.
-This preparation changed the default database to PostgreSQL, removed H2, added
-loopback binding and Compose, and retained the postgres profile for IDE compatibility.
-The current automatic scaffold schema is replaced by migrations in T01. Maven
-verify and startup against PostgreSQL passed. Endpoints still return HTTP 501.
-The setup check created empty report/photo/app_user tables, with no product data.
+T01 is implemented and verified. Backend uses Spring Boot 3.3.5 / Java 17,
+Maven wrapper 3.9.9, Flyway 10.10.0, JPA schema validation, and PostgreSQL 16.
+Report/Photo mappings include BYTEA, retry identity/hash, and optimistic version.
+Unused authentication classes/routes and Spring Security dependencies are removed.
+Legacy columns/account tables remain unmapped to preserve data. The V1 migration
+handles clean/empty scaffold databases, backfills report rows, and refuses legacy
+photo paths requiring explicit import. Six PostgreSQL tests passed, including
+migration preservation and repository round-trip/cascade/version/uniqueness.
+The application database was backed up to /private/tmp/sep-before-implementation.sql
+and successfully migrated at startup. Its report/photo/app_user tables are empty.
+API CRUD endpoints still return HTTP 501 pending T02/T03.
 
 Android has minSdk 24, compile/target SDK 37, AGP 9.4.1, Gradle 9.6.0, JDK 25 for
 Gradle, Java source compatibility 11, and a connection-test Activity. Its base is
@@ -115,15 +119,14 @@ and QA #11 had documents but pending review/tooling/execution. The implementatio
 plan maps T01–T09 to existing issues. Refresh live state when acting on a task.
 Preparation updated and verified 33 issue bodies and three titles. Issue/board
 statuses were left unchanged. Preparation has not been pushed. Check git status/log
-for its local checkpoint before implementation. Next implementation task is T01.
+for its local checkpoint before implementation. Next implementation task is T02 (create/read API).
 Ensure preparation is checkpointed before feature edits. Each meaningful
 task includes report evidence, test results, and a current-state update. Add the
 component's repeatable local/CI checks as specified in implementation-plan.md.
 For a whole-app implementation request, continue through T01–T07 automatically
 with verified task checkpoints and feasible UI polish. The run contract defines
 the expected technical handoff. Prepare volunteer UAT materials; real sessions
-and final coursework review remain separate human activities. Product implementation
-has not begun.
+and final coursework review remain separate human activities. T01 is complete; T02 is next. The backend/test GitHub cards are In Progress.
 
 Planned roles are Simon architecture/backend, Anna PM, Yoana Android, Charlene web,
 and Louis QA/documentation. Kanban uses Todo/In Progress/Done, pull-based work,

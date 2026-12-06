@@ -142,3 +142,18 @@ Codex rendered and visually inspected the [refined specimen](evidence/2026-12-06
 no clipping or overlap was observed. The palette and its verified contrast are unchanged.
 The user subsequently said they liked the result. This records approval of the
 refined visual direction; it is not a working-app UAT result.
+
+### E-004 — T01 database foundation, 2026-12-06
+
+Codex implemented versioned Flyway migrations and JPA validation, replacing runtime
+schema generation. PostgreSQL integration tests exercise real constraints and BYTEA
+storage in isolated test schemas. Existing report data is backfilled without deleting
+rows; legacy image paths stop migration until an explicit import preserves bytes.
+The unused auth scaffold was retired while old DB columns/tables may remain unmapped.
+
+Six tests and startup on the existing database passed. A CHAR/VARCHAR mismatch
+caught by schema validation was corrected and retested. See test-results.md and
+backend/src/test for evidence. This supports persistence design, interface consistency,
+verification and regression testing (Dorrhauer pp.145–167). T01 is verified; API and
+client flows remain pending. Codex implemented and inspected the change; planned
+issue ownership remains distinct from actual work.

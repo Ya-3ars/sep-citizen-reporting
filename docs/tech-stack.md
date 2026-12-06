@@ -18,7 +18,7 @@ selected contract and task order. The HTML comparison is historical.
 | Persistence | Spring Data JPA (Hibernate) | via Boot 3.3.5 | Object ↔ table mapping |
 | Database | PostgreSQL | 16 in Compose | Persistent local data and photo bytes |
 | Validation | Jakarta Bean Validation | via Boot | Input checking |
-| HTTP configuration | Spring Security | via Boot | Local loopback demonstration |
+| HTTP server | Spring MVC / embedded Tomcat | via Boot | Local loopback API |
 | Backend build | Maven | IntelliJ-bundled | Build + dependencies |
 | Android language | Java | (source compat 11) | App logic |
 | Android UI | XML layouts + AndroidX Views | AppCompat 1.6.1, ConstraintLayout 2.1.4, Material 1.10.0 | Screens |
@@ -53,9 +53,8 @@ selected contract and task order. The HTML comparison is historical.
   Spring Data supplies repositories and query-method implementations.
 - **How** — Entity annotations map Java fields and relationships to columns and
   foreign keys. Repository interfaces provide queries and persistence operations.
-- **For us** — Report and Photo are the selected persistent entities. T01 introduces
-  Flyway schema migrations and Hibernate validation. The current scaffold still
-  uses automatic schema updates. PostgreSQL-specific behavior needs real DB tests.
+- **For us** — Report and Photo are the selected persistent entities. T01 introduced
+  Flyway schema migrations and Hibernate validation. PostgreSQL-specific behavior needs real DB tests.
 - **Choice** — Fits Spring and the existing Java entities, while reducing routine
   JDBC mapping code. Explicit SQL migrations preserve a reviewable schema history.
 
@@ -78,13 +77,11 @@ selected contract and task order. The HTML comparison is historical.
 - **For us:** Selected for API validation. DTO constraints and controller validation are implemented in T02, together with structured errors.
 - **Chosen over:** Hand-written `if` checks in every controller (repetitive, easy to forget).
 
-### Spring Security
+### Local HTTP scope
 
-- **What** — HTTP security and authentication infrastructure.
-- **For us** — The local demonstration permits API requests and binds the backend
-  to loopback. Vite proxies web calls and adb reverse connects Android.
-- **Scope** — Staff login is deferred. T01 retires unused account/login scaffolds.
-  Internet deployment would need its own authentication and authorization design.
+The backend binds to loopback. Vite proxies web calls and adb reverse connects
+Android. Staff login is deferred, and T01 removed the unused authentication and
+Spring Security scaffolds. Internet deployment would require a separate access-control design.
 
 ### Maven (backend build tool)
 - **What:** A build-and-dependency-management tool for Java.

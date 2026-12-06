@@ -1,6 +1,6 @@
 # Local backend setup
 
-Use Java 17 and Maven. IntelliJ can run this project with its bundled Maven.
+Use Java 17 and the included Maven 3.9.9 wrapper. IntelliJ can also run the project.
 PostgreSQL is the default database. The repository's Compose service uses a named
 volume and binds PostgreSQL to `127.0.0.1:5432`.
 
@@ -15,7 +15,7 @@ docker-compose up -d --wait postgres
 From `backend/`, run the application through IntelliJ or Maven.
 
 ```sh
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
 
 The local defaults are database/user `cityreports` and password `cityreports-local`.
@@ -36,8 +36,20 @@ After an emulator cold boot, establish its connection to the backend.
 Volume removal deletes its data. Use a separate test database or disposable test
 container for destructive QA and backup/restore exercises.
 
-The current endpoints are scaffolds returning HTTP 501. Schema migrations, report
-services, and functional tests follow tasks T01–T03 in
-[the implementation plan](../docs/implementation-plan.md). Until T01 lands,
-Hibernate updates the scaffold schema. T01 must migrate existing scaffold tables
-and introduce Flyway with `ddl-auto=validate`.
+Flyway migrates the schema and Hibernate validates the mappings at startup. The
+migration supports a fresh database and the old scaffold. Existing descriptions,
+titles, and report rows are preserved. Unused legacy columns/account tables may
+remain unmapped. Legacy photo paths with existing rows require an explicit import;
+migration refuses safely rather than losing those images.
+
+Create the separate test database once from the repository root.
+
+```sh
+docker-compose exec postgres createdb -U cityreports cityreports_test
+```
+
+From backend/, run `./mvnw clean verify`. Integration tests require a database
+whose name ends in `_test`; each suite uses a unique schema and cleans only its
+own schema. Override `TEST_DB_URL`, `TEST_DB_USER`, and `TEST_DB_PASSWORD` when
+needed. CI provisions PostgreSQL 16 and runs the same wrapper command. The test
+credentials default to the local Compose values.

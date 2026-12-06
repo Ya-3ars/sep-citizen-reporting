@@ -27,3 +27,21 @@ screenshots/logs and defect issues. Add the retest revision/result when fixed.
 For volunteer sessions record participant codes, role/tasks, observed mistakes,
 time, comments, resulting changes, and retest. Participant feedback comes from the
 actual session. Capture system messages separately from participant comments.
+
+## T01 — Database/domain foundation, 2026-12-06
+
+Codex ran Java 17.0.21 / Maven wrapper 3.9.9 against PostgreSQL 16.16.
+Command: backend/ ./mvnw -B clean verify. Six tests passed, none skipped.
+MigrationTest covers clean/repeated startup, the empty scaffold, preservation and
+backfill of a legacy report, and transactional refusal of legacy photo rows.
+ApplicationIntegrationTest covers report/image bytes round-trip, optimistic version
+increment, photo cascade deletion, and the request UUID uniqueness constraint.
+Each test owns a generated schema in cityreports_test; application data is untouched.
+
+The initial run exposed obsolete compiled auth classes, resolved by clean builds.
+Schema validation then caught CHAR versus VARCHAR mapping of submission_hash;
+explicit JDBC CHAR mapping fixed it and all six tests passed on rerun.
+The app started against the backed-up existing database and migrated it successfully;
+GET /api/reports returned the expected scaffold 501. Product API tests follow T02.
+Static review checked migration transaction safety, legacy-data preservation, DB
+constraints, bytea mapping and test-database isolation. Backend CI now runs this suite.
