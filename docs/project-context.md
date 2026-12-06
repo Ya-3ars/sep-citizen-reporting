@@ -74,7 +74,10 @@ Code and actual test runs establish what has been implemented.
 
 **Implementation snapshot**
 
-T01–T07 are implemented and technically verified on 2026-12-06. Spring Boot 3.3.5 /
+T01–T07 are implemented and technically verified on 2026-12-06.
+Implementation commit 7d243bb is published; backend/Android/web CI all passed.
+Final local demo services run through scripts/dev.py --no-build. Two marked DEMO
+examples remain; the Android form is empty. User data was preserved. Spring Boot 3.3.5 /
 Java17 uses PostgreSQL16, Flyway migrations, JPA validation, DTOs, transactional
 BYTEA photos, stable creation UUIDs and optimistic versions. Existing database data
 is preserved; legacy file-photo rows require explicit import. No auth scaffold remains

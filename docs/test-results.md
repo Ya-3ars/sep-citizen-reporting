@@ -238,3 +238,24 @@ built the backend, installed locked web dependencies and served API/site. SIGINT
 (the Ctrl+C path) stopped only its API/site; ports 8080/5173 were released and the DB
 was retained. The fixture script created only its two marked DEMO reports and
 recorded IDs in .run/demo-data.json. Human UAT and the final paper remain separate.
+
+Final handoff verification: implementation commit 7d243bb passed all Linux CI jobs:
+[Backend](https://github.com/Ya-3ars/sep-citizen-reporting/actions/runs/47702932648),
+[Android](https://github.com/Ya-3ars/sep-citizen-reporting/actions/runs/47702932667),
+[Web](https://github.com/Ya-3ars/sep-citizen-reporting/actions/runs/47702932485).
+Android CI builds/lints/runs local unit tests; the nine emulator tests were run
+locally. Web CI runs lint/unit/build; both browser scenarios were run locally.
+The final clean npm install, six web tests, build/lint and both browser regressions
+also passed against services launched by scripts/dev.py. Restart with --no-build
+passed and preserved the two intended DEMO records (IDs 22/23). Report 24 and its photo
+both returned 404 when independently checked after the helper wording correction.
+
+On the final Android build, selecting a synthetic PNG through the actual system
+photo picker and pressing Done produced a preview; Foto entfernen removed it.
+This additionally verifies a content-provider URI, beyond the camera/file fixtures.
+The form was left empty and system font scale restored to 1.0. No tracked HTML file
+changed from the original 0a3ad82 baseline. GitHub implementation/technical QA cards
+are Done; #15/#16/#24 remain open for actual user feedback and #28 for final demo/
+report preparation. The application, demo database and emulator are available locally.
+
+The [final Kanban snapshot](evidence/2026-12-06-kanban-handoff.json) retains dated task states and planned owners for the report.

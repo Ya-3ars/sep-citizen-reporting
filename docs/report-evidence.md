@@ -247,3 +247,6 @@ unnecessary UI decoration were removed in the subtraction pass. This is internal
 GUI verification, not volunteer acceptance. [Startup/demo instructions](demo.md),
 seeded examples and [UAT materials](uat.md) are ready. Actual volunteers, final paper,
 presentation and independent human review remain T08/T09. Codex performed this work.
+
+Final handoff: code commit 7d243bb passed backend/Android/web CI. The
+[dated Kanban snapshot](evidence/2026-12-06-kanban-handoff.json) records completed technical cards and pending human/report work. Final system-picker selection/removal and startup restart checks are recorded in test-results.md.

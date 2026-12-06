@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-06",
+  "implementationCommit": "7d243bb",
+  "project": "https://github.com/users/Ya-3ars/projects/1",
+  "counts": {
+    "Done": 24,
+    "In Progress": 5,
+    "Todo": 8
+  },
+  "note": "Owners are planned responsibilities. Implementation and technical verification in this run were performed by Codex; human UAT is pending.",
+  "items": [
+    {
+      "issue": 1,
+      "title": "Platform decision",
+      "status": "Done",
+      "plannedOwner": "All",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/1"
+    },
+    {
+      "issue": 2,
+      "title": "Platform comparison page",
+      "status": "Done",
+      "plannedOwner": "Simon",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/2"
+    },
+    {
+      "issue": 3,
+      "title": "High-level architecture defined",
+      "status": "Done",
+      "plannedOwner": "Simon",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/3"
+    },
+    {
+      "issue": 4,
+      "title": "Requirements catalogue",
+      "status": "Done",
+      "plannedOwner": "Simon",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/4"
+    },
+    {
+      "issue": 5,
+      "title": "SOLID principles overview",
+      "status": "Done",
+      "plannedOwner": "Simon",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/5"
+    },
+    {
+      "issue": 6,
+      "title": "Detailed data model",
+      "status": "Done",
+      "plannedOwner": "Simon",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/6"
+    },
+    {
+      "issue": 7,
+      "title": "API contract (endpoint list)",
+      "status": "Done",
+      "plannedOwner": "Simon",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/7"
+    },
+    {
+      "issue": 8,
+      "title": "Project roadmap & team roles",
+      "status": "In Progress",
+      "plannedOwner": "Anna",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/8"
+    },
+    {
+      "issue": 9,
+      "title": "Android environment setup",
+      "status": "Done",
+      "plannedOwner": "Yoana",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/9"
+    },
+    {
+      "issue": 10,
+      "title": "Web environment setup",
+      "status": "Done",
+      "plannedOwner": "Charlene",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/10"
+    },
+    {
+      "issue": 11,
+      "title": "QA tooling & test plan",
+      "status": "Done",
+      "plannedOwner": "Louis",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/11"
+    },
+    {
+      "issue": 12,
+      "title": "UML use-case diagram",
+      "status": "Done",
+      "plannedOwner": "Simon",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/12"
+    },
+    {
+      "issue": 13,
+      "title": "Architecture overview and representative UML diagrams",
+      "status": "Todo",
+      "plannedOwner": "Simon",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/13"
+    },
+    {
+      "issue": 14,
+      "title": "Lastenheft & Pflichtenheft",
+      "status": "Done",
+      "plannedOwner": "Anna",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/14"
+    },
+    {
+      "issue": 15,
+      "title": "Android UI prototype",
+      "status": "In Progress",
+      "plannedOwner": "Yoana",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/15"
+    },
+    {
+      "issue": 16,
+      "title": "Web UI prototype",
+      "status": "In Progress",
+      "plannedOwner": "Charlene",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/16"
+    },
+    {
+      "issue": 17,
+      "title": "Persona documents",
+      "status": "Done",
+      "plannedOwner": "Louis",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/17"
+    },
+    {
+      "issue": 18,
+      "title": "Spring Boot backend scaffold",
+      "status": "Done",
+      "plannedOwner": "Simon",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/18"
+    },
+    {
+      "issue": 19,
+      "title": "Kanban coordination and backlog refinement",
+      "status": "Todo",
+      "plannedOwner": "Anna",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/19"
+    },
+    {
+      "issue": 20,
+      "title": "Android app implementation",
+      "status": "Done",
+      "plannedOwner": "Yoana",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/20"
+    },
+    {
+      "issue": 21,
+      "title": "Web staff dashboard implementation",
+      "status": "Done",
+      "plannedOwner": "Charlene",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/21"
+    },
+    {
+      "issue": 22,
+      "title": "Unit tests — backend",
+      "status": "Done",
+      "plannedOwner": "Louis",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/22"
+    },
+    {
+      "issue": 23,
+      "title": "Backend integration & API fixes",
+      "status": "Done",
+      "plannedOwner": "Simon",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/23"
+    },
+    {
+      "issue": 24,
+      "title": "UAT coordination",
+      "status": "In Progress",
+      "plannedOwner": "Anna",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/24"
+    },
+    {
+      "issue": 25,
+      "title": "Android integration & bug fixes",
+      "status": "Done",
+      "plannedOwner": "Yoana",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/25"
+    },
+    {
+      "issue": 26,
+      "title": "Web integration & bug fixes",
+      "status": "Done",
+      "plannedOwner": "Charlene",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/26"
+    },
+    {
+      "issue": 27,
+      "title": "End-to-end integration test",
+      "status": "Done",
+      "plannedOwner": "Louis",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/27"
+    },
+    {
+      "issue": 28,
+      "title": "Technical docs & live demo prep",
+      "status": "In Progress",
+      "plannedOwner": "Simon",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/28"
+    },
+    {
+      "issue": 29,
+      "title": "Report PM section & slides",
+      "status": "Todo",
+      "plannedOwner": "Anna",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/29"
+    },
+    {
+      "issue": 30,
+      "title": "Report — Android section",
+      "status": "Todo",
+      "plannedOwner": "Yoana",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/30"
+    },
+    {
+      "issue": 31,
+      "title": "Report — Web section",
+      "status": "Todo",
+      "plannedOwner": "Charlene",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/31"
+    },
+    {
+      "issue": 32,
+      "title": "Report — QA section & final submission",
+      "status": "Todo",
+      "plannedOwner": "Louis",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/32"
+    },
+    {
+      "issue": 33,
+      "title": "Android: map location picker (Leaflet/OSM)",
+      "status": "Done",
+      "plannedOwner": "Yoana",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/33"
+    },
+    {
+      "issue": 34,
+      "title": "Web: individual report location map (Leaflet/OSM)",
+      "status": "Done",
+      "plannedOwner": "Charlene",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/34"
+    },
+    {
+      "issue": 35,
+      "title": "Software inspection: PR reviews + static analysis (V&V, not just testing)",
+      "status": "Done",
+      "plannedOwner": "Louis",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/35"
+    },
+    {
+      "issue": 36,
+      "title": "Final submission logistics (print, Schnellhefter, OpenOLAT, Seafile)",
+      "status": "Todo",
+      "plannedOwner": "Louis",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/36"
+    },
+    {
+      "issue": 37,
+      "title": "Document design patterns used (Entwurfsmuster)",
+      "status": "Todo",
+      "plannedOwner": "Simon",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/37"
+    }
+  ]
+}
