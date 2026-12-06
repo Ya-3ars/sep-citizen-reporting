@@ -92,3 +92,24 @@ PostgreSQL stores microseconds. CI detected a creation timestamp changing precis
 between POST and GET/PUT. Entity timestamps now normalize to microseconds before
 persistence, keeping returned metadata stable across operating systems. Local and
 CI reruns verify the existing immutability assertion.
+
+## T05 — Citizen submission, 2026-12-06
+
+Codex ran unit/lint/build (five unit tests passed) and API37 device checks. Real
+Retrofit submissions with/without photo reached PostgreSQL; GET matched description
+and photo presence. The 1800×900 image became 1600×800 JPEG; form fields cleared
+only after success. Tests removed only their returned IDs; GET then returned [].
+Saved-state reconstruction retained the immutable snapshot and zero coordinates.
+A MockWebServer disconnect after receiving POST produced uncertainty; retry sent
+the same UUID/content and cleared the form on success. Four non-map device tests
+passed. The separate final map pointer/recreation regression passed too.
+
+Defects/fixes: stale Android view-state restoration could overwrite ViewModel data;
+form controls now use SavedStateHandle as their sole restoration source. Old and
+mismatched test libraries were aligned; MockWebServer URL resolution moved off main.
+Espresso map clicks were unreliable after scrolling, while manual taps worked;
+the map regression now injects a real 100ms pointer gesture. Submit uses Espresso.
+The final map regression passed in ten seconds. Camera/picker system-UI cancellation,
+EXIF orientation and expanded runtime/visual checks continue in T07.
+Android CI setup initially requested the removed SDK 'tools' package; it now requests
+platform-tools explicitly. Backend CI passed the timestamp precision fix at 8647075.

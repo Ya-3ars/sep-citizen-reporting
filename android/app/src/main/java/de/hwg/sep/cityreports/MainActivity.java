@@ -24,6 +24,17 @@ import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
     private ReportViewModel model;
+    private android.widget.EditText description;
+    private android.widget.Spinner category;
+    private boolean rendering;
+    private String previewPath="";
+    private final ActivityResultLauncher<String> picker=registerForActivityResult(new ActivityResultContracts.GetContent(),uri -> {
+        if(uri!=null) model.preparePhoto(uri);
+    });
+    private final ActivityResultLauncher<android.net.Uri> camera=registerForActivityResult(new ActivityResultContracts.TakePicture(),success -> {
+        String path=model.text("camera");
+        if(success && !path.isEmpty()) model.preparePhoto(android.net.Uri.fromFile(new File(path)));
+    });
     private MapView map;
     private Marker marker;
     private LocationLookup lookup;
@@ -55,6 +66,7 @@ public class MainActivity extends AppCompatActivity {
         marker=new Marker(map); marker.setIcon(ContextCompat.getDrawable(this,R.drawable.map_pin)); marker.setAnchor(Marker.ANCHOR_CENTER,Marker.ANCHOR_BOTTOM); marker.setInfoWindow(null);
         map.getOverlays().add(new MapEventsOverlay(new MapEventsReceiver() {
             public boolean singleTapConfirmedHelper(GeoPoint point) {
+                if(model.locked() || model.busy()) return true;
                 lookup.cancel(); model.select(point.getLatitude(),point.getLongitude()); renderPosition();
                 locationFeedback.setText(""); return true;
             }
@@ -71,9 +83,10 @@ public class MainActivity extends AppCompatActivity {
             if(ContextCompat.checkSelfPermission(this,Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED) locate();
             else permission.launch(new String[]{Manifest.permission.ACCESS_COARSE_LOCATION,Manifest.permission.ACCESS_FINE_LOCATION});
         });
-        renderPosition();
+        setupForm(); renderPosition();
     }
     private void locate() {
+        if(model.locked() || model.busy()) return;
         locationFeedback.setText("Standort wird gesucht …");
         lookup.start(new LocationLookup.Listener() {
             public void found(double latitude,double longitude) {
@@ -84,12 +97,68 @@ public class MainActivity extends AppCompatActivity {
         });
     }
     private void renderPosition() {
+        if(!model.hasPosition()) { map.getOverlays().remove(marker); ((TextView)findViewById(R.id.coordinates)).setText(R.string.choose_location); map.invalidate(); }
         if(model.hasPosition()) {
             marker.setPosition(new GeoPoint(model.latitude(),model.longitude()));
             if(!map.getOverlays().contains(marker)) map.getOverlays().add(marker);
             ((TextView)findViewById(R.id.coordinates)).setText(String.format(Locale.GERMANY,"Gewählter Ort: %.6f, %.6f",model.latitude(),model.longitude()));
             map.invalidate();
         }
+    }
+
+    private void setupForm() {
+        description=findViewById(R.id.description); category=findViewById(R.id.category);
+        description.setText(model.text("description")); category.setSelection(model.category());
+        description.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s,int start,int count,int after) {}
+            public void onTextChanged(CharSequence s,int start,int before,int count) { if(!rendering && !model.locked()) model.state.set("description",s.toString()); }
+            public void afterTextChanged(android.text.Editable e) {}
+        });
+        category.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
+            public void onItemSelected(android.widget.AdapterView<?> parent,android.view.View view,int position,long id) { if(!rendering && !model.locked()) model.state.set("category",position); }
+            public void onNothingSelected(android.widget.AdapterView<?> parent) {}
+        });
+        findViewById(R.id.pick_photo).setOnClickListener(v -> picker.launch("image/*"));
+        findViewById(R.id.take_photo).setOnClickListener(v -> {
+            try {
+                File directory=new File(getCacheDir(),"photos");
+                if(!directory.isDirectory() && !directory.mkdirs()) throw new java.io.IOException();
+                File file=File.createTempFile("camera-",".jpg",directory); model.state.set("camera",file.getAbsolutePath());
+                camera.launch(androidx.core.content.FileProvider.getUriForFile(this,getPackageName()+".files",file));
+            } catch(java.io.IOException | android.content.ActivityNotFoundException e) { model.message("Die Kamera ist nicht verfügbar. Sie können ein Foto auswählen."); }
+        });
+        findViewById(R.id.remove_photo).setOnClickListener(v -> model.removePhoto());
+        findViewById(R.id.submit).setOnClickListener(v -> {
+            lookup.cancel();
+            String error=model.locked() ? null : model.validate();
+            ((TextView)findViewById(R.id.description_error)).setText(SubmissionRules.descriptionError(model.text("description")));
+            if(error!=null) {
+                model.message(error);
+                android.view.View invalid=model.category()==0 ? category : SubmissionRules.descriptionError(model.text("description"))!=null ? description : map;
+                invalid.requestFocus(); invalid.getParent().requestChildFocus(invalid,invalid);
+            } else model.submit();
+        });
+        findViewById(R.id.new_report).setOnClickListener(v -> new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("Neue Meldung beginnen?")
+                .setMessage("Die vorherige Meldung könnte bereits eingegangen sein. Eine neue Meldung kann ein Duplikat erzeugen.")
+                .setNegativeButton("Abbrechen",null).setPositiveButton("Neue Meldung",(dialog,which) -> model.reset()).show());
+        model.changes.observe(this,ignored -> renderForm());
+    }
+    private void renderForm() {
+        rendering=true;
+        if(!description.getText().toString().equals(model.text("description"))) description.setText(model.text("description"));
+        if(category.getSelectedItemPosition()!=model.category()) category.setSelection(model.category());
+        boolean editable=!model.locked() && !model.busy();
+        for(int id:new int[]{R.id.description,R.id.category,R.id.location,R.id.pick_photo,R.id.take_photo,R.id.remove_photo}) findViewById(id).setEnabled(editable);
+        android.widget.Button submit=findViewById(R.id.submit); submit.setEnabled(!model.busy());
+        submit.setText(model.busy() ? "Bitte warten …" : model.locked() ? "Erneut versuchen" : getString(R.string.submit));
+        findViewById(R.id.new_report).setVisibility(model.locked() && !model.busy() ? android.view.View.VISIBLE : android.view.View.GONE);
+        TextView feedback=findViewById(R.id.feedback); feedback.setText(model.text("message"));
+        String path=model.text("photo"); android.widget.ImageView preview=findViewById(R.id.preview);
+        if(!previewPath.equals(path)) { preview.setImageURI(path.isEmpty() ? null : android.net.Uri.fromFile(new File(path))); previewPath=path; }
+        preview.setVisibility(path.isEmpty() ? android.view.View.GONE : android.view.View.VISIBLE);
+        findViewById(R.id.remove_photo).setVisibility(path.isEmpty() ? android.view.View.GONE : android.view.View.VISIBLE);
+        renderPosition(); rendering=false;
     }
     @Override protected void onResume() { super.onResume(); map.onResume(); }
     @Override protected void onPause() { lookup.cancel(); locationFeedback.setText(""); map.onPause(); super.onPause(); }

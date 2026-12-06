@@ -119,14 +119,14 @@ Closed design/scaffold cards represent delivered planning/setup. Requirements #1
 and QA #11 had documents but pending review/tooling/execution. The implementation
 plan maps T01–T09 to existing issues. Refresh live state when acting on a task.
 Preparation updated and verified 33 issue bodies and three titles. Issue/board
-statuses were left unchanged. Preparation and T01 are published. T01–T03 are verified; T04 map/GPS is verified on the API 37 emulator; next task is T05 submission.
+statuses were left unchanged. Preparation and T01 are published. T01–T03 are verified; T04 map/GPS is verified on the API 37 emulator; T05 submission is implemented and verified; next task is T06 staff dashboard.
 Ensure preparation is checkpointed before feature edits. Each meaningful
 task includes report evidence, test results, and a current-state update. Add the
 component's repeatable local/CI checks as specified in implementation-plan.md.
 For a whole-app implementation request, continue through T01–T07 automatically
 with verified task checkpoints and feasible UI polish. The run contract defines
 the expected technical handoff. Prepare volunteer UAT materials; real sessions
-and final coursework review remain separate human activities. T01–T04 are complete; T05 is next. The backend/test GitHub cards are In Progress.
+and final coursework review remain separate human activities. T01–T05 are complete; T06 is next. The backend/test GitHub cards are In Progress.
 
 Planned roles are Simon architecture/backend, Anna PM, Yoana Android, Charlene web,
 and Louis QA/documentation. Kanban uses Todo/In Progress/Done, pull-based work,

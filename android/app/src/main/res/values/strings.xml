@@ -3,4 +3,10 @@
 <string name="location_label">Ort</string><string name="map_description">Karte: Tippen Sie auf den Ort der Meldung.</string>
 <string name="attribution">© OpenStreetMap-Mitwirkende · openstreetmap.org/copyright</string>
 <string name="choose_location">Bitte wählen Sie einen Ort auf der Karte.</string><string name="use_location">Standort verwenden</string>
+<string name="required_note">Alle Angaben außer dem Foto sind erforderlich.</string>
+<string name="category">Kategorie</string><string name="description">Beschreibung</string>
+<string-array name="categories"><item>Bitte wählen</item><item>Schaden</item><item>Verunreinigung</item></string-array>
+<string name="photo">Foto (optional)</string><string name="pick_photo">Foto auswählen / ersetzen</string>
+<string name="take_photo">Foto aufnehmen</string><string name="remove_photo">Foto entfernen</string><string name="photo_preview">Vorschau des ausgewählten Fotos</string>
+<string name="submit">Meldung absenden</string><string name="new_report">Neue Meldung beginnen</string>
 </resources>

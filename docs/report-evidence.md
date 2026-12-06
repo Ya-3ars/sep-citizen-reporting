@@ -192,3 +192,15 @@ checks (test-results.md). Early screen review corrected inherited Material styli
 This links GUI design, resource lifetime, failure paths and test-driven defect
 correction to concrete code. OSMDroid's archived status remains a limitation.
 Codex implemented/reviewed; volunteer usability remains pending.
+
+### E-008 — T05 retained citizen submissions, 2026-12-06
+
+Codex implemented the required form, camera/picker hooks, EXIF-aware bounded JPEG
+preparation, Retrofit submission and immutable retry state. Values/paths stay in
+SavedStateHandle; image bytes stay outside Bundles. Network uncertainty keeps the
+submitted snapshot locked, while definitive rejection permits correction. Confirmed
+success clears the form. This makes resource lifetime and transaction boundaries
+visible in the citizen interaction. Device tests verified real photo/no-photo API
+flows and lost-response retry; test-results.md records fixes and remaining system-UI
+checks. Actual application data was preserved; synthetic test IDs were cleaned up.
+Codex implemented and reviewed. Volunteer acceptance remains pending.

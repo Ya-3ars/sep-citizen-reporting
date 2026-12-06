@@ -18,6 +18,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    testOptions { animationsDisabled = true }
+
     buildTypes {
         release {
             optimization {
@@ -35,11 +37,16 @@ android {
 dependencies {
     implementation("org.osmdroid:osmdroid-android:6.1.20")
     implementation("androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2")
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+    implementation("androidx.exifinterface:exifinterface:1.3.7")
+    implementation("androidx.tracing:tracing:1.3.0")
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
     testImplementation(libs.junit)
+    androidTestImplementation("com.squareup.okhttp3:mockwebserver:3.14.9")
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
 }
