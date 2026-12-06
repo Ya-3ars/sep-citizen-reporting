@@ -97,8 +97,8 @@ SDK location is ~/Library/Android/sdk. The installed AVD is Medium_Phone_API_37.
 The map probe app was removed. The emulator is running for product verification.
 
 Web has React 19.3.1, Vite 8.3.5 in the lockfile, oxlint, a fetch helper and initial
-loading/error/empty/table states. Actual CRUD/detail/map screens are pending.
-The web build passed during onboarding. Lint reported one React effect warning.
+loading/error/empty/table states. CRUD/detail/map screens are implemented with German feedback and conflict handling.
+Web lint/build and six component/unit tests pass; the Chrome/API lifecycle test passes.
 
 Maven is available through IntelliJ at /Applications/IntelliJ IDEA.app/Contents/
 plugins/maven/lib/maven3/bin/mvn, while the shell PATH lacks mvn. T01 adds a wrapper.
@@ -119,14 +119,14 @@ Closed design/scaffold cards represent delivered planning/setup. Requirements #1
 and QA #11 had documents but pending review/tooling/execution. The implementation
 plan maps T01–T09 to existing issues. Refresh live state when acting on a task.
 Preparation updated and verified 33 issue bodies and three titles. Issue/board
-statuses were left unchanged. Preparation and T01 are published. T01–T03 are verified; T04 map/GPS is verified on the API 37 emulator; T05 submission is implemented and verified; next task is T06 staff dashboard.
+statuses were left unchanged. Preparation and T01 are published. T01–T03 are verified; T04 map/GPS is verified on the API 37 emulator; T05 submission is implemented and verified; T06 staff dashboard is verified; next task is T07 integrated QA.
 Ensure preparation is checkpointed before feature edits. Each meaningful
 task includes report evidence, test results, and a current-state update. Add the
 component's repeatable local/CI checks as specified in implementation-plan.md.
 For a whole-app implementation request, continue through T01–T07 automatically
 with verified task checkpoints and feasible UI polish. The run contract defines
 the expected technical handoff. Prepare volunteer UAT materials; real sessions
-and final coursework review remain separate human activities. T01–T05 are complete; T06 is next. The backend/test GitHub cards are In Progress.
+and final coursework review remain separate human activities. T01–T06 are complete; T07 is next. The backend/test GitHub cards are In Progress.
 
 Planned roles are Simon architecture/backend, Anna PM, Yoana Android, Charlene web,
 and Louis QA/documentation. Kanban uses Todo/In Progress/Done, pull-based work,

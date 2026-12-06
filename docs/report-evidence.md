@@ -204,3 +204,15 @@ visible in the citizen interaction. Device tests verified real photo/no-photo AP
 flows and lost-response retry; test-results.md records fixes and remaining system-UI
 checks. Actual application data was preserved; synthetic test IDs were cleaned up.
 Codex implemented and reviewed. Volunteer acceptance remains pending.
+
+### E-009 — T06 staff register, 2026-12-06
+
+Codex implemented the German serif register/detail UI with Leaflet, photo display,
+editable fields, version conflicts, confirmation dialogs and retained drafts.
+A relative /api proxy avoids cross-origin deployment assumptions in the local demo.
+Component tests verify validation/cancel/conflicts; actual Chrome/API tests verify
+the lifecycle and safe text rendering. Visual/keyboard inspection corrected link
+hit areas, post-delete focus and enlarged-layout behavior. The resulting container
+queries respond to usable content width. This supplies GUI iteration, component/
+system testing and regression evidence (test-results.md). Screenshots show the real
+application with synthetic test data. Codex implemented/reviewed; UAT remains pending.

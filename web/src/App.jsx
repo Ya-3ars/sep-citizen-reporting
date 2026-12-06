@@ -1,74 +1,57 @@
-import { useEffect, useState } from 'react';
-import { fetchReports } from './api';
+import { useEffect, useRef, useState } from 'react';
+import { fetchReport, fetchReports } from './api';
+import { categories, statuses, formatDate } from './report';
+import ReportDetail from './ReportDetail';
 import './App.css';
-
-function App() {
-  const [reports, setReports] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  function load() {
-    setLoading(true);
-    setError(null);
-    fetchReports()
-      .then((data) => setReports(data))
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
+export default function App() {
+  const [reports, setReports] = useState([]), [selected, setSelected] = useState(null);
+  const [loading, setLoading] = useState(true), [opening, setOpening] = useState(false);
+  const [error, setError] = useState(null), [editing, setEditing] = useState(false), [notice, setNotice] = useState('');
+  const heading = useRef(null), readSequence = useRef(0);
+  useEffect(() => {
+    document.documentElement.lang = 'de'; document.title = 'City Reports – Meldungsübersicht';
+    const controller = new AbortController();
+    fetchReports(controller.signal).then(setReports).catch(failure => { if (failure.name !== 'AbortError') setError(failure); }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
+  }, []);
+  async function refresh() {
+    setLoading(true); setError(null); setNotice('');
+    try { setReports(await fetchReports()); }
+    catch (failure) { setError(failure); }
+    finally { setLoading(false); }
   }
-
-  useEffect(load, []);
-
-  return (
-    <div className="dashboard">
-      <header className="dashboard-header">
-        <h1>City Reports — Staff Dashboard</h1>
-        <button type="button" onClick={load}>Refresh</button>
-      </header>
-
-      {loading && <p className="state">Loading reports…</p>}
-
-      {error && (
-        <div className="state error">
-          <p><strong>Could not load reports.</strong></p>
-          <p>{error}</p>
-          <p className="hint">
-            The backend endpoint <code>GET /api/reports</code> is still a stub
-            (HTTP 501). This error is expected until the backend list endpoint
-            is implemented — it confirms the web app is reaching the backend.
-          </p>
-        </div>
-      )}
-
-      {!loading && !error && reports.length === 0 && (
-        <p className="state">No reports yet.</p>
-      )}
-
-      {!loading && !error && reports.length > 0 && (
-        <table className="reports">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Title</th>
-              <th>Category</th>
-              <th>Status</th>
-              <th>Created</th>
-            </tr>
-          </thead>
-          <tbody>
-            {reports.map((r) => (
-              <tr key={r.id}>
-                <td>{r.id}</td>
-                <td>{r.title}</td>
-                <td>{r.category}</td>
-                <td>{r.status}</td>
-                <td>{r.createdAt}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-    </div>
-  );
+  async function open(id) {
+    if (editing) return;
+    const sequence = ++readSequence.current;
+    setOpening(true); setError(null); setSelected(null); setNotice('');
+    try { const report = await fetchReport(id); if (sequence === readSequence.current) setSelected(report); }
+    catch (failure) { if (sequence === readSequence.current) setError(failure); }
+    finally { if (sequence === readSequence.current) setOpening(false); }
+  }
+  function close() { readSequence.current++; setSelected(null); setOpening(false); setEditing(false); requestAnimationFrame(() => heading.current?.focus()); }
+  function removed(id) { setReports(previous => previous.filter(report => report.id !== id)); close(); setNotice('Die Meldung ist nicht mehr in der Übersicht vorhanden.'); }
+  return <div className="page">
+    <header>City Reports</header>
+    <main><h1 ref={heading} tabIndex="-1">Meldungsübersicht</h1>
+      {notice && <p role="status">{notice}</p>}
+      {error && <div role="alert" className="error"><p><strong>Meldungen konnten nicht geladen werden.</strong><br />{error.message}</p><button onClick={refresh} disabled={loading}>Erneut laden</button></div>}
+      <div className={'workspace' + (selected || opening ? ' has-detail' : '')}>
+        <section className="overview" aria-label="Meldungen" aria-busy={loading}>
+          <button className="text-button refresh" disabled={loading || editing || opening} onClick={refresh}>Aktualisieren</button>
+          {editing && <p className="metadata">Beenden Sie die Bearbeitung, um eine andere Meldung zu öffnen.</p>}
+          {loading ? <p role="status">Meldungen werden geladen …</p> : reports.length === 0 ? <p>Noch keine Meldungen vorhanden.</p> :
+            <table><caption className="visually-hidden">Eingegangene Meldungen, neueste zuerst</caption><thead><tr><th>Meldung</th><th>Status</th><th>Eingang</th><th>Ort / Foto</th></tr></thead>
+              <tbody>{reports.map(report => <tr key={report.id} className={selected?.id === report.id ? 'selected' : ''}>
+                <td><span>{categories[report.category]}</span><br /><a href={'#report-' + report.id} aria-current={selected?.id === report.id ? 'true' : undefined} aria-disabled={editing} onClick={event => { event.preventDefault(); open(report.id); }}>
+                  <span className="visually-hidden">Meldung {report.id}: </span>{report.description.length > 95 ? report.description.slice(0, 95) + '…' : report.description}</a></td>
+                <td data-label="Status">{statuses[report.status]}</td><td data-label="Eingang">{formatDate(report.createdAt)}</td>
+                <td data-label="Ort / Foto">{report.latitude.toFixed(4)}, {report.longitude.toFixed(4)}<br />{report.photoUrl ? 'Mit Foto' : 'Ohne Foto'}</td>
+              </tr>)}</tbody></table>}
+        </section>
+        {opening && <p className="detail" role="status">Meldung wird geladen …</p>}
+        {selected && <ReportDetail key={selected.id} initial={selected} onEditing={setEditing} onClose={close} onDelete={removed}
+          onChange={updated => setReports(previous => previous.map(report => report.id === updated.id ? updated : report))} />}
+      </div>
+    </main>
+  </div>;
 }
-
-export default App;

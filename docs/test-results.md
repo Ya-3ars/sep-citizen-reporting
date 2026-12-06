@@ -113,3 +113,22 @@ The final map regression passed in ten seconds. Camera/picker system-UI cancella
 EXIF orientation and expanded runtime/visual checks continue in T07.
 Android CI setup initially requested the removed SDK 'tools' package; it now requests
 platform-tools explicitly. Backend CI passed the timestamp precision fix at 8647075.
+
+## T06 — Staff website, 2026-12-06
+
+Codex ran npm lint (no warnings), six Vitest/Testing Library cases and production
+build, then Playwright against actual Chrome/Vite/backend/PostgreSQL. Browser flow
+passed list/detail/map/photo, validation, text/category/status save, stale-writer
+feedback with retained draft, explicit reload, cancel/confirm delete, image removal,
+focus restoration, literal XSS text, 390px layout and 200% CSS zoom layout. Selected
+screenshots are in evidence/2026-12-06-web-*.png. CSS zoom is a rendering exercise;
+it is not claimed as native browser zoom or human acceptance. The image fixture is
+a synthetic one-pixel PNG, not a real municipal photograph.
+
+Browser tests found wrapped inline links had unreliable hit targets: block links
+now provide >=44px targets. Deletion focus restoration moved after dialog cleanup.
+Visual review found squeezed columns at 200%; container queries now select layout
+from actual available width. Retest passed. Two synthetic IDs from the first timed
+out browser run were explicitly cleaned up; later tests clean their own IDs.
+No historical HTML source was edited. Framework-generated ignored build HTML is
+not maintained as project documentation.
