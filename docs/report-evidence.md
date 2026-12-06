@@ -169,3 +169,14 @@ consistency, equivalence classes/boundaries and structural failure-path testing.
 All 29 backend tests passed, including concurrent requests and injected rollback;
 see test-results.md. Actual client flows remain pending. Codex implemented and
 reviewed this milestone; no independent human acceptance is claimed.
+
+### E-006 — T03 concurrent staff writes, 2026-12-06
+
+Codex implemented full editable-field replacement and versioned deletion. Explicit
+version comparison provides clear stale-client feedback; JPA optimistic locking at
+flush also protects overlapping transactions. Cascading photo removal shares the
+transaction, as verified with an injected failure. The original creation fingerprint
+survives staff changes so lost-response retries still reconcile correctly. All 33
+backend tests passed (test-results.md). This supplies concrete concurrency, CRUD,
+rollback and regression evidence for architecture/QA. Browser interaction remains
+pending T06; Codex performed implementation and inspection.

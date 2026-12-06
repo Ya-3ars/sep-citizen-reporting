@@ -30,10 +30,10 @@ public class ReportController {
         return ResponseEntity.ok().contentType(MediaType.parseMediaType(photo.mimeType()))
                 .cacheControl(CacheControl.noStore()).header("X-Content-Type-Options","nosniff").body(photo.bytes());
     }
-    @PutMapping("/{id}") public ResponseEntity<Void> update(@PathVariable long id, @RequestBody UpdateReportRequest body) {
-        return ResponseEntity.status(501).build();
+    @PutMapping("/{id}") public ReportDto update(@PathVariable long id, @RequestBody UpdateReportRequest body) {
+        return service.update(id,body);
     }
     @DeleteMapping("/{id}") public ResponseEntity<Void> delete(@PathVariable long id, @RequestParam long version) {
-        return ResponseEntity.status(501).build();
+        service.delete(id,version); return ResponseEntity.noContent().build();
     }
 }

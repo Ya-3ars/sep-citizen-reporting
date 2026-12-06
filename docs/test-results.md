@@ -56,3 +56,14 @@ Four simultaneous equal request IDs produced one report. A failing photo-insert
 trigger rolled back the report too. Test schemas are isolated from application data.
 Inspection added explicit rejection of NUL/unpaired surrogates before PostgreSQL
 storage; regression passed. Client and real HTTP upload-limit tests remain pending.
+
+## T03 — Staff writes, 2026-12-06
+
+Codex ran ./mvnw -B clean verify: 33 tests passed on Java 17/PostgreSQL 16.16.
+TC-3/TC-4 API checks cover category/text/status edits, reopening, immutable creation
+metadata, original submission retry after editing, stale update/delete conflicts,
+missing/negative versions and fields, legacy PARKING retention/conversion, cascade
+removal and repeated-delete 404. Two simultaneous staff writes returned 200/409
+with one version increment. An injected photo-delete failure retained both rows.
+Inspection checked transaction boundaries, flush-time conflicts, and no-op updates
+(which still advance version/time). Published T01 backend CI also passed.

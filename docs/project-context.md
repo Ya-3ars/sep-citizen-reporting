@@ -88,7 +88,7 @@ migration preservation and repository round-trip/cascade/version/uniqueness.
 The application database was backed up to /private/tmp/sep-before-implementation.sql
 and successfully migrated at startup. Its report/photo/app_user tables are empty.
 T02 create/list/detail/photo routes are implemented; 29 backend tests pass.
-PUT/DELETE remain pending T03.
+T03 versioned edits/deletion are implemented; all 33 backend tests pass.
 
 Android has minSdk 24, compile/target SDK 37, AGP 9.4.1, Gradle 9.6.0, JDK 25 for
 Gradle, Java source compatibility 11, and a connection-test Activity. Its base is
@@ -119,14 +119,14 @@ Closed design/scaffold cards represent delivered planning/setup. Requirements #1
 and QA #11 had documents but pending review/tooling/execution. The implementation
 plan maps T01–T09 to existing issues. Refresh live state when acting on a task.
 Preparation updated and verified 33 issue bodies and three titles. Issue/board
-statuses were left unchanged. Preparation and T01 are published. T02 is verified; next task is T03 staff writes.
+statuses were left unchanged. Preparation and T01 are published. T01–T03 are verified; next task is T04 Android map/GPS.
 Ensure preparation is checkpointed before feature edits. Each meaningful
 task includes report evidence, test results, and a current-state update. Add the
 component's repeatable local/CI checks as specified in implementation-plan.md.
 For a whole-app implementation request, continue through T01–T07 automatically
 with verified task checkpoints and feasible UI polish. The run contract defines
 the expected technical handoff. Prepare volunteer UAT materials; real sessions
-and final coursework review remain separate human activities. T01/T02 are complete; T03 is next. The backend/test GitHub cards are In Progress.
+and final coursework review remain separate human activities. T01–T03 are complete; T04 is next. The backend/test GitHub cards are In Progress.
 
 Planned roles are Simon architecture/backend, Anna PM, Yoana Android, Charlene web,
 and Louis QA/documentation. Kanban uses Todo/In Progress/Done, pull-based work,

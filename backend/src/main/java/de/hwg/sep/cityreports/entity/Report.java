@@ -50,6 +50,7 @@ public class Report {
     public void setLongitude(BigDecimal value) { longitude = value; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
+    public void setUpdatedAt(Instant value) { updatedAt = value; }
     public Long getVersion() { return version; }
     public UUID getClientRequestId() { return clientRequestId; }
     public void setClientRequestId(UUID value) { clientRequestId = value; }

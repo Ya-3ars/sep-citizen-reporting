@@ -172,4 +172,76 @@ class ApplicationIntegrationTest {
             }
         }
     }
+
+    org.springframework.test.web.servlet.ResultActions update(long id, long version, String description, String category, String status) throws Exception {
+        return mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put("/api/reports/"+id)
+                .contentType("application/json").content(json.writeValueAsBytes(java.util.Map.of(
+                        "description",description,"category",category,"status",status,"version",version))));
+    }
+    @Test void editReopenRetryAndVersionedPhotoDeletion() throws Exception {
+        UUID key=UUID.randomUUID(); byte[] bytes=PhotoServiceTest.image("png",2,2);
+        var created=json.readTree(create(key,"Original",bytes).andReturn().getResponse().getContentAsString());
+        long id=created.get("id").asLong();
+        var edited=json.readTree(update(id,0," Korrigiert ","POLLUTION","RESOLVED")
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk()).andReturn().getResponse().getContentAsString());
+        assertThat(edited.get("description").asText()).isEqualTo("Korrigiert");
+        assertThat(edited.get("version").asLong()).isEqualTo(1);
+        assertThat(edited.get("createdAt")).isEqualTo(created.get("createdAt"));
+        assertThat(edited.get("latitude")).isEqualTo(created.get("latitude"));
+        assertThat(edited.get("updatedAt").asText()).isNotEqualTo(created.get("updatedAt").asText());
+        create(key,"Original",bytes).andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk());
+        update(id,0,"Lost writer","DEFECT","OPEN").andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isConflict());
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete("/api/reports/"+id+"?version=0"))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isConflict());
+        update(id,1,"Reopened","DEFECT","OPEN").andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk());
+        update(id,2,"Working","DEFECT","IN_PROGRESS").andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk());
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete("/api/reports/"+id+"?version=3"))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isNoContent());
+        assertThat(photos.count()).isZero(); assertThat(reports.count()).isZero();
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete("/api/reports/"+id+"?version=3"))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isNotFound());
+    }
+    @Test void invalidEditsPreserveDataAndLegacyParkingCanBeRetained() throws Exception {
+        var r=reports.saveAndFlush(report()); long id=r.getId();
+        update(id,0," ","DEFECT","OPEN").andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isBadRequest());
+        update(id,0,"Test","PARKING","OPEN").andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isBadRequest());
+        update(id,-1,"Test","DEFECT","OPEN").andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isBadRequest());
+        for (String field: java.util.List.of("description","category","status","version")) {
+            var body=json.createObjectNode().put("description","Test").put("category","DEFECT").put("status","OPEN").put("version",0);
+            body.remove(field);
+            mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put("/api/reports/"+id)
+                    .contentType("application/json").content(body.toString()))
+                    .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isBadRequest());
+        }
+        assertThat(service.get(id).version()).isZero(); assertThat(service.get(id).description()).isEqualTo("Testmeldung");
+        r.setCategory(Category.PARKING); reports.saveAndFlush(r);
+        update(id,1,"Legacy","PARKING","OPEN").andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk());
+        update(id,2,"Converted","DEFECT","RESOLVED").andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk());
+    }
+    @Test void simultaneousStaffWritersHaveOnlyOneWinner() throws Exception {
+        long id=reports.saveAndFlush(report()).getId();
+        var pool=java.util.concurrent.Executors.newFixedThreadPool(2); var start=new java.util.concurrent.CountDownLatch(1);
+        try {
+            var first=pool.submit(() -> { start.await(); return update(id,0,"First","DEFECT","OPEN").andReturn().getResponse().getStatus(); });
+            var second=pool.submit(() -> { start.await(); return update(id,0,"Second","POLLUTION","RESOLVED").andReturn().getResponse().getStatus(); });
+            start.countDown();
+            assertThat(java.util.List.of(first.get(10,java.util.concurrent.TimeUnit.SECONDS),second.get(10,java.util.concurrent.TimeUnit.SECONDS)))
+                    .containsExactlyInAnyOrder(200,409);
+            assertThat(service.get(id).version()).isEqualTo(1);
+        } finally { pool.shutdownNow(); }
+    }
+    @Test void failingDeleteRollsBackPhotoCascade() throws Exception {
+        var dto=service.create(new de.hwg.sep.cityreports.dto.CreateReportRequest(UUID.randomUUID(),"Keep",Category.DEFECT,
+                BigDecimal.ZERO,BigDecimal.ZERO),new org.springframework.mock.web.MockMultipartFile("photo","x.png","image/png",PhotoServiceTest.image("png",1,1))).report();
+        try (var c=DatabaseTestSupport.connection(); var st=c.createStatement()) {
+            st.execute("SET search_path TO "+SCHEMA);
+            st.execute("CREATE FUNCTION fail_delete() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'injected delete failure'; END $$");
+            st.execute("CREATE TRIGGER fail_delete BEFORE DELETE ON photo FOR EACH ROW EXECUTE FUNCTION fail_delete()");
+            try {
+                mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete("/api/reports/"+dto.id()+"?version=0"))
+                        .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isInternalServerError());
+                assertThat(reports.count()).isEqualTo(1); assertThat(photos.count()).isEqualTo(1);
+            } finally { st.execute("DROP TRIGGER fail_delete ON photo"); st.execute("DROP FUNCTION fail_delete()"); }
+        }
+    }
 }

@@ -93,4 +93,27 @@ public class ReportService {
     private Report find(long id) {
         ReportRules.id(id); return reports.findById(id).orElseThrow(ApiException::missingReport);
     }
+    @Transactional
+    public ReportDto update(long id, UpdateReportRequest input) {
+        Report r=find(id);
+        if (input == null) throw ApiException.invalid("report","Die Angaben fehlen.");
+        checkVersion(r,input.version());
+        String description=ReportRules.description(input.description());
+        if (input.category() == null || (input.category() == Category.PARKING && r.getCategory() != Category.PARKING))
+            throw ApiException.invalid("category","Bitte wählen Sie Schaden oder Verunreinigung.");
+        if (input.status() == null) throw ApiException.invalid("status","Bitte wählen Sie einen Status.");
+        r.setDescription(description); r.setCategory(input.category()); r.setStatus(input.status());
+        r.setUpdatedAt(java.time.Instant.now());
+        reports.flush();
+        return ReportDto.from(r,photos.existsByReportId(id));
+    }
+    @Transactional
+    public void delete(long id, long version) {
+        Report r=find(id); checkVersion(r,version);
+        reports.delete(r); reports.flush();
+    }
+    private void checkVersion(Report r, Long version) {
+        if (version == null || version < 0) throw ApiException.invalid("version","Die Version der Meldung fehlt oder ist ungültig.");
+        if (!version.equals(r.getVersion())) throw ApiException.conflict();
+    }
 }
