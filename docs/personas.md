@@ -25,7 +25,7 @@ a pile of fly-tipping. He has maybe a minute of attention before he moves on.
 - Report a problem in the moment, with as little friction as possible.
 - Show *where* it is without typing an address — the spot is often between
   buildings or has no obvious street number.
-- Add a photo so he doesn't have to describe the problem in words.
+- Add a photo to support a short written description of the problem.
 
 **Frustrations**
 - Forms that demand an account, a login, or lots of fields before he can submit.
@@ -34,9 +34,9 @@ a pile of fly-tipping. He has maybe a minute of attention before he moves on.
 
 **What this means for the product**
 - The submit flow must be fast and must work on a phone, outdoors.
-- Location is set by tapping the map (optionally pre-filled from GPS), never by
+- Location is set by tapping the map (pre-filled from GPS when available), never by
   typing an address.
-- A photo is attachable straight from the camera.
+- A photo is attachable from the system camera or photo picker.
 - After submitting he gets a clear confirmation that the report was received.
 
 ---
@@ -60,7 +60,7 @@ phone view.
 **Frustrations**
 - Reports arriving by phone, e-mail and paper with no single list.
 - Not being able to tell where a report actually is.
-- A cluttered list full of already-resolved items.
+- A cluttered list full of already-resolved items without a clear status.
 
 **What this means for the product**
 - Staff get a wide-screen **web dashboard**, not the phone app.

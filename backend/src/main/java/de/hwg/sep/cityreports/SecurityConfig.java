@@ -9,13 +9,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 /**
- * SCAFFOLD-STAGE security. The real public/staff split (below) will be enforced
- * once JWT auth is implemented. For now every endpoint is permitted so the skeleton
- * runs and the Android/Web teams can call the stubbed endpoints during parallel dev.
- *
- * Target contract (to enforce later):
- *   PUBLIC  — POST /api/reports, POST/GET /api/reports/{id}/photo, POST /api/auth/login
- *   STAFF   — GET /api/reports, GET/PUT/DELETE /api/reports/{id}
+ * Local demonstration configuration. The server binds to loopback and clients
+ * use the local web proxy or adb reverse. Staff login is outside the selected
+ * iteration. The remaining auth scaffold is scheduled for removal in task T01.
  */
 @Configuration
 public class SecurityConfig {
@@ -23,18 +19,14 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                // Stateless JSON API: CSRF tokens don't apply.
+                // Local API without cookie-based authentication.
                 .csrf(csrf -> csrf.disable())
-                // H2 console renders in a frame during local dev.
-                .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
                 .authorizeHttpRequests(auth -> auth
-                        // Public endpoints (already final per the contract):
+                        // Scaffold endpoints, superseded by docs/implementation-plan.md.
                         .requestMatchers(HttpMethod.POST, "/api/reports").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/reports/*/photo").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/reports/*/photo").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers("/h2-console/**").permitAll()
-                        // TODO: tighten to .authenticated() / .hasRole("STAFF") once JWT auth exists.
                         .anyRequest().permitAll()
                 );
         return http.build();

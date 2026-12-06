@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="980" viewBox="0 0 1440 980" role="img" aria-labelledby="title desc">
+  <title id="title">City Reports — Minimalismus und Fake Retro</title>
+  <desc id="desc">Gestaltungsstudie mit Serifenschrift, weißem Hintergrund, einfachen Formularen, Status als Klartext und zurückhaltenden Aktionen. Keine funktionsfähige Anwendung.</desc>
+  <style>
+    text { font-family: 'Times New Roman', Times, 'Liberation Serif', serif; fill: #171717; }
+    .body { font-size: 18px; } .meta { font-size: 16px; fill: #595959; }
+    .section { font-size: 24px; font-weight: bold; }
+    .red { fill: #9B1C1C; } .rule { stroke: #D6D6D6; stroke-width: 1; }
+    .control { fill: white; stroke: #767676; stroke-width: 1; }
+  </style>
+  <rect width="1440" height="980" fill="white"/>
+  <text x="48" y="65" font-size="32" font-weight="bold">City Reports</text>
+  <text x="48" y="102" class="body">Formular, Meldungsübersicht und Rückmeldungen</text>
+  <text x="1392" y="65" class="meta" text-anchor="end">Gestaltungsstudie · 06.12.2026</text>
+  <text x="1392" y="102" class="meta" text-anchor="end">Gemeinsame Richtung für Android und Web</text>
+  <line x1="48" y1="128" x2="1392" y2="128" stroke="#171717"/>
+
+  <text x="48" y="179" class="section">Typografie und Farbe</text>
+  <text x="48" y="243" font-size="32" font-weight="bold">Meldung erfassen</text>
+  <text x="48" y="285" font-size="24" font-weight="bold">Beschreibung</text>
+  <text x="48" y="331" class="body">Beschreiben Sie kurz, was Ihnen</text>
+  <text x="48" y="358" class="body">aufgefallen ist. Die Ortsangabe hilft,</text>
+  <text x="48" y="385" class="body">die Meldung richtig zuzuordnen.</text>
+  <text x="48" y="427" class="meta">Auch Beschriftungen und Bedienelemente</text>
+  <text x="48" y="451" class="meta">verwenden die gleiche Serifenschrift.</text>
+  <rect x="48" y="502" width="28" height="28" fill="#171717"/>
+  <text x="92" y="523" class="body">Text · #171717</text>
+  <rect x="48" y="552" width="28" height="28" fill="white" stroke="#767676"/>
+  <text x="92" y="573" class="body">Fläche · #FFFFFF</text>
+  <rect x="48" y="602" width="28" height="28" fill="#767676"/>
+  <text x="92" y="623" class="body">Feldrahmen · #767676</text>
+  <rect x="48" y="652" width="28" height="28" fill="#9B1C1C"/>
+  <text x="92" y="673" class="body">Fehler und Löschen · #9B1C1C</text>
+  <text x="48" y="733" class="meta">Feste Abstände, keine Schatten.</text>
+  <text x="48" y="757" class="meta">Eckige Flächen, gut lesbare Texte.</text>
+
+  <text x="488" y="179" class="section">Formulare und Aktionen</text>
+  <text x="488" y="208" class="meta">Alle Angaben außer dem Foto sind erforderlich.</text>
+  <text x="488" y="237" class="body">Beschreibung</text>
+  <rect x="488" y="253" width="420" height="128" class="control"/>
+  <text x="504" y="282" class="body">Die Straßenbeleuchtung an der Ecke</text>
+  <text x="504" y="309" class="body">ist seit gestern ausgefallen.</text>
+  <text x="488" y="417" class="body">Kategorie</text>
+  <rect x="488" y="433" width="420" height="48" class="control"/>
+  <text x="504" y="464" class="body">Schaden</text>
+  <path d="M876 452 l7 8 l7 -8" fill="none" stroke="#171717" stroke-width="1.5"/>
+  <text x="488" y="520" class="meta">Rückmeldung bei fehlendem Ort</text>
+  <text x="488" y="565" class="body red">Bitte wählen Sie einen Ort</text>
+  <text x="488" y="592" class="body red">auf der Karte.</text>
+  <rect x="488" y="649" width="204" height="48" fill="white" stroke="#171717"/>
+  <text x="590" y="680" font-size="18" font-weight="bold" text-anchor="middle">Meldung absenden</text>
+  <text x="810" y="680" class="body" text-anchor="middle" text-decoration="underline">Abbrechen</text>
+  <text x="488" y="749" class="body" text-decoration="underline">Zurück zur Übersicht</text>
+
+  <text x="964" y="179" class="section">Liste und Zustände</text>
+  <text x="982" y="226" font-size="16" font-weight="bold">Beschreibung / Datum</text>
+  <text x="1268" y="226" font-size="16" font-weight="bold">Status</text>
+  <line x1="964" y1="243" x2="1392" y2="243" stroke="#767676"/>
+  <rect x="964" y="250" width="428" height="104" fill="#F2F2F2"/>
+  <rect x="964" y="250" width="3" height="104" fill="#171717"/>
+  <text x="982" y="278" class="body" text-decoration="underline">Straßenbeleuchtung defekt</text>
+  <text x="982" y="309" class="meta">Schaden · 06.12.2026</text>
+  <text x="982" y="333" class="meta">49.4774, 8.4452 · Foto vorhanden</text>
+  <text x="1270" y="278" font-size="16">Offen</text>
+  <line x1="964" y1="359" x2="1392" y2="359" class="rule"/>
+  <text x="982" y="391" class="body" text-decoration="underline">Überfüllter Mülleimer</text>
+  <text x="982" y="421" class="meta">Verunreinigung · 05.12.2026</text>
+  <text x="1270" y="391" font-size="16">Erledigt</text>
+  <line x1="964" y1="444" x2="1392" y2="444" class="rule"/>
+  <text x="964" y="498" font-size="16">Offen</text>
+  <text x="1052" y="498" font-size="16">In Bearbeitung</text>
+  <text x="1212" y="498" font-size="16">Erledigt</text>
+  <text x="964" y="569" font-size="20" font-weight="bold">Destruktive Aktion</text>
+  <text x="964" y="620" class="body red" text-decoration="underline">Meldung löschen</text>
+  <text x="964" y="667" class="meta">Mit eindeutiger Bestätigung im Dialog.</text>
+  <rect x="960" y="708" width="212" height="56" fill="none" stroke="#171717" stroke-width="3"/>
+  <rect x="964" y="712" width="204" height="48" fill="white" stroke="#171717"/>
+  <text x="1066" y="743" class="body" font-weight="bold" text-anchor="middle">Speichern</text>
+  <text x="1192" y="743" class="meta">Sichtbarer Fokus</text>
+
+  <line x1="48" y1="821" x2="1392" y2="821" class="rule"/>
+  <text x="48" y="858" font-size="18" font-weight="bold">Karten und Fotos</text>
+  <text x="244" y="858" class="body">Behalten ihre natürlichen Farben. Kein Graustufenfilter auf Karten oder Nutzerfotos.</text>
+  <text x="48" y="903" class="meta">Die Anordnung zeigt Gestaltungsbausteine. Die tatsächlichen App-Seiten folgen den beschriebenen Nutzerabläufen.</text>
+  <text x="48" y="945" font-size="14" fill="#595959">Designstudie · keine funktionsfähige Anwendung · Spezifikation: docs/ui-guidelines.md</text>
+</svg>

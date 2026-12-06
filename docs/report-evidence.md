@@ -1,0 +1,144 @@
+# Report evidence
+
+Keep report material as implementation proceeds. This is a concise evidence index
+and development record, not the final paper or a second specification. The final
+paper follows [assignment pages 11–17](../00-Organisatorisches.pdf#page=11) and the
+meeting guidance in [project-context.md](project-context.md). On 2026-12-06 the
+user knew of no newer course instructions. Check again before final formatting.
+
+## Capture during every implementation task
+
+Before calling a meaningful task complete, add or update one short entry below.
+Record it in the same change as the implementation, while the reasoning is known.
+For a trivial follow-up, update its existing entry. Do not narrate every edit.
+
+- State the problem, implemented result, and relevant T/FR/UC/issue IDs.
+- Record significant decisions, the alternative considered, why it was rejected,
+  and the consequence or limitation. Link the current contract rather than copying it.
+- Connect the result to a specific SE concept and its actual code/test example.
+  Use the lecture page references below when helpful. Avoid unsupported pattern claims.
+- Link observed tests, important defects/fixes/retests, and useful screenshots.
+  Distinguish chosen, implemented, and verified behavior.
+- Identify the actual human/AI implementer and reviewer, date, and commit or
+  working-tree state. Planned issue ownership is recorded separately.
+
+If work stops mid-task, record what works, what failed, and the next concrete action
+in project-context.md. Save significant reasoning even when the task is incomplete.
+
+## Where information belongs
+
+| Material | Canonical location |
+|---|---|
+| Current requirements, contract, task order | pflichtenheft.md and implementation-plan.md |
+| Current progress, environment, next task/blocker | project-context.md |
+| Exact execution, expected/actual outcomes, retest | test-results.md |
+| Decision rationale, SE connection, report evidence index | This file |
+| Selected screenshots, short measurement summaries, participant notes | evidence/ with links from the relevant entry |
+| Source/work tracking | Commit/PR and existing GitHub issues/board |
+
+Keep evidence needed for the report in the repository; temporary /tmp paths do
+not serve as durable references. Name artifacts YYYY-MM-DD-task-topic.ext and
+record revision/environment in the entry. Retain a few useful images and concise
+results rather than build directories or raw logs. Screenshots must identify
+whether they show a prototype/probe or the actual application. Use synthetic
+report data, participant codes, and excerpts without credentials.
+
+## Coverage of the six assessed topics
+
+The page allocation is a drafting aid for approximately 20 text pages. The brief
+does not prescribe a per-topic split. Front matter and bibliography are additional.
+
+| Topic | Text pages | Material to gather as work lands |
+|---|---|---|
+| Introduction/context | 1 | Brief, local-demo scope, source of requirements |
+| Funktionalität | 3 | FR → UC → TC example, core/selected scope, real citizen/staff screenshots, concise results |
+| Eingesetzte Technik | 3 | Platform choice and viable alternatives, DB/photo choice, actual versions and framework/build-tool roles |
+| Softwarearchitektur | 4 | Component/interface view, one submit sequence, schema excerpt, DTO/service/repository boundaries and actual patterns |
+| Projektmanagement | 2 | Why Kanban fits, actual work flow/WIP practice, a few dated board snapshots, scope changes and actual contributions |
+| Qualitätssicherung | 5 | Representative cases/results, inspection findings, test levels/methods, failures and regression fixes, participant feedback and changes |
+| Werkzeugeinsatz | 2 | Tools actually used, what they did, concrete examples and limits, including AI assistance and human review |
+
+Use a representative UML use-case diagram and explain the engineering decisions.
+The functionality section is not a step-by-step user guide. Include the important
+working-app screenshots; probe images do not satisfy that final requirement.
+
+Useful theory anchors in 3Software Engineering ohne pw.pdf are process tailoring
+(22–39), requirements (65–81), architecture/interfaces (90–100), GUI/messages
+(109–116), verification/validation (145–167), and frameworks/patterns (183–201).
+2Modellierung_unlocked.pdf supports use cases (58–92), selective class detail
+(112–115), and interfaces/sequences/components (150–176). Record the page actually
+used when making a specific theoretical claim. Add external source title/URL and
+access date when it informs a substantive decision; avoid retrospective invented citations.
+
+## Entry template
+
+Keep most entries around 80–150 words, with links carrying the detail.
+
+```text
+E-NNN | date | Txx / issue / requirement | chosen / implemented / verified
+Change and reason: problem → decision → alternative/trade-off.
+SE/report connection: concept, lecture/source, assessed topic.
+Evidence: code/commit, test-result entry, screenshot or defect/retest link.
+Limits/next: unverified behavior or consequence that matters.
+Contribution: actual implementer/reviewer and nature of AI assistance.
+```
+
+## Recorded material
+
+### E-001 — Preparation baseline, 2026-12-06
+
+Scope and contracts are chosen; product functionality remains scaffolded. The user
+selected PostgreSQL, GPS fallback, and statuses. Codex prepared the contracts and
+test mapping, corrected the platform rationale, and updated 33 GitHub issue bodies.
+Android/web share a backend; a responsive web-only solution was also viable. Photo
+BYTEA storage and one transaction simplify consistency, with larger DB backups as
+a trade-off. Retry IDs/version checks address uncertain writes/concurrent edits.
+These are architecture and QA topics, recorded in implementation-plan.md.
+
+Observed setup evidence is in [test-results.md](test-results.md) and
+[map-compatibility.md](map-compatibility.md): backend build/startup, PostgreSQL
+restart persistence, and Android map probe passed. OSMDroid is archived; product
+flows and API 24 runtime remain unverified. Evidence artifacts are linked there.
+State is an uncommitted preparation tree based on 0a3ad82. Codex performed the
+recorded preparation checks; no independent human test session is claimed.
+
+### E-002 — Institutional visual direction, 2026-12-06
+
+Chosen for T04–T06; implementation and usability validation remain pending. The
+user proposed public institutional sites and confirmed five choices: a shared
+Android/web style, serif throughout, monochrome with restrained red, roomy
+overview/detail on wide screens, and composed flat controls. This supersedes the
+generic teal/Material appearance. Codex inspected the Federal Reserve homepage
+and CSS; Congress.gov presented an access check. Source URLs, observations, and
+specific tokens are in [ui-guidelines.md](ui-guidelines.md). The linked style sheet
+is a design specimen. Both fonts and controls preserve readable sizes and feedback.
+
+Report connection: GUI/messages (SE pp.109–116), usability and validation (QA-04/09),
+and the consequences of design choices. The visual preference is user input; it
+does not establish usability. Codex authored the guideline/specimen and the user
+selected the direction. No working-screen review or participant test is claimed.
+Codex also rendered and visually inspected the specimen. Calculated contrast on
+white is 17.93:1 for primary text, 7.00:1 for secondary text, 8.15:1 for error text,
+and 4.54:1 for input borders. These verify the chosen palette pairs, not complete
+application accessibility. The PNG and source-reference screenshot are linked
+from the guideline and retained under evidence/.
+The [initial specimen](evidence/2026-12-06-ui-style-sheet-initial.png) is retained
+to distinguish this first direction from the subsequent refinement.
+
+### E-003 — Minimalism refinement, 2026-12-06
+
+The user clarified the target as minimalism/fake retro and requested explicit
+rules against generic generated-design habits. Codex reviewed its own draft,
+replaced framed status badges and heavy filled primary actions, and added rules
+against decorative cards, invented dashboard elements, repeated copy, and nostalgic
+ornaments. A subtraction pass now checks that every element serves information,
+action, or state. The guide and specimen carry the updated baseline for T04–T06.
+
+This is user-directed design refinement, relevant to GUI design and iteration in
+the report. It is not a validated method of identifying AI-generated interfaces.
+The user supplied the intent; Codex translated it into concrete rules. Actual app
+usability and user acceptance remain pending, with accessibility requirements intact.
+Codex rendered and visually inspected the [refined specimen](evidence/2026-12-06-ui-style-sheet.png);
+no clipping or overlap was observed. The palette and its verified contrast are unchanged.
+The user subsequently said they liked the result. This records approval of the
+refined visual direction; it is not a working-app UAT result.

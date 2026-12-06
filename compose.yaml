@@ -1,0 +1,21 @@
+name: sep-cityreports
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: cityreports
+      POSTGRES_USER: cityreports
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-cityreports-local}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cityreports -d cityreports"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  postgres-data:

@@ -1,6 +1,7 @@
 # Pflichtenheft — City Reports
 
-Status: draft (WS 2026/27). Owner: Anna. Issue #14.
+Status — implementation baseline updated 2026-12-06. Owner Anna. Issue #14.
+Technical contract and tasks are in [implementation-plan.md](implementation-plan.md).
 
 ## 0. Nature of this document
 
@@ -19,10 +20,14 @@ Contractual elements (delivery terms, acceptance clauses, pricing) are deliberat
 omitted — they have no meaning without a customer and are out of scope for this
 module.
 
-Scope is the **core** functionality the assignment asks for. Team-added ideas are
-recorded in §4 as explicitly optional so the boundary is visible, but they are not
-specified in depth (Melcher: do the asked-for scope well rather than adding
-unrequested functionality).
+Scope includes the assignment core plus the user-selected GPS prefill and report
+status features. Their team origin remains recorded in §4.
+
+The exact wording on assignment page 7 is “mit Ortsangabe (auf Karte), textueller
+Beschreibung und ggf. einem Foto” and “diese Meldungen einsehen, ggf. bearbeiten
+und nach Erledigung wieder löschen.” Description and map location are required.
+Attaching a photo to a particular report is optional. Staff editing includes
+category/description changes. Status tracking is a selected extension.
 
 ## 1. Purpose & context
 
@@ -30,13 +35,13 @@ City Reports lets **citizens** report defects and pollution in public space, eac
 with a category, a free-text description, a map location and an optional photo, and
 lets **city staff** view, edit and delete those reports. Citizens use a native
 **Android app**; staff use a **web dashboard**; both share one **Spring Boot backend**
-with a persistent **PostgreSQL (Supabase)** database. See `personas.md` for the two
+with a persistent **local PostgreSQL** database. See `personas.md` for the two
 intended users and `use-cases.md` for the behaviour.
 
 ## 2. Priorities & sources
 
-- **Priority:** *Core* = required to satisfy the brief; *Optional* = valuable but
-  explicitly not required.
+- **Priority** — Core covers the brief, Selected covers approved team additions,
+  and Deferred covers optional functionality outside this iteration.
 - **Source:** *Brief* = stated in Melcher's assignment; *Implied* = necessary
   consequence of the brief; *Team* = our own addition.
 
@@ -51,43 +56,38 @@ Each maps to a use case (`use-cases.md`) and is covered by test cases
 | **FR-02** | A report has a category (defect or pollution). | Citizen | Core | Brief | UC-1 | TC-1.1, TC-1.2 |
 | **FR-03** | A report has a free-text description; it is mandatory. | Citizen | Core | Brief | UC-1 | TC-1.1, TC-1.4 |
 | **FR-04** | A citizen can optionally attach a photo to a report. | Citizen | Core | Brief | UC-1 | TC-1.1, TC-1.2 |
-| **FR-05** | A citizen sets the report location by selecting a point on a map; it is mandatory. | Citizen | Core | Brief | UC-1 | TC-1.1, TC-1.3 |
+| **FR-05** | A report has a required location shown on a map, set by manual selection or GPS prefill with correction available. | Citizen | Core | Brief | UC-1 | TC-1.1, TC-1.3 |
 | **FR-06** | A staff member can view all submitted reports, including each report's detail, photo and location. | Staff | Core | Brief | UC-2 | TC-2.1, TC-2.2 |
 | **FR-07** | A staff member can edit a report's details. | Staff | Core | Brief | UC-3 | TC-3.1, TC-3.2 |
 | **FR-08** | A staff member can delete a report. | Staff | Core | Brief | UC-4 | TC-4.1, TC-4.2 |
 | **FR-09** | Reports submitted by citizens are visible to staff — i.e. data is shared through one central store. | Both | Core | Implied | UC-1→UC-2 | TC-1.1 + TC-2.1 |
 
-## 4. Functional requirements (optional)
+## 4. Team extensions and deferred requirements
 
-Recorded for completeness and to mark the scope boundary; **not** specified as full
-use cases and not planned for this iteration unless core work finishes early.
+Original IDs are preserved. The user selected FR-O2 and FR-O5 on 2026-12-06.
 
-| ID | Requirement | Actor | Priority | Source |
-|----|-------------|-------|----------|--------|
-| FR-O1 | Parking-violation report category (3rd category). | Citizen | Optional | Brief (marked optional) |
-| FR-O2 | GPS auto-fill of the map location on the device. | Citizen | Optional | Team |
-| FR-O3 | Staff authentication / login. | Staff | Optional | Team |
-| FR-O4 | Map overview of all report locations for staff. | Staff | Optional | Team |
-| FR-O5 | Report status tracking (open → in progress → resolved). | Staff | Optional | Team |
+| ID | Requirement | Actor | Priority | Source | Use case and tests |
+|----|-------------|-------|----------|--------|--------------------|
+| FR-O1 | Parking-violation report category | Citizen | Deferred | Brief, explicitly optional | Existing legacy records remain readable |
+| FR-O2 | GPS prefill, with manual map selection on denial/failure and user correction | Citizen | Selected | User decision | UC-1, TC-1.6–1.8 |
+| FR-O3 | Staff authentication/login | Staff | Deferred | Team | Local demonstration uses loopback access |
+| FR-O4 | Map overview of all reports | Staff | Deferred | Team | UC-2 includes a map for an individual report |
+| FR-O5 | Report status OPEN / IN_PROGRESS / RESOLVED, editable by staff | Staff | Selected | User decision | UC-1/UC-2/UC-3, TC-3.5 |
 
 ## 5. Non-functional requirements
 
-Unlike functional requirements, NFRs are cross-cutting (they constrain *all* use
-cases), so most are **not** verified by a single `input → expected result` test case.
-Each therefore carries a **verification method**: *Inspection* (static check of
-code/config/stack — the Softwareinspektion half of V&V), *Integration test*, or
-*UAT / Oberflächentest* (manual walkthrough against the personas). Two of them
-(NFR-07, NFR-08) are the generalised rule behind functional test cases that already
-exist, so they are verified by those TCs.
+Non-functional requirements describe qualities and constraints. Each has an
+observable verification method. Inspections, executable tests, and user sessions
+contribute complementary evidence. Record results through the test plan.
 
 | ID | Requirement | Category | Priority | Verification method | Rationale / source |
 |----|-------------|----------|----------|---------------------|--------------------|
-| **NFR-01** | Data is held in a **persistent, real database** (PostgreSQL via Supabase), not an in-memory store. | Reliability / data | Core | Inspection (config) + integration test: write then read back via a separate connection | Explicit Melcher requirement; reports must survive restarts and be shared across clients. |
-| **NFR-02** | Citizen and staff clients communicate with the backend over a documented **REST/HTTP API** returning JSON. | Interoperability | Core | Inspection (API docs) + system level: both clients consume the same API | Two heterogeneous clients (Android + web) share one backend. See Schnittstellen. |
-| **NFR-03** | The citizen submit flow is **usable on a phone, outdoors, one-handed**, and requires no account. | Usability | Core | UAT / Oberflächentest against persona Markus | Persona Markus; Melcher stressed Bedienerfreundlichkeit + appealing UI. |
-| **NFR-04** | The staff dashboard is a **wide-screen web UI** suited to processing many reports. | Usability | Core | UAT / Oberflächentest against persona Sabine | Persona Sabine; matches the hybrid architecture decision. |
-| **NFR-05** | The system is implemented in **Java (backend + Android) and JavaScript/TypeScript (web)**; mobile client is **Android**. | Constraint | Core | Inspection (codebase / build files) | Mandatory language/platform constraint from the brief. |
-| **NFR-06** | Map data and rendering use **OpenStreetMap** (Leaflet on web, OSMDroid on Android). | Constraint / tech | Core | Inspection (dependencies) + UAT: map renders and is interactive | Recommended by the brief; map is core functionality. |
+| **NFR-01** | Reports and photos are held in **persistent local PostgreSQL**. | Reliability / data | Core | Inspection + PostgreSQL integration tests + application/DB restart + backup/restore, QA-05 | Explicit Melcher requirement; reports must survive restarts and be shared across clients. |
+| **NFR-02** | Citizen and staff clients communicate with the backend over the documented **REST/HTTP API**, using JSON metadata and multipart/image transfer for photos. | Interoperability | Core | Inspection (API docs) + system level: both clients consume the same API | Two heterogeneous clients (Android + web) share one backend. See Schnittstellen. |
+| **NFR-03** | The citizen submit flow is **usable on a phone, outdoors, one-handed**, and requires no account. | Usability | Core | Observed submit tasks and volunteer feedback, QA-04/QA-09 | Persona Markus; Melcher stressed Bedienerfreundlichkeit + appealing UI. |
+| **NFR-04** | The staff dashboard is a **wide-screen web UI** suited to processing many reports. | Usability | Core | Observed staff tasks and volunteer feedback, QA-04/QA-09 | Persona Sabine; matches the hybrid architecture decision. |
+| **NFR-05** | The system is implemented in **Java (backend + Android) and JavaScript/TypeScript (web)**; mobile client is **Android**. | Constraint | Core | Inspection (codebase / build files) | Brief permits Java and/or JS/TS and requires Android for mobile. The chosen language split is a team decision. |
+| **NFR-06** | Map data and rendering use **OpenStreetMap** (Leaflet on web, OSMDroid on Android). | Constraint / tech | Core | Inspection (dependencies) + UAT: map renders and is interactive | OSM/Leaflet are brief recommendations. Library selections are team decisions. Map location is core functionality. |
 | **NFR-07** | Every action gives the user clear **feedback** (success confirmation or a specific error message). | Usability | Core | Covered by functional test cases TC-1.1, TC-1.3–1.5, TC-3.1–3.2, TC-4.1 (+ UAT) | Generalises the use cases' feedback flows; Melcher wants feedback described. |
 | **NFR-08** | Invalid input is **rejected with a specific message** and never silently stored. | Robustness | Core | Covered by functional test cases TC-1.3, TC-1.4, TC-3.2 | Generalises the UC-1/UC-3 exception flows. |
 
@@ -102,7 +102,7 @@ Brief (Lastenheft)
                                                       ← test-plan.md
 ```
 
-Every core functional requirement (FR-01…FR-09) traces forward to exactly one use
-case and at least two test cases, and back to the brief or a necessary implication of
-it. The non-functional requirements are verified through a mix of the usability
-(UAT) checklist and the integration tests against the real database.
+Each core requirement traces to its source, use cases, and tests. FR-09 spans
+submission and viewing. Selected GPS/status features retain their FR-O identifiers
+and join the same traceability chain. NFR verification methods are recorded above
+and in the QA plan.

@@ -4,7 +4,8 @@ A study reference for the team, and raw material for the report's *"eingesetzte 
 section. For every technology: **what it is · how it works · why it works that way ·
 what it does for us · why we chose it over alternatives.**
 
-Verified against the actual project files (versions current as of this draft).
+Updated 2026-12-06. See [implementation-plan.md](implementation-plan.md) for the
+selected contract and task order. The HTML comparison is historical.
 
 ---
 
@@ -15,10 +16,9 @@ Verified against the actual project files (versions current as of this draft).
 | Backend language | Java | 17 | Server-side logic |
 | Backend framework | Spring Boot | 3.3.5 | Web API + wiring |
 | Persistence | Spring Data JPA (Hibernate) | via Boot 3.3.5 | Object ↔ table mapping |
-| Dev database | H2 | via Boot | In-memory DB for dev/demo |
-| Prod database (target) | PostgreSQL | via Boot | Real relational DB |
+| Database | PostgreSQL | 16 in Compose | Persistent local data and photo bytes |
 | Validation | Jakarta Bean Validation | via Boot | Input checking |
-| Security | Spring Security | via Boot | Auth, password hashing |
+| HTTP configuration | Spring Security | via Boot | Local loopback demonstration |
 | Backend build | Maven | IntelliJ-bundled | Build + dependencies |
 | Android language | Java | (source compat 11) | App logic |
 | Android UI | XML layouts + AndroidX Views | AppCompat 1.6.1, ConstraintLayout 2.1.4, Material 1.10.0 | Screens |
@@ -26,7 +26,7 @@ Verified against the actual project files (versions current as of this draft).
 | Web framework | React | 19 | Staff dashboard UI |
 | Web build/dev server | Vite | 8 | Dev server + bundler |
 | Web linter | oxlint | 1 | Static code checks |
-| Maps (planned) | Leaflet + OpenStreetMap | — | Location display/picker |
+| Maps (selected) | OSMDroid + Leaflet + OSM | 6.1.20 / 1.9.4 | Android picker and web detail map |
 | Architecture style | Layered + REST client-server | — | Overall shape |
 
 ---
@@ -37,50 +37,54 @@ Verified against the actual project files (versions current as of this draft).
 - **What:** A statically-typed, compiled, object-oriented language running on the JVM.
 - **How:** Source compiles to bytecode; the JVM executes it (and JIT-compiles hot paths to native code). Strong typing catches many errors at compile time.
 - **Why that way:** "Write once, run anywhere" via the JVM; the type system and mature tooling favour large, maintainable codebases.
-- **For us:** The backend language. Version 17 is a Long-Term-Support release and is the version Android's toolchain plays well with (why we pinned 17, not newer).
-- **Chosen over:** Mandated by the professor (Java and/or JavaScript only). No real alternative for the backend.
+- **For us:** The backend language. Version 17 is a Long-Term-Support release and is the backend target. The Android Gradle daemon uses its separately configured JDK 25.
+- **Chosen over:** The brief permits Java and/or JavaScript/TypeScript. We selected Java for Spring and the team's Java knowledge.
 
 ### Spring Boot 3.3.5
 - **What:** A framework that turns Java into a productive web-application platform. It bundles an embedded web server (Tomcat), dependency injection, and "starters" that pre-wire common tech.
 - **How:** **Auto-configuration** — Boot inspects which libraries are on the classpath and configures sensible defaults automatically (see a JPA starter → it sets up a datasource + ORM). **Dependency Injection / Inversion of Control** — you annotate classes (`@RestController`, `@Service`, `@Repository`) and Spring instantiates and connects them for you, as singletons, instead of you writing `new` everywhere.
 - **Why that way:** Convention over configuration. It removes the mountain of boilerplate that plain Java web apps needed, so a small team ships features instead of plumbing.
-- **For us:** Hosts our REST API (`/api/reports`, `/api/auth/login`), wires the controllers → services → repositories, runs the embedded server on port 8080 — no separate server to install.
+- **For us:** Hosts our REST API (`/api/reports`), will wire controllers → services → repositories during implementation, runs the embedded server on port 8080 — no separate server to install.
 - **Chosen over:** Plain Java Servlets / Jakarta EE (far more boilerplate, more manual setup) and Quarkus/Micronaut (capable, but Spring Boot has the largest community and the most tutorials, which matters for a student team — when stuck, the answer exists online).
 
-### Spring Data JPA + Hibernate
-- **What:** An **ORM** (Object-Relational Mapping) layer. JPA is the Java standard/specification; Hibernate is the implementation Boot uses.
-- **How:** You write plain Java entity classes (`Report`, `User`, `Photo`) annotated with `@Entity`; Hibernate maps each class to a table and each field to a column, and generates the SQL for you. "Repository" interfaces (e.g. `ReportRepository extends JpaRepository`) give you CRUD methods for free — you declare a method name like `findByStatus(...)` and Spring Data writes the query.
-- **Why that way:** Lets you think in objects, not SQL strings; reduces hand-written, error-prone SQL; and abstracts the specific database so you can swap H2 for PostgreSQL without code changes.
-- **For us:** Our three entity classes *are* the database schema (`ddl-auto=update` makes Hibernate create/update the tables from them). This is how we "programmed the DB" — no hand-written SQL.
-- **Chosen over:** Raw JDBC (manual SQL + manual result mapping, verbose and error-prone) or MyBatis (more SQL control, but more work). JPA is the standard taught in most SE courses and is the Spring default.
+### Spring Data JPA and Hibernate
 
-### H2 (development / demo database)
-- **What:** A lightweight relational database written in Java that can run **in-memory** (inside the app's own process).
-- **How:** When the app starts, Spring launches H2 in RAM (`jdbc:h2:mem:cityreports`). Hibernate creates the tables; data lives in memory and disappears when the app stops. A web console (`/h2-console`) lets you inspect it.
-- **Why that way:** Zero setup — no database server to install, configure, or host. Ideal for development and for a demo on a single machine.
-- **For us:** The **default** DB. It's why the app "just runs" after clicking Run, and why the demo needs nothing hosted anywhere. (For the demo we can switch to H2 *file-mode* so seeded data survives restarts.)
-- **Chosen over:** Running PostgreSQL locally during dev (needs install + a running server — friction we avoided) or SQLite (fine, but H2 integrates more naturally with the JPA/Spring ecosystem and speaks standard SQL).
+- **What** — JPA specifies object-relational mapping. Hibernate implements it.
+  Spring Data supplies repositories and query-method implementations.
+- **How** — Entity annotations map Java fields and relationships to columns and
+  foreign keys. Repository interfaces provide queries and persistence operations.
+- **For us** — Report and Photo are the selected persistent entities. T01 introduces
+  Flyway schema migrations and Hibernate validation. The current scaffold still
+  uses automatic schema updates. PostgreSQL-specific behavior needs real DB tests.
+- **Choice** — Fits Spring and the existing Java entities, while reducing routine
+  JDBC mapping code. Explicit SQL migrations preserve a reviewable schema history.
 
-### PostgreSQL (production target — configured, not required to run)
-- **What:** A powerful, open-source, production-grade relational database server.
-- **How:** Runs as a separate server process; apps connect over the network (`jdbc:postgresql://localhost:5432/...`). We have a dedicated Spring profile (`application-postgres.properties`) that points the app at it.
-- **Why that way:** Real deployments need a persistent, concurrent, robust DB — H2-in-memory isn't that. Postgres is the standard open-source choice.
-- **For us:** The "if this went live" target. We do **not** run it for the project. Its value is demonstrating that our app is **database-agnostic via JPA** — switching from H2 to PostgreSQL is a one-line profile change, **no code changes**. That's a clean architecture talking point.
-- **Chosen over:** MySQL/MariaDB (comparable; Postgres is generally preferred for standards-compliance and features) or a cloud DB (overkill, costs money, needs hosting).
+### PostgreSQL 16
+
+- **What** — A persistent relational server with transactions and constraints.
+- **How** — Spring connects through JDBC. Compose supplies a PostgreSQL 16 service
+  with a named data volume and loopback port binding.
+- **For us** — Development, local demonstration, and database integration tests.
+  Report metadata and photo BYTEA data share one transaction, deletion, and backup.
+- **Choice** — Melcher requires persistent storage. The user selected PostgreSQL.
+  Local hosting fits the laptop/emulator demo. Supabase was a hosting suggestion.
+- **Setup** — [backend/README.md](../backend/README.md) describes the default
+  PostgreSQL configuration. Record provisioning and persistence checks as they run.
 
 ### Jakarta Bean Validation
 - **What:** A standard for declaring input rules with annotations (`@NotNull`, `@Size`, etc.).
 - **How:** You annotate DTO fields; Spring validates incoming request bodies automatically and rejects bad input with HTTP 400 before it reaches your logic.
 - **Why that way:** Declarative validation keeps rules next to the data and out of the business logic.
-- **For us:** Guards the API — e.g. a report submission missing a required field is rejected cleanly.
+- **For us:** Selected for API validation. DTO constraints and controller validation are implemented in T02, together with structured errors.
 - **Chosen over:** Hand-written `if` checks in every controller (repetitive, easy to forget).
 
-### Spring Security + BCrypt
-- **What:** The framework's security layer; BCrypt is a password-hashing algorithm.
-- **How:** Spring Security filters every HTTP request through a configurable chain (our `SecurityConfig`). Passwords are stored as BCrypt hashes (one-way, salted), never plaintext. Staff auth is planned via JWT tokens.
-- **Why that way:** Security is hard to get right by hand; a vetted framework handles the dangerous details. BCrypt is deliberately slow to resist brute-force attacks.
-- **For us:** Currently scaffold-stage (everything permitted so clients can call stubs during parallel dev); will enforce the public (citizen) vs staff split once JWT auth lands.
-- **Chosen over:** Rolling your own auth (a classic security mistake) or plaintext/weak hashing (unacceptable).
+### Spring Security
+
+- **What** — HTTP security and authentication infrastructure.
+- **For us** — The local demonstration permits API requests and binds the backend
+  to loopback. Vite proxies web calls and adb reverse connects Android.
+- **Scope** — Staff login is deferred. T01 retires unused account/login scaffolds.
+  Internet deployment would need its own authentication and authorization design.
 
 ### Maven (backend build tool)
 - **What:** A build-and-dependency-management tool for Java.
@@ -94,7 +98,7 @@ Verified against the actual project files (versions current as of this draft).
 ## Android
 
 ### Java (Android app language)
-- **What / why:** Same language as the backend, mandated by the professor (no Kotlin allowed). Shared language across backend + Android is a small bonus.
+- **What / why:** Same language as the backend, selected under the brief's Java/JavaScript language constraint. Shared language across backend + Android is a small bonus.
 - **For us:** All Activity logic and the backend HTTP calls are written in Java.
 - **Note for the defense:** The Gradle build sets Java source/target compatibility to 11 (an Android toolchain default); our code is plain Java. A library called `activity-ktx` appears in the dependency list — it's a Kotlin-flavoured AndroidX utility pulled in transitively by the template; **our own code contains no Kotlin** (verified: the build reports `compileDebugKotlin NO-SOURCE`).
 
@@ -109,7 +113,7 @@ Verified against the actual project files (versions current as of this draft).
 - **What:** Android's build system (the Android Gradle Plugin on top of Gradle).
 - **How:** Build logic in `build.gradle.kts` files; a version catalog (`libs.versions.toml`) centralises dependency versions. Gradle compiles code, processes resources, and packages the APK. The **Gradle wrapper** (`gradlew`) pins the exact Gradle version so every machine builds identically — this is why a teammate can just pull and build.
 - **Why that way:** Android's entire toolchain (SDK, resource compiler, APK packaging) is built on Gradle — it's not optional for Android.
-- **For us:** Builds and packages the Android app; `minSdk 24` (supports ~95% of devices).
+- **For us:** Builds and packages the Android app; `minSdk 24`. Device coverage percentages were not verified.
 - **Chosen over:** Nothing — Gradle is mandatory for Android.
 
 ---
@@ -126,7 +130,7 @@ Verified against the actual project files (versions current as of this draft).
 
 ### Vite 8
 - **What:** A fast build tool + development server for modern web projects.
-- **How:** In dev it serves files over native ES modules with **hot module replacement** (edits appear instantly without a full reload); for production it bundles/minifies via Rollup.
+- **How:** In dev it serves files over native ES modules with **hot module replacement** (edits appear instantly without a full reload); for production Vite 8 bundles via Rolldown.
 - **Why that way:** Near-instant dev feedback and a clean dev/build split, without heavy configuration.
 - **For us:** `npm run dev` runs the dashboard on `localhost:5173`; `npm run build` produces the deployable bundle.
 - **Chosen over:** Create-React-App (deprecated, slow) or Webpack (powerful but config-heavy). Vite is the current standard.
@@ -144,14 +148,17 @@ Verified against the actual project files (versions current as of this draft).
 - **What:** The backend exposes resources over HTTP (`GET/POST/PUT/DELETE /api/reports`); both clients (Android, Web) talk to it the same way, exchanging JSON.
 - **Why:** One backend, two front-ends — a shared, language-neutral contract lets the native Android app and the React web app reuse the exact same server. This is the backbone of the hybrid architecture.
 
-### Layered architecture + patterns we use
-- **Layers:** `Controller` (HTTP) → `Service` (business logic) → `Repository` (data) → DB. Each layer talks only to the next, keeping concerns separated.
-- **Design patterns already present** (worth naming in the architecture section): **Singleton** (Spring beans are singleton-scoped), **Dependency Injection / Inversion of Control** (Spring wiring), **Repository / DAO** (Spring Data), **Layered architecture**. We recognise patterns the framework already applies rather than bolting on contrived ones.
+### Layered architecture and patterns
 
-### Maps: Leaflet + OpenStreetMap (planned)
+The selected layers are controller, service, repository, and PostgreSQL. The
+service layer still needs implementation. Explain DI/IoC, Repository, and layered
+responsibilities using concrete completed code. Spring bean scope has its specific
+container singleton meaning. Framework use alone does not prove all SOLID claims.
+
+### Maps — OSMDroid, Leaflet, OpenStreetMap
 - **What:** OpenStreetMap is free, open map data; Leaflet is a lightweight JS library to display interactive maps.
 - **Why:** Reports carry a map location (core requirement); the brief explicitly recommends this pair. Free, no API key (vs. Google Maps, which requires paid billing credentials).
-- **For us:** Web dashboard shows report markers on a map; Android lets citizens pick a location. (Android may use a native map component — OSMDroid — instead of Leaflet; to be decided when we build the picker.)
+- **For us:** Web detail shows one report location with Leaflet 1.9.4. Android uses OSMDroid 6.1.20 for pin selection and AndroidX location APIs for GPS prefill. The overview map remains deferred. See map-compatibility.md for the probe and archived-library decision.
 
 ### External system interfaces (Schnittstellen)
 Identified at **specification time** — their constraints shape the architecture and must be planned early, not discovered during implementation. These are the third-party services the system depends on but does *not* control (distinct from our own REST API, which is the internal seam, not an external interface).
@@ -163,5 +170,5 @@ Identified at **specification time** — their constraints shape the architectur
 | **Device GPS** | Android | Local OS location API (not a network call); reads current coordinates to pre-fill the report location | Requires runtime **location permission**; must degrade gracefully (manual pin) if denied. |
 
 - **Attribution requirement is a real deliverable:** the "© OpenStreetMap contributors" credit on every map view is a policy obligation, not optional polish.
-- **Failure handling:** none of these are on the critical path for saving a report. If tiles fail the form still submits; if GPS is denied the user pins manually. The only hard external dependency is our own backend.
+- **Failure handling:** saving requires a valid selected position. Previously selected coordinates remain usable if tiles fail. GPS denial leaves manual selection available. Uncached tile rendering requires network access.
 - **Why we flag this:** Dorrhauer's script treats external interfaces (*Schnittstellen*) as a specification-phase concern. Naming them now, with their usage limits and failure modes, is a direct contribution to the **Softwarearchitektur** grading dimension.
