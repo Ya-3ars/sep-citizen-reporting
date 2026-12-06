@@ -1,6 +1,6 @@
 :root { --paper: #fff; --ink: #171717; --muted: #595959; --border: #767676; --rule: #d6d6d6; --selected: #f2f2f2; --error: #9b1c1c; }
 .page { container-type: inline-size; max-width: 1440px; margin: 0 auto; padding: 24px 32px 64px; font-size: 18px; line-height: 1.5; }
-header { padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+header { text-align: center; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
 h1 { font-size: 32px; line-height: 1.2; margin: 32px 0 24px; }
 h2 { font-size: 24px; line-height: 1.25; margin: 16px 0; }
 h3 { font-size: 20px; margin: 24px 0 8px; }
@@ -28,7 +28,15 @@ td { padding: 16px; border-bottom: 1px solid var(--rule); vertical-align: top; o
 th:first-child { width: 40%; }
 tr.selected { background: var(--selected); }
 tr.selected td:first-child { box-shadow: inset 3px 0 var(--ink); }
-.detail { min-width: 0; }
+.detail { min-width: 0; text-align: center; }
+.detail .actions { justify-content: center; }
+.detail form { max-width: 560px; margin-inline: auto; }
+.report-summary { font-size: 24px; line-height: 1.25; margin: 24px 0 16px; }
+.report-summary p { margin: 8px 0; }
+.report-number { display: block; margin-bottom: 4px; }
+.media-frame { display: block; border: 1px solid var(--ink); padding: 16px; max-width: 640px; margin-inline: auto; }
+.media-frame .coordinates { margin: 16px 0 0; }
+.photo-frame { padding-bottom: 24px; }
 label { display: block; margin-top: 16px; margin-bottom: 8px; }
 select, textarea { width: 100%; background: var(--paper); border: 1px solid var(--border); padding: 12px; min-height: 44px; }
 textarea { resize: vertical; }
@@ -39,7 +47,7 @@ textarea { resize: vertical; }
 .leaflet-bar, .leaflet-control-layers { border-radius: 0 !important; box-shadow: none !important; }
 .leaflet-bar a { border-radius: 0 !important; min-width: 44px; height: 44px; line-height: 44px; }
 .leaflet-control-attribution { font-size: 14px; }
-.report-photo { display: block; width: 100%; max-height: 360px; object-fit: contain; object-position: left; }
+.report-photo { display: block; width: 100%; max-height: 360px; object-fit: contain; object-position: center; }
 dialog { border: 1px solid var(--ink); border-radius: 0; max-width: 520px; width: calc(100% - 32px); padding: 24px; color: var(--ink); background: var(--paper); font: inherit; }
 dialog::backdrop { background: rgb(0 0 0 / .25); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }

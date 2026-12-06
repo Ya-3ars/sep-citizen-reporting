@@ -54,7 +54,7 @@ exercise below in the local coursework system.
 | QA-01 | Functional/system | Run all TC cases and a cross-client CRUD flow with/without a photo. Record actual results and screenshots |
 | QA-02 | Classes/boundaries/structure/paths | Apply the data matrix below, inspect implemented branches, and record tested paths and remaining gaps |
 | QA-03 | Random/fuzz | Generate 100 field combinations with seed 42. Valid input persists, invalid input receives defined 4xx errors, row counts remain correct. Retain failing seeds |
-| QA-04 | Usability | Two volunteers attempt submit, find a report, edit category/text/status, and cancel/confirm deletion. Observe unaided completion, time, mistakes, readability, feedback comprehension. Record actual comments, fixes, retest |
+| QA-04 | Usability | Two volunteers attempt the guided submission, track by ID, find a report, edit category/text/status, and cancel/confirm deletion. Observe unaided completion, time, mistakes, readability, feedback comprehension. Record actual comments, fixes, retest |
 | QA-05 | Recovery/persistence | Save reports/photos, restart app, restart DB, compare IDs/fields/image hashes. Dump test DB, restore into a separate empty test DB, compare again. Interrupt a write and verify rollback or committed-result retry |
 | QA-06 | Load | Five concurrent clients for 30 seconds, about 90% reads/10% creates. Record throughput, errors, p50/p95 latency, CPU/memory, row counts |
 | QA-07 | Stress | Ten then twenty concurrent clients, 30 seconds per stage. Observe saturation/errors and recovery after load stops. Verify committed data integrity |
@@ -82,7 +82,7 @@ version. [SE lecture, pages 157–167](../3Software%20Engineering%20ohne%20pw.pd
 | Input | Values |
 |---|---|
 | Description | absent/null/empty/whitespace, 1/2000/2001 UTF-16 units after strip, umlauts, emoji, line breaks, literal HTML, rejected NUL/unpaired surrogates |
-| Category | DEFECT/POLLUTION, null/unknown, PARKING on new creation, existing legacy PARKING record |
+| Category | DEFECT/DAMAGE/POLLUTION/PARKING on create/edit, null/unknown; old DEFECT migrates to DAMAGE |
 | Coordinates | absent/null, 0/0, inclusive ±90/±180, just outside limits, six-decimal rounding boundaries |
 | Photo | absent, valid JPEG/PNG, zero bytes, MIME mismatch, corrupt bytes, 5 MiB and one byte over, dimension/pixel limits and one over |
 | Status | each value, unknown/null, each permitted transition, reopening |
@@ -113,3 +113,10 @@ changes. Record any remaining limitations accurately.
 
 Select test-library versions compatible with the current build as suites are
 introduced, then lock them. This plan fixes test behavior and coverage goals.
+
+Rework additions (2026-12-07): TC-1.11/12 and TC-5.1–4 add navigation/state and
+status-only endpoint checks. Partition numeric input by incomplete/complete/invalid;
+test six-digit allocation boundary, concurrent reservation and lost response;
+structurally exercise obsolete callbacks and rollback under a reserved ID. Rerun
+affected local unit/integration/device/browser/static checks. Earlier bounded load,
+recovery and security results remain dated baseline evidence, not new measurements.

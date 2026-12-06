@@ -12,7 +12,11 @@ import static org.junit.Assert.*;
 public class MapLifecycleTest {
     @Test public void tapSelectsAndRecreationRetainsPosition() throws Exception {
         try(ActivityScenario<MainActivity> scenario=ActivityScenario.launch(MainActivity.class)) {
-            scenario.onActivity(a -> assertFalse(new ViewModelProvider(a).get(ReportViewModel.class).hasPosition()));
+            scenario.onActivity(a -> {
+                var model=new ViewModelProvider(a).get(ReportViewModel.class);
+                assertFalse(model.hasPosition()); model.startReport(); model.changeCategory(1); model.next();
+                model.changeDescription("Ortstest"); model.next();
+            });
             onView(withId(R.id.map)).perform(scrollTo());
             var instrumentation=androidx.test.platform.app.InstrumentationRegistry.getInstrumentation();
             instrumentation.waitForIdleSync();

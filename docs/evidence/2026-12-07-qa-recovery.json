@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-07T00:45:12+0100",
+  "revision": "0f0d93854e0aed750277c410d9a36eae7ba160a3",
+  "reservationRestart": "same unsubmitted ID after backend restart",
+  "backendRestart": "all fields/IDs/photo hashes match",
+  "databaseOutage": 503,
+  "databaseRestart": "all fields/IDs/photo hashes match",
+  "reservationRestore": "all ledger rows match; same unsubmitted ID after restore",
+  "backupRestore": {
+    "reports": 485,
+    "photoHashes": {
+      "52": "6b1048f8a6d40bac0b2954c18fefa40c4ea7a96120fc2e54b7317c0e43c2bbec",
+      "51": "6b1048f8a6d40bac0b2954c18fefa40c4ea7a96120fc2e54b7317c0e43c2bbec"
+    },
+    "dumpBytes": 192809,
+    "comparison": "all fields and image hashes match in a separate restored database"
+  }
+}

@@ -272,3 +272,33 @@ pre-existing report field and photo bytes, apart from the approved category code
 change. This is requirements evolution, transactional design, interface minimization,
 boundary testing and regression evidence. It does not establish public deployment
 security or volunteer acceptance. See rework-plan.md and test-results.md.
+
+### E-013 — Guided clients and feedback-driven rework, 2026-12-07
+
+The user supplied detailed changes to the working app: centered five-step reporting,
+square category radios, mandatory-step guidance, padded map/photo frames, matching
+confirmation/receipt IDs, a numeric status lookup, and revised staff information
+hierarchy. Codex implemented the flow as small retained state values in the existing
+ViewModel and adapted the React register/detail without changing the chosen stack.
+Numeric lookup is debounced and obsolete callbacks cannot replace the current result.
+Old draft semantics and pending UUIDs survive upgrade; process-restored tracking
+refreshes and confirmed receipts remain until fertig. Documentation now traces
+FR-O1/FR-O6 through UC-5 and TC-1.11/12, TC-5.1–4.
+
+Device and browser regression, actual camera capture and a cross-client walkthrough
+verify behavior. Inspection found and corrected a grey focus highlight after numeric
+keyboard Done and fixed-width navigation text wrapping at enlarged font size. Tests
+and screenshot inspection supply the fix/retest evidence in test-results.md. Selected
+artifacts: [photo frame](evidence/2026-12-07-android-photo.png),
+[confirmation](evidence/2026-12-07-android-confirmation.png),
+[tracking](evidence/2026-12-07-android-tracking-in_progress.png), and
+[staff detail](evidence/2026-12-07-cross-client.png). These are synthetic test reports.
+The user is the source of real design feedback; Codex did implementation and technical
+inspection. No volunteer session, independent human review or fabricated group
+contribution is implied. Updated uat.md remains ready for actual participants.
+
+Recovery verification was extended to the new reservation ledger. Restart and backup
+restoration preserve unfinished IDs as well as485 synthetic reports/photo hashes;
+bounded HTTP/random/security/load checks also passed again. Dated artifacts are in
+test-results.md. The production demo's original data remained intact. This supplies
+regression evidence for the new durable state rather than relying on the prior run.

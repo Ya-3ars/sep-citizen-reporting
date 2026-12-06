@@ -1,5 +1,6 @@
 // Run after Android creates reports starting with 'QA cross-client:'.
 // Only explicitly supplied IDs with that prefix are edited/deleted.
+import { formatId } from '../web/src/report.js';
 import { chromium } from '../web/node_modules/playwright/index.mjs';
 import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
@@ -12,10 +13,10 @@ try {
  for(const id of ids) {
   const path='/api/reports/'+id, original=await (await context.request.get(path)).json();
   assert(original.description.startsWith('QA cross-client:'),'Refusing to modify non-QA report');
-  await page.goto('/'); await page.getByRole('link',{name:new RegExp('Meldung '+id+':')}).click();
-  await page.getByRole('heading',{name:'Meldung '+id,exact:true}).waitFor();
+  await page.goto('/'); await page.getByRole('link',{name:new RegExp('Meldung '+formatId(id)+':')}).click();
+  await page.getByRole('heading',{name:'Meldung '+formatId(id),exact:true}).waitFor();
   if(original.photoUrl) { await page.getByAltText('Foto zur Meldung').waitFor(); assert((await context.request.get(original.photoUrl)).ok()); }
-  await page.screenshot({path:'docs/evidence/2026-12-06-cross-client-'+id+'.png',fullPage:true});
+  await page.screenshot({path:'docs/evidence/2026-12-07-cross-client-'+id+'.png',fullPage:true});
   await page.getByRole('button',{name:'Bearbeiten',exact:true}).click();
   await page.getByLabel('Beschreibung',{exact:true}).fill('QA cross-client: Beschreibung durch Sachbearbeitung korrigiert.');
   await page.getByLabel('Kategorie',{exact:true}).selectOption('POLLUTION');
@@ -35,6 +36,6 @@ try {
   if(original.photoUrl) assert.equal((await context.request.get(original.photoUrl)).status(),404);
   results.push({id,photo:!!original.photoUrl,source:'Android UI submission',webReadEditResolveCancelDelete:true,reportAndPhotoGone:true});
  }
- writeFileSync('docs/evidence/2026-12-06-cross-client-'+ids.join('-')+'.json',JSON.stringify({date:new Date().toISOString(),results},null,2)+'\n');
+ writeFileSync('docs/evidence/2026-12-07-cross-client-'+ids.join('-')+'.json',JSON.stringify({date:new Date().toISOString(),results},null,2)+'\n');
  console.log(results);
 } finally { await browser.close(); }

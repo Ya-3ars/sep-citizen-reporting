@@ -1,4 +1,5 @@
-export const categories = { DEFECT: 'Schaden', POLLUTION: 'Verunreinigung', PARKING: 'Parkverstoß' };
+export const categories = { DEFECT: 'Defekt', DAMAGE: 'Schaden', POLLUTION: 'Verunreinigung', PARKING: 'Parkverstoß' };
+export const formatId = id => String(id).padStart(6, '0');
 export const statuses = { OPEN: 'Offen', IN_PROGRESS: 'In Bearbeitung', RESOLVED: 'Erledigt' };
 export const formatDate = value => new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
 // Java strip deliberately includes control whitespace; match the server exactly.

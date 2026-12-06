@@ -1,28 +1,104 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
-<LinearLayout android:focusableInTouchMode="true" android:id="@+id/form" android:orientation="vertical" android:padding="@dimen/page_margin" android:layout_width="match_parent" android:layout_height="wrap_content">
-<TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_name"/>
-<View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/rule" android:layout_marginTop="16dp" android:layout_marginBottom="24dp"/>
-<TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/report_heading" android:textSize="28sp" android:textStyle="bold" android:id="@+id/heading"/>
-<TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/required_note" android:textSize="16sp" android:layout_marginTop="8dp"/>
-<TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/category" android:labelFor="@id/category" android:layout_marginTop="24dp"/>
-<Spinner android:saveEnabled="false" android:id="@+id/category" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginTop="8dp" android:background="@drawable/control" android:padding="12dp" android:entries="@array/categories"/>
-<TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/description" android:labelFor="@id/description" android:layout_marginTop="24dp"/>
-<EditText android:saveEnabled="false" android:id="@+id/description" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:minLines="3" android:gravity="top" android:inputType="textMultiLine|textCapSentences" android:importantForAutofill="no" android:background="@drawable/control" android:padding="12dp" android:layout_marginTop="8dp"/>
-<TextView android:id="@+id/description_error" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:textColor="@color/error" android:accessibilityLiveRegion="polite"/>
-<TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/location_label" android:layout_marginTop="@dimen/section_gap" android:labelFor="@id/map"/>
-<org.osmdroid.views.MapView android:id="@+id/map" android:layout_width="match_parent" android:layout_height="260dp" android:layout_marginTop="8dp" android:contentDescription="@string/map_description"/>
-<TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/attribution" android:textSize="14sp" android:autoLink="web"/>
-<TextView android:id="@+id/coordinates" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/choose_location" android:textSize="16sp" android:textColor="@color/secondary" android:layout_marginTop="8dp" android:accessibilityLiveRegion="polite"/>
-<Button android:id="@+id/location" style="@style/QuietButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/use_location" android:layout_marginTop="16dp"/>
-<TextView android:id="@+id/location_feedback" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:textColor="@color/secondary" android:layout_marginTop="8dp" android:accessibilityLiveRegion="polite"/>
-<TextView android:id="@+id/tile_feedback" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:textColor="@color/error" android:accessibilityLiveRegion="polite"/>
-<TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/photo" android:layout_marginTop="24dp"/>
-<Button android:id="@+id/pick_photo" style="@style/QuietButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pick_photo" android:layout_marginTop="8dp"/>
-<Button android:id="@+id/take_photo" style="@style/QuietButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/take_photo" android:layout_marginTop="8dp"/>
-<ImageView android:id="@+id/preview" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxHeight="240dp" android:adjustViewBounds="true" android:contentDescription="@string/photo_preview" android:layout_marginTop="8dp" android:visibility="gone"/>
-<Button android:id="@+id/remove_photo" style="@style/QuietButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/remove_photo" android:layout_marginTop="8dp" android:visibility="gone"/>
-<TextView android:id="@+id/feedback" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:accessibilityLiveRegion="polite"/>
-<Button android:id="@+id/submit" style="@style/QuietButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/submit" android:textStyle="bold" android:layout_marginTop="16dp"/>
-<Button android:id="@+id/new_report" style="@style/QuietButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/new_report" android:layout_marginTop="16dp" android:visibility="gone"/>
-</LinearLayout></ScrollView>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main" android:orientation="vertical"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:padding="16dp" android:text="@string/app_name"/>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="24dp" android:layout_marginEnd="24dp" android:background="@color/rule"/>
+    <LinearLayout android:id="@+id/navigation" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginTop="8dp" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/back" style="@style/TextButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="start|center_vertical" android:text="@string/back"/>
+            <LinearLayout android:orientation="horizontal" android:id="@+id/steps" android:layout_width="100dp" android:layout_height="24dp" android:gravity="center" android:importantForAccessibility="yes"/>
+            <androidx.appcompat.widget.AppCompatButton android:id="@+id/next" style="@style/TextButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="end|center_vertical" android:text="@string/next"/>
+        </LinearLayout>
+        <TextView android:id="@+id/nav_hint" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="40dp" android:gravity="center" android:textSize="14sp" android:textColor="@color/secondary" android:accessibilityLiveRegion="polite"/>
+    </LinearLayout>
+    <ScrollView android:id="@+id/content_scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:fillViewport="true" android:overScrollMode="ifContentScrolls" android:scrollbars="none">
+        <LinearLayout android:id="@+id/content" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:gravity="center" android:padding="24dp" android:focusableInTouchMode="true">
+
+            <LinearLayout android:id="@+id/screen_home" style="@style/FlowPanel">
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/start_report" style="@style/QuietButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/start_report"/>
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/start_tracking" style="@style/QuietButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/start_tracking"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/screen_category" style="@style/FlowPanel" android:visibility="gone">
+                <TextView android:id="@+id/category_heading" style="@style/StepHeading" android:text="@string/category_required"/>
+                <RadioGroup android:id="@+id/category" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:saveEnabled="false" android:layout_marginTop="24dp">
+                    <androidx.appcompat.widget.AppCompatRadioButton android:id="@+id/category_defect" style="@style/CategoryChoice" app:buttonTint="@null" android:text="@string/defect"/>
+                    <androidx.appcompat.widget.AppCompatRadioButton android:id="@+id/category_damage" style="@style/CategoryChoice" app:buttonTint="@null" android:text="@string/damage"/>
+                    <androidx.appcompat.widget.AppCompatRadioButton android:id="@+id/category_pollution" style="@style/CategoryChoice" app:buttonTint="@null" android:text="@string/pollution"/>
+                    <androidx.appcompat.widget.AppCompatRadioButton android:id="@+id/category_parking" style="@style/CategoryChoice" app:buttonTint="@null" android:text="@string/parking"/>
+                </RadioGroup>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/screen_description" style="@style/FlowPanel" android:visibility="gone">
+                <TextView android:id="@+id/description_heading" style="@style/StepHeading" android:text="@string/description_required" android:labelFor="@id/description"/>
+                <EditText android:id="@+id/description" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp" android:minLines="4" android:maxLines="6" android:gravity="center" android:padding="16dp" android:background="@drawable/frame"
+                    android:inputType="textMultiLine|textCapSentences" android:importantForAutofill="no" android:saveEnabled="false"
+                    android:hint="@string/description_hint" android:textColorHint="@color/secondary"/>
+                <TextView android:id="@+id/description_error" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center" android:textColor="@color/error" android:textSize="16sp" android:visibility="gone" android:accessibilityLiveRegion="polite"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/screen_location" style="@style/FlowPanel" android:visibility="gone">
+                <TextView android:id="@+id/location_heading" style="@style/StepHeading" android:text="@string/location_required"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                    android:orientation="vertical" android:gravity="center" android:padding="16dp" android:background="@drawable/frame">
+                    <org.osmdroid.views.MapView android:id="@+id/map" android:layout_width="match_parent" android:layout_height="260dp" android:contentDescription="@string/map_description"/>
+                    <TextView android:id="@+id/coordinates" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:minHeight="48dp" android:gravity="center" android:paddingTop="8dp" android:textSize="16sp" android:accessibilityLiveRegion="polite"/>
+                </LinearLayout>
+                <TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/attribution"
+                    android:gravity="center" android:textSize="14sp" android:autoLink="web" android:layout_marginTop="8dp"/>
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/location" style="@style/QuietButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/use_location" android:layout_marginTop="16dp"/>
+                <TextView android:id="@+id/location_feedback" style="@style/FlowFeedback" android:textColor="@color/secondary"/>
+                <TextView android:id="@+id/tile_feedback" style="@style/FlowFeedback" android:textColor="@color/error"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/screen_photo" style="@style/FlowPanel" android:visibility="gone">
+                <TextView android:id="@+id/photo_heading" style="@style/StepHeading" android:text="@string/photo"/>
+                <LinearLayout android:id="@+id/photo_frame" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:gravity="center" android:padding="16dp" android:background="@drawable/frame" android:layout_marginTop="16dp">
+                    <ImageView android:id="@+id/preview" android:layout_width="match_parent" android:layout_height="240dp" android:scaleType="fitCenter" android:contentDescription="@string/photo_preview"/>
+                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/remove_photo" style="@style/TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" android:text="@string/remove_photo" android:visibility="invisible"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:baselineAligned="false">
+                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/take_photo" style="@style/QuietButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/take_photo" android:layout_marginEnd="8dp"/>
+                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/pick_photo" style="@style/QuietButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/pick_photo" android:layout_marginStart="8dp"/>
+                </LinearLayout>
+                <TextView android:id="@+id/photo_feedback" style="@style/FlowFeedback"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/screen_submit" style="@style/FlowPanel" android:visibility="gone">
+                <TextView android:id="@+id/submission_question" style="@style/StepHeading" android:accessibilityLiveRegion="polite"/>
+                <TextView android:id="@+id/feedback" style="@style/FlowFeedback"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32dp" android:baselineAligned="false">
+                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/submit" style="@style/SubmitButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/submit" android:layout_marginEnd="8dp"/>
+                    <androidx.appcompat.widget.AppCompatButton android:id="@+id/cancel_report" style="@style/QuietButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/cancel" android:layout_marginStart="8dp"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/screen_tracking" style="@style/FlowPanel" android:visibility="gone">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="260dp"
+                    android:orientation="vertical" android:gravity="center" android:background="@drawable/frame" android:padding="24dp">
+                    <TextView android:id="@+id/tracking_status" style="@style/StepHeading" android:text="@string/tracking_initial" android:accessibilityLiveRegion="polite"/>
+                    <TextView android:id="@+id/tracking_explanation" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:gravity="center" android:layout_marginTop="24dp" android:visibility="gone" android:accessibilityLiveRegion="polite"/>
+                </LinearLayout>
+                <TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+                    android:layout_marginTop="24dp" android:text="@string/tracking_id" android:labelFor="@id/tracking_input"/>
+                <EditText android:id="@+id/tracking_input" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center" android:padding="16dp" android:background="@drawable/frame" android:layout_marginTop="8dp"
+                    android:textSize="28sp" android:letterSpacing="0.25" android:hint="@string/tracking_hint" android:textColorHint="@color/secondary"
+                    android:inputType="number" android:digits="0123456789" android:maxLength="6" android:imeOptions="actionDone"
+                    android:singleLine="true" android:importantForAutofill="no" android:saveEnabled="false"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

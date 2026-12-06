@@ -1,6 +1,7 @@
 # UI design guideline
 
-Selected by the user on 2026-12-06 for T04–T06. This replaces the earlier provisional
+Selected by the user on 2026-12-06 for T04–T06; refined on 2026-12-07 by
+the approved guided-flow rework (rework-plan.md). This replaces the earlier provisional
 teal/Material visual direction. It changes presentation; requirements and API behavior
 remain in implementation-plan.md. Inspect actual screens and refine through feedback.
 The user approved the refined specimen on 2026-12-06. Implement against this
@@ -37,7 +38,7 @@ large promotional banners, fake paper textures, and novelty early-web effects.
 These are project-specific design rules. They describe habits that can make generated
 interfaces feel generic; they are not a method of identifying who made a design.
 
-**Start with the task.** The citizen screen is a form; the staff screen is a register
+**Start with the task.** The citizen flow has focused steps; the staff screen is a register
 with a selected report. Build that structure before adding decorative containers.
 Every visible element must convey data, enable an action, explain a necessary choice,
 or communicate state. Remove it if none applies.
@@ -64,7 +65,7 @@ and nostalgic ornaments would add a different aesthetic.
 | Badges for ordinary metadata | Render status, category, and date as plain text; a visible selector appears when editing |
 | Icon beside every label | Text-only by default; use an icon where it clarifies a real control, such as map zoom/location. An icon does not replace an accessible label |
 | Promotional page hierarchy | Begin with the task heading. Omit hero copy, benefit claims, oversized branding, eyebrow labels, and decorative section numbers |
-| Automatic primary-action styling | Use a modest outlined submit/save button. Its wording, position, and bold label establish priority; avoid a large black banner-like call to action |
+| Automatic primary-action styling | Use modest controls. The Android confirmation uses equal-sized black submit/white cancel buttons per user request; web save stays outlined. No banner-like call to action |
 | Symmetry imposed on content | Let the description take space and metadata remain compact. Do not force three cards, equal columns, or matching panel heights |
 | Decorative background and accents | No gradients, glow, glass blur, background patterns, pastel section fills, accent strips, or ornamental line art |
 | Stock empty-state treatment | Use useful text and an available action when applicable. No illustration, giant icon, confetti, or artificial example reports |
@@ -99,8 +100,8 @@ semantics. Existing scope and interaction requirements take precedence over styl
 
 Maps and uploaded photos retain their natural colours. The UI does not grayscale
 images or recolour map tiles. Use a high-contrast location pin with a light outline.
-Map attribution stays visible. Standard radio indicators, geographic pins, and OS
-controls retain familiar shapes; square corners apply to the application's surfaces.
+Map attribution stays visible. Android category controls use square single-choice indicators with native radio
+semantics; geographic pins and OS controls retain familiar shapes; square corners apply to the application's surfaces.
 
 ## Typography
 
@@ -120,7 +121,8 @@ System permission dialogs, camera/photo picker, and map-tile labels keep their o
 | Table body / secondary metadata | 16px, line-height 1.4 | 16sp |
 | Small supporting text | 14px minimum | 14sp minimum |
 
-Use ordinary sentence case, left alignment, and short descriptive labels. Keep
+Use ordinary sentence case and short descriptive labels. Center Android flow
+content and the staff detail; retain left alignment in the staff table for scanning. Keep
 paragraphs to roughly 60–75 characters per line. Avoid justified UI text, long italic
 passages, or all-caps button labels. Respect browser zoom and Android font scaling;
 control heights and text containers must expand rather than clip. The final paper's
@@ -128,9 +130,11 @@ justified-text requirement is separate from interface typography.
 
 ## Controls and feedback
 
-- Primary action: white surface, black 1px/dp outline, bold serif label, clear
+- Primary action: web uses white surface, black 1px outline, bold serif label, clear
   internal padding. Keep one primary action per form, sized to its label and touch
-  target. Show progress text while a write is pending. Full width is justified on a
+  target. Android confirmation uses black/white submit and white/black cancel of
+  equal size; success hides cancel and disables the Abgeschickt control.
+  Show progress text while a write is pending. Full width is justified on a
   narrow screen when it improves access; it is not a default decorative treatment.
 - Secondary action: plain underlined text, with a proper hit area and focus state.
   Use semantic buttons for actions and anchors for navigation. Navigation links are
@@ -139,10 +143,9 @@ justified-text requirement is separate from interface typography.
   confirmation dialog identifies the report and uses an outlined red Meldung löschen
   button with a bold label. Preserve clear cancel and confirm choices.
 - Inputs: persistent label above, white background, visible border, 12px/dp internal
-  padding. State once that the form fields are required except the photo, and mark
-  Foto (optional). Use programmatic required semantics rather than repeating
-  (erforderlich) on every label. Placeholders only supplement labels. Category
-  selection stays a standard control.
+  padding. Mark required Android step headings with *. Mark Foto (optional).
+  Placeholders supplement persistent labels; the description hint disappears on focus.
+  Category uses single-choice square radio controls, not a placeholder option.
 - Keyboard focus: visible 3px black outline with a 2px offset on web. Keep Android's
   focus/pressed feedback, styled to this palette. Never remove feedback to achieve
   the flat appearance. Status values are plain text; words convey Offen,
@@ -152,46 +155,60 @@ justified-text requirement is separate from interface typography.
   Preserve input, expose screen-reader feedback, and offer the relevant retry action.
 - Success: a plainly worded confirmation, e.g. Ihre Meldung wurde übermittelt.
   Place it near the action or at the start of the resulting view. Empty/loading
-  states also contain useful text. Neither needs an ornamental frame or icon.
+  states also contain useful text. Tracking uses the user-requested large framed
+  status/explanation area. Do not turn ordinary metadata into miniature badges.
   Technical diagnostics stay out of product messages.
 
 Keep functional behavior, version conflicts, and uncertain-submission retries exactly
 as specified in implementation-plan.md. Appearance does not change those contracts.
-Category labels are Schaden / Verunreinigung for DEFECT / POLLUTION. Status labels
+Category labels are Defekt / Schaden / Verunreinigung / Parkverstoß for
+DEFECT / DAMAGE / POLLUTION / PARKING. Status labels
 are Offen / In Bearbeitung / Erledigt for OPEN / IN_PROGRESS / RESOLVED.
 
 ## Android citizen layout
 
-Use a single scrollable form with 16dp side margins, 24–32dp between sections, and
-8dp from a label to its control. A short text masthead and thin horizontal rule lead
-into Meldung erfassen. The section order is category, description, map/location,
-optional photo, and submission. Description is a multi-line field. Keep the primary
-Meldung absenden button comfortably reachable at the end of the form.
+Home offers Meldung erfassen / Meldung verfolgen. Reporting has five centered
+steps: category, description, map/location, optional photo, confirmation. Center the
+City Reports masthead above a thin rule on every screen. Under it use zurück, five
+fixed-width dot cells and weiter; active dot grows inside its cell. Reserve hint
+height below the dots so validation does not move navigation. Required-step weiter
+is grey but tappable to explain “Diese Angabe\nist verpflichtend”. Fertig is unavailable
+until acceptance, then returns home. Back preserves draft; cancel confirms discard.
 
-Use a map approximately 240–280dp high initially, with an explicit Standort verwenden
-action and visible selected pin. Its initial viewport is not a selected location.
-Manual selection remains available when permission/provider lookup fails. Keep page
-scrolling usable around the map. Selected coordinates appear as secondary text.
+Use24dp side margins and centered content in remaining screen height. Ordinary
+portrait must fit without page scrolling. Small/landscape screens, keyboard and
+enlarged text may scroll for accessibility (explicit user approval). Long description
+text scrolls within the bounded multiline input. Hide the keyboard when navigating.
 
-Photo controls provide camera/picker, preview, replace, and remove. Keep the image's
-aspect ratio inside a rectangular area. Form contents survive rotation and errors.
-The keyboard must not hide the active field or make later controls unreachable.
+Map and photo use a black1dp frame with16dp white internal padding and a wider
+bottom area. Map coordinates alone are centered there, attribution outside the frame.
+GPS stays a separate button; initial viewport is not a selected location. Map/photo
+height adapts to available space, preserving a usable minimum on constrained screens.
+Photo starts empty white; keep image aspect ratio and padding. Center entfernen in
+bottom padding only when a photo exists. Aufnehmen/Auswählen share one equal-width
+row matching the frame width. Optional photo may be skipped.
 
-Retain Material/AndroidX components for their behavior, but theme app-owned fonts,
-shapes, tint, and elevation to these rules. Default Material pill buttons, floating
-labels, coloured accents, and rounded cards must not determine the visual result.
+Confirmation displays the reserved tracking ID before submission and the same ID
+in the receipt afterward. Black submit and white cancel are equal-sized. Hide cancel
+after success; keep Abgeschickt and enable fertig. Preserve uncertain retry snapshots.
+Tracking has zurück without dots/next, a centered framed status/explanation, and one
+six-digit numeric input (grey000000 hint). No lookup button; debounce complete input,
+IME Done retries. Clear obsolete results immediately when input changes.
+
+Retain AndroidX behavior and native semantics with serif square monochrome styling.
+No decorative animations, generic cards or extra feature navigation.
 
 ## Staff web layout
 
 Center the page in a maximum 1440px content width, with 32px desktop side padding
-and 16px on narrow screens. Use a modest masthead, horizontal rule, and the heading
+and 16px on narrow screens. Use a centered modest masthead, horizontal rule, and the heading
 Meldungsübersicht. Avoid a large hero area or an unused navigation sidebar.
 
 At viewport widths of 1280px or more, place a roomy report overview beside the detail,
 with a 32px gap and a detail width around 360–440px. Separate them with a thin rule.
 Use a semantic table with bold column headings, fine horizontal row rules, and rows
-at least 56px high. Display category, description excerpt, status, date, compact
-location coordinates, and photo presence. Metadata can wrap within cells. Provide
+at least 56px high. Columns are Meldung (shared six-digit ID then description excerpt), Status,
+Eingang, Kategorie. Location/photo belong in detail. Metadata can wrap within cells. Provide
 an explicit keyboard-accessible link to open each report; row highlighting reinforces
 selection. The selected row also has a black side rule.
 
@@ -200,7 +217,9 @@ separate view with Zurück zur Übersicht. At phone widths the overview may beco
 stacked list preserving the same information. Avoid forcing a squeezed split view
 or horizontal scrolling for the main workflow.
 
-Detail groups report ID/category/status/date, description, map, photo, and actions
+Center detail content and actions; category/status are24px plain text, date smaller.
+Use the padded black frame sparingly for map/photo, with coordinates inside the map
+frame bottom padding. Detail groups report ID/category/status/date, description, map, photo, and actions
 under clear serif headings. Editing offers category, description, and status, then
 Speichern and Abbrechen. Display dates using German formatting and local time.
 Keep natural-colour map/photo rectangles and preserve image aspect ratios.

@@ -56,17 +56,21 @@ refuses to seed twice, and never modifies existing reports. Remove the recorded
 examples through the staff UI after use. The interactive sequence below also
 demonstrates citizen creation rather than relying solely on preloaded examples.
 
-1. Citizen: choose Schaden, describe a broken streetlight, tap its location. Optional:
-   use Standort verwenden and correct the point. Select/take a photo, then submit.
-   Show the confirmation and note the returned report number.
+1. Citizen: Meldung erfassen → Defekt → weiter → description → weiter → map tap.
+   Optionally use Standort verwenden and correct the point. Weiter → take/select a
+   photo (or skip) → weiter. Note the reserved six-digit ID, submit and show the same
+   ID in the receipt. Fertig → Meldung verfolgen → enter all six digits to show Offen.
 2. Staff: Aktualisieren, open that report, inspect description/map/photo.
 3. Bearbeiten: correct category/description, choose In Bearbeitung, save. Then mark
-   Erledigt. This demonstrates actual editing as well as the selected status extension.
+   Erledigt. Look up the same ID on Android after each change (keyboard Done retries).
+   Android shows only the status and explanation; staff sees the report content.
 4. Start deletion and cancel once; the report stays. Confirm deletion; it disappears.
+   Tracking now reports no matching report. Never reuse the deleted ID.
 5. Submit a second report without a photo to demonstrate optionality. Delete only
    your own demo reports when finished. Existing data belongs to the user.
 
-For a failure demonstration, stop only the backend and attempt a citizen submission.
+For a failure demonstration, reach confirmation first so the ID is reserved, then
+stop only the backend and attempt a citizen submission.
 The form retains the snapshot and says receipt is unconfirmed. Restart the API and
 retry. Repeated accepted UUIDs return the existing report. Never claim a timeout proves
 rollback. For a staff conflict, open the same report in two tabs and save both.

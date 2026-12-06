@@ -1,9 +1,10 @@
 # Project context
 
-Updated 2026-12-06. Start here, then read the current task in implementation-plan.md.
-This compact record supersedes the earlier onboarding review. The user wants a
-prepared implementation plan that cheaper models can follow with limited further
-project-level planning.
+Updated 2026-12-07. Approved rework is implemented: guided Android reporting,
+shared reserved IDs, status-only tracking and revised staff layout. See rework-plan.md
+for the change contract and test-results.md for current evidence. Backend milestone
+0f0d938 is committed; client verification is complete and publication is in progress.
+Start here, then read the relevant contract/task in implementation-plan.md.
 
 **Current decisions**
 
@@ -17,8 +18,13 @@ project-level planning.
   edit behavior. The user selected OPEN/IN_PROGRESS/RESOLVED status tracking too.
 - GPS prefill is selected with manual map selection and correction available.
   The staff detail includes a location map. A multi-report overview remains optional.
-- Parking reports, staff authentication, address search, notifications, and offline
-  queues remain deferred.
+- Four categories are selected: DEFECT=Defekt, DAMAGE=Schaden, POLLUTION=Verunreinigung,
+  PARKING=Parkverstoß. V2 migrates old DEFECT to DAMAGE to preserve its visible meaning.
+- Citizen tracking uses the same report ID as staff, padded to six digits. The ID is
+  reserved before confirmation using a stable UUID. Abandoned numbers leave gaps;
+  deleted numbers are never reused. Capacity is999999 with controlled exhaustion.
+  Tracking returns only status, never description/location/photo.
+- Staff authentication, address search, notifications, and offline queues remain deferred.
 - Agent-selected implementation defaults are German UI text, one photo per report,
   transactional photo bytes in PostgreSQL, creation retry IDs, optimistic write
   versions, and a same-origin web API proxy. Exact contracts are in the plan.
@@ -42,8 +48,8 @@ project-level planning.
 |---|---|
 | implementation-plan.md | Decisions, schema/API, failures/retries, client details, T01–T09 dependencies and acceptance, final-report rationale |
 | pflichtenheft.md | Core FR-01–09, selected FR-O2/FR-O5, deferred features, NFR-01–08 |
-| use-cases.md | UC-1 submit, UC-2 view, UC-3 edit/status, UC-4 delete |
-| test-cases.md | 25 functional cases with stable TC IDs |
+| use-cases.md | UC-1 submit, UC-2 view, UC-3 edit/status, UC-4 delete, UC-5 track status |
+| test-cases.md | 31 functional cases with stable TC IDs, including guided flow/tracking |
 | test-plan.md | Lecture test taxonomy, QA-01–10, tools, data, execution criteria |
 | test-results.md | Actual executions and future result-record format |
 | report-evidence.md | Required task wrap-up, report coverage, decision/contribution evidence and artifact index |
@@ -74,38 +80,44 @@ Code and actual test runs establish what has been implemented.
 
 **Implementation snapshot**
 
-T01–T07 are implemented and technically verified on 2026-12-06.
-Implementation commit 7d243bb is published; backend/Android/web CI all passed.
-Final local demo services run through scripts/dev.py --no-build. Two marked DEMO
-examples remain; the Android form is empty. User data was preserved. Spring Boot 3.3.5 /
-Java17 uses PostgreSQL16, Flyway migrations, JPA validation, DTOs, transactional
-BYTEA photos, stable creation UUIDs and optimistic versions. Existing database data
-is preserved; legacy file-photo rows require explicit import. No auth scaffold remains
-active. Unused legacy columns/tables may remain. The initial application DB was empty.
+T01–T07 were technically completed on2026-12-06 (7d243bb; three CI jobs passed).
+The2026-12-07 rework adds five centered citizen steps, four category radios, framed
+map/photo, pre-submit ID reservation, retained receipt and a separate tracking route.
+Normal portrait fits; small/landscape/keyboard/enlarged text can scroll. Required-step
+next is grey but explains invalid input. Fertig becomes available only after acceptance.
+Home/back preserve drafts; explicit cancellation confirms discard. Legacy saved draft
+categories/UUIDs and restored receipts are retained; restored tracking refreshes.
 
-Android Java/XML supplies the full form, map/manual location, precise/approximate GPS
-with bounded fallback, camera/picker, prepared JPEGs and retained uncertain submissions.
-It uses minSdk24, compile/target37, AGP9.4.1, Gradle9.6.0, JDK25 (source compatibility11).
-The tested platform package is platforms;android-37.0, emulator Medium_Phone_API_37.0.
-The API base is http://127.0.0.1:8080; reapply adb reverse after emulator cold boot.
-OSMDroid is archived; API24 and physical devices remain unverified.
+Java17/Spring Boot3.3.5 uses persistent PostgreSQL16, Flyway V1/V2 and JPA validation.
+Reservation row locking serializes same-UUID submission. Report/photo/submitted flag
+share one transaction; retained reservation prevents retry recreation after deletion.
+Existing optimistic versions and immutable original fingerprints remain. Actual prior
+reports22/23 and photo bytes were compared against the pre-V2 backup and preserved.
+Only test-owned records are removed. Legacy unused columns/tables remain harmless.
 
-React19/Vite8 provides the German staff register/detail, Leaflet, photos, category/
-description/status editing, stale-write recovery and confirmed deletion. The relative
-/api proxy keeps requests same-origin. UI follows the approved serif/monochrome style.
+Android minSdk24, compile/target37, AGP9.4.1, Gradle9.6, JDK25 (Java source11).
+Runtime tested on Medium_Phone_API_37.0. API base http://127.0.0.1:8080 through adb
+reverse. Reapply reverse after cold boot. OSMDroid is archived; API24 and physical
+runtime remain unverified. React19/Vite8 uses relative /api proxy and responsive
+register/detail, all four editable categories and padded shared IDs. Detail/masthead
+are centered, map/photo framed; table columns Meldung/Status/Eingang/Kategorie.
 
-Verified: 37 backend tests plus SpotBugs/JaCoCo; five Android unit and nine device
-tests plus lint; six web unit/component tests, two real-browser scenarios, lint/build.
-Cross-client camera-photo/no-photo workflows and bounded fuzz/load/security/recovery
-exercises are recorded in test-results.md. Human usability/acceptance is still pending.
-No exhaustive path, accessibility certification or production-readiness claim is made.
+Current verification:41 backend tests +SpotBugs;5 Android local unit tests +14 device
+tests +lint;6 web component/unit tests,2 browser scenarios +lint/build. Device checks
+cover gating/back/cancel, map lifecycle/GPS, photo/no-photo API submission, lost
+responses, restored state and obsolete tracking callbacks. Actual camera/Chrome/
+Android tracking walkthrough and screenshots are in dated evidence. Bounded
+load/security/recovery checks were rerun on2026-12-07, now including the reservation
+ledger and unfinished allocation after restart/restore. See dated JSON results.
+Human UAT, physical-device testing and full assistive-technology evaluation remain pending.
 
-Use ../README.md and demo.md for reproducible startup/verification; scripts/dev.py
-starts the existing Compose volume, API and site without deleting data. Java17 is at
-/Users/I750121/Library/Java/JavaVirtualMachines/temurin-17.0.21/Contents/Home on this Mac.
-SDK: ~/Library/Android/sdk. Docker uses Colima and standalone docker-compose;
-volume sep-cityreports_postgres-data. Test databases/schemas are separate. Recovery
-checks compare all stored report fields and photo hashes after restart and restore.
+README.md and demo.md give startup/verification. scripts/dev.py starts existing Compose
+volume, API and website without deleting data. Java17 on this Mac is at
+/Users/I750121/Library/Java/JavaVirtualMachines/temurin-17.0.21/Contents/Home.
+SDK: ~/Library/Android/sdk. Docker uses Colima +standalone docker-compose; persistent
+volume sep-cityreports_postgres-data. Test databases/schemas are separate. Local API/site
+are http://127.0.0.1:8080 / http://127.0.0.1:5173. Keep private staff access local;
+a short tracking number does not provide authorization to the staff routes.
 
 **GitHub and process**
 
@@ -115,7 +127,7 @@ those issues. Existing gh login works with approved network access.
 
 Implementation milestones are committed on main and published to GitHub. The task
 board records verified delivery separately from human acceptance and final coursework.
-T01–T07 are complete. T08 materials are in uat.md; next human work is two volunteer
+T01–T07 are complete; rework is tracked on their corresponding cards. T08 materials are in uat.md; next human work is two volunteer
 sessions, observation/feedback, fixes and retest. T09 final report/presentation remains
 pending. Recheck current GitHub status and CI when resuming; use test-results.md and
 report-evidence.md for substantiated claims. Keep recording report material with each

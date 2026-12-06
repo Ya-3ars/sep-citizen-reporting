@@ -1,0 +1,20 @@
+{
+  "reportId": 45,
+  "displayId": "000045",
+  "source": "Android UI, emulator camera, reserved confirmation and receipt",
+  "results": [
+    {
+      "staffStatus": "IN_PROGRESS",
+      "androidLabel": "In Bearbeitung",
+      "statusOnly": true
+    },
+    {
+      "staffStatus": "RESOLVED",
+      "androidLabel": "Erledigt",
+      "statusOnly": true
+    }
+  ],
+  "deleteCancelPreserved": true,
+  "deletedReportPhotoAndStatus404": true,
+  "androidDeletionFeedback": true
+}

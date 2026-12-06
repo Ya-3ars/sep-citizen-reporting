@@ -1,5 +1,9 @@
 # Implementation plan
 
+The user-approved 2026-12-07 changes in [rework-plan.md](rework-plan.md) supersede
+the original two-category, single-form and creation-ID-only design. Current contracts
+(validation, transactional photos, retry fingerprints and optimistic versions) remain.
+
 Prepared on 2026-12-06 from the user's scope decisions. This supplies technical decisions and
 ordered work packages for implementation. Requirements and IDs live in
 [pflichtenheft.md](pflichtenheft.md), behavior in [use-cases.md](use-cases.md), and
@@ -24,8 +28,8 @@ Read the relevant task and contract sections for each change.
 | German UI text, English code identifiers, City Reports working name | Implementation defaults for the German municipal context. Branding can be changed during UI review |
 | Minimalism/fake retro on both clients, serif throughout, black/white with red errors/deletion | User-selected on 2026-12-06. Plain status text, modest outlined actions, and anti-template rules in ui-guidelines.md |
 
-Scope additions selected by the user retain IDs FR-O2 and FR-O5. Their original
-optional source remains visible. Parking, staff accounts/login, overview map,
+Scope additions retain IDs FR-O1 (parking), FR-O2 (GPS), FR-O5 (staff status),
+and FR-O6 (citizen tracking). Their optional source remains visible. Staff accounts/login, overview map,
 address search, notifications, and offline queues are deferred.
 
 **Architecture and responsibilities**
@@ -57,9 +61,9 @@ they fit this contract.
 
 | Report field | Storage and rule |
 |---|---|
-| id | BIGINT identity, server assigned |
+| id | BIGINT identity sequence, reserved before confirmation; displayed with six digits; no reuse |
 | description | TEXT, required, trimmed with Java strip(), 1–2000 UTF-16 code units after trimming |
-| category | VARCHAR(20), DEFECT or POLLUTION accepted on creation |
+| category | VARCHAR(20), DEFECT / DAMAGE / POLLUTION / PARKING accepted on creation and edit |
 | status | VARCHAR(20), OPEN / IN_PROGRESS / RESOLVED, initial OPEN |
 | latitude | NUMERIC(9,6), required, inclusive range −90 to 90 |
 | longitude | NUMERIC(9,6), required, inclusive range −180 to 180 |
@@ -96,8 +100,10 @@ T01 introduces Flyway and `ddl-auto=validate`. New databases receive a versioned
 schema with the constraints above. If the current Hibernate scaffold has already
 created tables, inspect them first. Preserve existing rows using an additive
 migration, fill missing descriptions from legacy titles, generate missing request
-IDs, and relax obsolete title constraints. Existing PARKING records remain
-readable/editable/deletable even though creation offers the two core categories.
+IDs, and relax obsolete title constraints. V2 supports all four categories and
+migrates old DEFECT rows to DAMAGE, preserving their former visible label Schaden.
+It adds report_reservation (UUID primary key, unique report_id, submitted flag,
+reserved_at). Submitted reservations are backfilled and retained after report deletion.
 Document any legacy image-path conversion if actual image records exist. At this
 planning point no working report persistence endpoint has been demonstrated. The
 setup run created report/photo/app_user tables and verified all three are empty.
@@ -113,6 +119,8 @@ localhost base through adb reverse. JSON properties use camelCase.
 
 | Method and route | Input | Success |
 |---|---|---|
+| POST /api/report-reservations | JSON clientRequestId UUID | 200 with {id}; idempotent allocation, no-store |
+| GET /api/report-status/{id} | ID in 1–999999 | 200 with only {status}, no-store; missing/unsubmitted/deleted404 |
 | POST /api/reports | multipart part `report` containing JSON, optional part `photo` | 201 and ReportDto, Location header. Exact retry returns 200 and the same report ID |
 | GET /api/reports | none | 200 and ReportDto[], newest createdAt first, then ID descending |
 | GET /api/reports/{id} | positive ID | 200 and ReportDto |
@@ -140,9 +148,8 @@ Server-controlled fields are rejected as unknown create fields.
 create, list, detail, and update. Lists are arrays as expected by the existing web
 client. Pagination and filters can be added later if user needs justify them.
 
-PUT replaces the editable fields description/category/status. DEFECT/POLLUTION
-are always selectable. A legacy PARKING report may retain that category or change
-to a core category; other reports cannot change to PARKING. Location and image
+PUT replaces the editable fields description/category/status. All four categories
+are selectable. Location and image
 remain part of the original report. All three status values can be selected,
 including reopening a resolved report. Delete is available after confirmation for
 every status. The acceptance demonstration resolves a report before deleting it,
@@ -165,6 +172,8 @@ server-side. Map known errors centrally in `@RestControllerAdvice`.
 | 400 | VALIDATION_ERROR | Missing/invalid fields, malformed JSON, invalid ID/version, unreadable image |
 | 404 | REPORT_NOT_FOUND / PHOTO_NOT_FOUND | Requested object absent |
 | 409 | VERSION_CONFLICT | Staff used an outdated version |
+| 409 | REQUEST_ID_RETIRED | Submitted report was deleted; the UUID/number cannot recreate it |
+| 503 | NUMBER_RANGE_EXHAUSTED | New reservation would exceed999999; no wraparound |
 | 409 | REQUEST_ID_CONFLICT | A creation key already belongs to different normalized submission content |
 | 413 | PHOTO_TOO_LARGE | File/request size exceeds configured limit |
 | 415 | UNSUPPORTED_MEDIA_TYPE | Request or photo format unsupported |
@@ -173,7 +182,10 @@ server-side. Map known errors centrally in `@RestControllerAdvice`.
 
 **Atomicity, retries, and concurrency**
 
-Validate before persisting. Creation inserts report and image in one transaction.
+Validate before persisting. Reserve the identity-sequence ID durably for the draft
+UUID. Repeated/concurrent reservations return the same ID. Abandonment leaves a gap.
+Creation locks that reservation row, inserts report at the reserved ID and image,
+and marks submitted in one transaction. Older clients auto-reserve during create.
 A failed transaction stores neither. Compute the submission fingerprint from a
 fixed-order JSON array of stripped description, category, six-decimal coordinate
 strings, and SHA-256 of the image or null, encoded as UTF-8. Persist that original
@@ -191,11 +203,12 @@ A fresh report gets a fresh UUID. A timeout can occur after commit, so its messa
 states that receipt could not be confirmed and offers retry. An identical retry
 resolves that uncertainty without creating another live report. A changed payload
 with the same accepted UUID gets the conflict message. Successful response clears
-the form. This guarantee applies while the report exists.
+the draft while retaining a success receipt until fertig. A retained submitted
+reservation prevents deleted reports from being recreated by an old retry.
 
 Keep the submitted snapshot immutable while a request is pending or its outcome
 is unknown. Retry sends that snapshot. A definitive rejection permits editing and
-a new submission UUID. Starting a new report after an unknown outcome requires a
+correction under the same reserved UUID. Starting a new report after an unknown outcome requires a
 clear confirmation that the earlier report may already have been received. Store
 retry state across rotation with the form state; never silently replace the UUID.
 
@@ -207,8 +220,11 @@ the current server state. A transport error alone cannot establish rollback.
 
 **Client implementation details**
 
-Android uses a report form, a map selection area, a photo preview with remove
-action, and submission feedback. Store editable form state and the photo cache URI
+Android uses home, five reporting steps, and one tracking screen as specified in
+rework-plan.md. Save draftStep, screen, reservation UUID/ID, immutable retry snapshot,
+and confirmed receipt. Ordinary portrait fits without page scrolling; small/landscape,
+keyboard and accessibility text may scroll. Tracking debounces complete six-digit
+input and ignores stale requests. It receives no description/location/photo. Store editable form state and the photo cache URI
 in a ViewModel/SavedStateHandle so rotation does not discard entered data. Persist
 only values/URIs in instance state. Keep image bytes outside Bundles. Use Retrofit
 2.11.0 with Gson for asynchronous requests and cancel UI callbacks appropriately.
@@ -232,8 +248,7 @@ Staff detail centers on the stored position. Tile failure shows a clear message.
 Submission remains possible when a valid point was already selected.
 
 Web uses the existing fetch helper, React state, and a master/detail arrangement.
-Each list row shows category, a description excerpt, status, date, compact location
-coordinates, and photo presence. Detail shows the full report, map, and photo. The edit form provides
+Each list row shows shared padded ID, description excerpt, status, date and category. Detail shows the full report, map, and photo. The edit form provides
 category, description, and status, with save/cancel. A delete dialog names the
 report and offers confirm/cancel. Preserve unsaved values on failure. Refresh
 list/detail after successful mutations and handle records deleted elsewhere.

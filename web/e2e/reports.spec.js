@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { formatId } from '../src/report.js';
 import { randomUUID } from 'node:crypto';
 const photo = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=', 'base64');
 test('staff lifecycle, stale edits, literal text, keyboard dialog and responsive layout', async ({ page, request }) => {
@@ -13,11 +14,11 @@ test('staff lifecycle, stale edits, literal text, keyboard dialog and responsive
     const first = await create('Defekte Straßenbeleuchtung am Berliner Platz. Die Laterne neben der Haltestelle bleibt auch abends dunkel.', true);
     const second = await create('Verunreinigung auf dem Gehweg. <script>window.unwanted=true</script> Bitte die Glasscherben entfernen.', false);
     await page.goto('/'); await expect(page.getByRole('heading', { name: 'Meldungsübersicht' })).toBeVisible();
-    await page.getByRole('link', { name: new RegExp('Meldung ' + first.id + ':') }).click();
-    await expect(page.getByRole('heading', { name: 'Meldung ' + first.id, exact: true })).toBeFocused();
+    await page.getByRole('link', { name: new RegExp('Meldung ' + formatId(first.id) + ':') }).click();
+    await expect(page.getByRole('heading', { name: 'Meldung ' + formatId(first.id), exact: true })).toBeFocused();
     await expect(page.getByAltText('Foto zur Meldung')).toBeVisible();
     await expect(page.locator('.leaflet-tile-loaded').first()).toBeVisible({ timeout: 15000 });
-    await page.screenshot({ path: '../docs/evidence/2026-12-06-web-register.png', fullPage: true });
+    await page.screenshot({ path: '../docs/evidence/2026-12-07-web-register.png', fullPage: true });
     await page.getByRole('button', { name: 'Bearbeiten', exact: true }).click();
     await page.getByLabel('Beschreibung', { exact: true }).fill(''); await page.getByRole('button', { name: 'Speichern', exact: true }).click();
     await expect(page.getByText('Bitte geben Sie eine Beschreibung ein.')).toBeVisible();
@@ -35,7 +36,7 @@ test('staff lifecycle, stale edits, literal text, keyboard dialog and responsive
     page.once('dialog', dialog => dialog.accept()); await page.getByRole('button', { name: 'Aktuellen Stand laden' }).click();
     await expect(page.getByText('Aktueller Stand geladen.')).toBeVisible();
     await page.getByRole('button', { name: 'Meldung löschen', exact: true }).click();
-    await page.screenshot({ path: '../docs/evidence/2026-12-06-web-delete.png', fullPage: true });
+    await page.screenshot({ path: '../docs/evidence/2026-12-07-web-delete.png', fullPage: true });
     await page.keyboard.press('Escape'); await expect(page.getByRole('dialog')).not.toBeVisible();
     await expect(page.getByRole('button', { name: 'Meldung löschen', exact: true })).toBeFocused();
     await page.getByRole('button', { name: 'Meldung löschen', exact: true }).click();
@@ -43,14 +44,14 @@ test('staff lifecycle, stale edits, literal text, keyboard dialog and responsive
     await expect(page.getByRole('heading', { name: 'Meldungsübersicht' })).toBeFocused();
     expect((await request.get('/api/reports/' + first.id + '/photo')).status()).toBe(404);
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.getByRole('link', { name: new RegExp('Meldung ' + second.id + ':') }).click();
+    await page.getByRole('link', { name: new RegExp('Meldung ' + formatId(second.id) + ':') }).click();
     await expect(page.locator('.description')).toContainText('<script>window.unwanted=true</script>'); expect(await page.evaluate(() => window.unwanted)).toBeUndefined();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.screenshot({ path: '../docs/evidence/2026-12-06-web-narrow.png', fullPage: true });
+    await page.screenshot({ path: '../docs/evidence/2026-12-07-web-narrow.png', fullPage: true });
     await page.setViewportSize({ width: 1440, height: 2200 }); await page.evaluate(() => { document.documentElement.style.zoom = '2'; });
     await expect(page.locator('.overview')).not.toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.screenshot({ path: '../docs/evidence/2026-12-06-web-200percent.png', fullPage: false });
+    await page.screenshot({ path: '../docs/evidence/2026-12-07-web-200percent.png', fullPage: false });
   } finally {
     for (const id of ids) { const response = await request.get('/api/reports/' + id); if (response.ok()) { const report = await response.json(); await request.delete('/api/reports/' + id + '?version=' + report.version); } }
   }

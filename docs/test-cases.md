@@ -1,8 +1,8 @@
 # Test Cases — City Reports
 
-Status — specification updated 2026-12-06. Planned owner Louis. Technical execution
+Status — specification updated 2026-12-07. Planned owner Louis. Technical execution
 is recorded in test-results.md; human UAT is pending.
-There are 25 functional cases. QA-01–QA-10 in test-plan.md cover the wider methods.
+There are 31 functional cases. QA-01–QA-10 in test-plan.md cover the wider methods.
 Issues #11 (test plan), #12 (use cases).
 
 These formal test cases implement the functional coverage in `test-plan.md`. **Every case is
@@ -43,7 +43,7 @@ flows from that use case.
 
 | ID | Vorbedingung | Eingabedaten | Aktion | Erwartetes Ergebnis (incl. feedback) |
 |----|--------------|--------------|--------|--------------------------------------|
-| TC-2.1 | ≥ 1 report exists | — | Open the reports overview | All reports are listed, each showing category, description/summary, status, location and photo indicator. Selecting one **shows its full detail with the photo and the location on a map.** |
+| TC-2.1 | ≥ 1 report exists | — | Open the reports overview | All reports are listed, each showing the shared six-digit ID, description/summary, status, date and category. Selecting one **shows its full detail with the photo and the location on a map.** |
 | TC-2.2 | **No reports exist** | — | Open the reports overview | **Staff sees an empty-state message** ("no reports yet"), not an error and not a blank page. |
 | TC-2.3 | Backend/DB **unavailable** | — | Open the reports overview | **Staff sees an error state** saying reports could not be loaded, with no blank/broken page. |
 
@@ -91,3 +91,18 @@ field limits, HTTP errors, retry behavior, and version semantics.
 For save/delete responses lost after commit, reload and reconcile actual server
 state. A missing response alone does not prove rollback. Exercise this alongside
 TC-3.4/TC-4.4 and QA-05. Expected behavior is accurate feedback and consistent data.
+
+## Rework regression cases — 2026-12-07
+
+| ID | Setup/input | Action | Expected behavior |
+|---|---|---|---|
+| TC-1.11 | Empty Android draft; all four categories | Navigate required steps, switch radio choice, back/recreate, skip photo, cancel | One category only; required gating and grey hint; retained draft; optional photo; confirmed discard; ordinary portrait fits |
+| TC-1.12 | Stable draft UUID; reservation retry/concurrency; sequence boundary | Reserve, lose response/retry, submit, delete/retry | Same six-digit ID before/after submit and on staff UI; no duplicate; gaps never reused; submitted deletion retires UUID;999999 accepted, next allocation503 |
+| TC-5.1 | Existing report | Enter six digits; staff sets each status and look up again | Automatic lookup; only status/explanation shown, endpoint returns exactly status and no-store |
+| TC-5.2 | Missing, reserved-only, or deleted ID | Look up | Not-found feedback, no private report content |
+| TC-5.3 | Slow lookup followed by changed/incomplete input or back | Change input and allow old response to arrive | Incomplete input sends no request; obsolete result cannot replace current status |
+| TC-5.4 | Network fails during lookup | Retry via numeric keyboard Done | Clear failure, no stale status; successful retry shows current status |
+
+TC-1.3/1.4 now trigger at weiter on the location/description screen. TC-1.5 also
+covers failed reservation with preserved draft/UUID. TC-1.10 retains the success
+receipt until fertig; the new reservation ledger prevents recreation after deletion.

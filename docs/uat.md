@@ -20,7 +20,10 @@ before the unaided attempt. If help is needed, record exactly what was supplied.
 | Citizen | Report a broken streetlight at a place you choose, with a photo | Category/description/map discoverability, photo flow, success comprehension |
 | Citizen | Start another report without a photo; first try without selecting a place | Optional-photo understanding, location validation and recovery |
 | Citizen | Decline location permission and still report the place | Manual fallback, feedback, confidence in selected point |
-| Citizen | Rotate while drafting, then complete the report | State retention, readability, scrolling and keyboard |
+| Citizen | Rotate while drafting, then complete the report | State retention, readable centered screens, keyboard; scrolling only when needed on constrained screens |
+| Citizen | Note the number on confirmation; submit, finish and track that number from home | Shared ID comprehension, success receipt, six-digit input and automatic status lookup |
+| Citizen | Track again after staff changes status; try an unknown number | Status meaning, useful feedback, absence of private report details |
+| Citizen | Go back between steps, then cancel a draft at confirmation | Required-step feedback, retained fields, cancellation confidence |
 | Staff | Find the citizen’s report and explain its location/photo | Overview scanning, detail navigation, map interpretation |
 | Staff | Correct category and description, mark In Bearbeitung, then Erledigt | Editing clarity, save feedback, status understanding |
 | Staff | Start deletion, cancel it, then delete deliberately | Confirmation understanding, cancellation confidence, outcome visibility |

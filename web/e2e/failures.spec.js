@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { formatId } from '../src/report.js';
 import { randomUUID } from 'node:crypto';
 test('load failure, cancelled edit, failed save/delete, stale delete and deleted-elsewhere feedback', async ({ page, request }) => {
   const created=await request.post('/api/reports',{multipart:{report:{name:'r.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({clientRequestId:randomUUID(),description:'QA failure paths',category:'DEFECT',latitude:0,longitude:0}))}}});
@@ -7,7 +8,7 @@ test('load failure, cancelled edit, failed save/delete, stale delete and deleted
     await page.route('**/api/reports',route=>route.abort()); await page.goto('/');
     await expect(page.getByRole('alert')).toContainText('Meldungen konnten nicht geladen werden');
     await page.unroute('**/api/reports'); await page.getByRole('button',{name:'Erneut laden'}).click();
-    await page.getByRole('link',{name:new RegExp('Meldung '+report.id+':')}).click();
+    await page.getByRole('link',{name:new RegExp('Meldung '+formatId(report.id)+':')}).click();
     await page.getByRole('button',{name:'Bearbeiten',exact:true}).click();
     await page.getByLabel('Beschreibung',{exact:true}).fill('Should be cancelled');
     await page.getByRole('button',{name:'Abbrechen',exact:true}).click();

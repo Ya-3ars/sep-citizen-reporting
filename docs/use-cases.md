@@ -1,13 +1,13 @@
 # Use Cases — City Reports
 
-Status — implementation baseline updated 2026-12-06. Owner Simon. Issue #12.
+Status — implementation baseline updated 2026-12-07. Owner Simon. Issue #12.
 
 This document defines the system's behaviour as **use cases**, derived from the core
 requirements in the Pflichtenheft and from Melcher's brief (the Lastenheft). The use
 cases are the single source the **test cases** are derived from (see
 `test-cases.md`), and one of the diagrams below is intended for the final report.
 
-Scope includes the assignment core and selected GPS prefill/status tracking.
+Scope includes the assignment core and selected parking/GPS/status features and citizen status lookup.
 GPS extends UC-1 and status editing extends UC-3. The local demonstration has an
 anonymous citizen flow and a staff dashboard without login.
 
@@ -41,16 +41,18 @@ flowchart LR
         UC2((UC-2<br/>View all reports))
         UC3((UC-3<br/>Edit report))
         UC4((UC-4<br/>Delete report))
+        UC5((UC-5<br/>Track status))
     end
 
     citizen --- UC1
+    citizen --- UC5
     staff --- UC2
     staff --- UC3
     staff --- UC4
 ```
 
 UC-3 and UC-4 have report selection as a precondition. UML include relationships
-describe reused behavior. The report diagram can retain these four actor goals.
+describe reused behavior. The report diagram can retain these five actor goals.
 
 ---
 
@@ -79,7 +81,7 @@ Each use case uses the same structure so the test cases can map onto it field-by
 
 **Main flow**
 1. The citizen chooses to create a new report.
-2. The citizen selects a **category** (defect or pollution).
+2. The citizen selects a **category** (Defekt, Schaden, Verunreinigung or Parkverstoß).
 3. The citizen enters a **free-text description** of the problem.
 4. The map shows the GPS-prefilled position when permission and a fresh location
    are available. The citizen checks or corrects it by tapping the map. Manual
@@ -215,3 +217,19 @@ Deletion is also available for other statuses after explicit confirmation.
 
 **Postcondition**
 The report and its photo no longer exist in the system; other reports are unaffected.
+
+## UC-5 — Track report status
+
+Actor: citizen; precondition: app open, a six-digit report ID is known. Traceability:
+FR-O6, TC-5.1–5.4. From home choose Meldung verfolgen, enter the ID using the numeric
+keyboard. On the sixth digit the system automatically looks up the status. Show only
+Offen/In Bearbeitung/Erledigt and its explanatory text. No other report data is returned.
+Incomplete input triggers no lookup. Missing/unsubmitted/deleted IDs show not-found
+feedback. Network failure gives retry guidance; IME Done or re-entry retries. Changing
+input cancels/invalidates the previous request. Zurück returns home. There is no write.
+
+UC-1 flow refinement (2026-12-07): category/description/location each require valid
+input before weiter; photo is skippable. Entering confirmation reserves the shared
+six-digit ID. Show that same ID before and after acceptance. Cancellation confirms
+discarding; the unused ID remains a gap. Fertig returns home only after acceptance.
+Back navigation and recreation retain the draft and reservation. See rework-plan.md.

@@ -9,11 +9,15 @@ function setup() { const callbacks = { onChange: vi.fn(), onDelete: vi.fn(), onC
 test('validates required text and sends complete editable fields with version', async () => {
   const user = userEvent.setup(), callbacks = setup();
   const update = vi.spyOn(api, 'updateReport').mockResolvedValue({ ...report, description: 'Korrigiert', status: 'RESOLVED', version: 1 });
-  await user.click(screen.getByText('Bearbeiten')); await user.clear(screen.getByLabelText('Beschreibung'));
+  expect(screen.getByRole('heading', { name: 'Meldung 000007' })).toBeVisible();
+  await user.click(screen.getByText('Bearbeiten'));
+  expect(screen.getAllByRole('option').map(option => option.textContent)).toEqual(['Defekt', 'Schaden', 'Verunreinigung', 'Parkverstoß', 'Offen', 'In Bearbeitung', 'Erledigt']);
+  await user.selectOptions(screen.getByLabelText('Kategorie'), 'PARKING');
+  await user.clear(screen.getByLabelText('Beschreibung'));
   await user.click(screen.getByText('Speichern')); expect(update).not.toHaveBeenCalled(); expect(screen.getByText('Bitte geben Sie eine Beschreibung ein.')).toBeVisible();
   await user.type(screen.getByLabelText('Beschreibung'), ' Korrigiert '); await user.selectOptions(screen.getByLabelText('Status'), 'RESOLVED');
   await user.click(screen.getByText('Speichern'));
-  expect(update).toHaveBeenCalledWith(7, { description: 'Korrigiert', category: 'DEFECT', status: 'RESOLVED', version: 0 });
+  expect(update).toHaveBeenCalledWith(7, { description: 'Korrigiert', category: 'PARKING', status: 'RESOLVED', version: 0 });
   await waitFor(() => expect(callbacks.onChange).toHaveBeenCalled()); expect(screen.getByText('Änderungen gespeichert.')).toBeVisible();
 });
 test('stale write keeps the draft and reload is explicit', async () => {

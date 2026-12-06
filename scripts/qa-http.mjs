@@ -23,7 +23,7 @@ for(let i=0;i<100;i++) {
   const input=sample(); const kind=Math.floor(random()*8); let expected=201;
   if(kind===0) input.description='';
   if(kind===1) input.latitude=90.000001;
-  if(kind===2) input.category='PARKING';
+  if(kind===2) input.category='UNKNOWN';
   if(kind===3) input.description='x'.repeat(2001);
   if(kind===4) { input.latitude=0; input.longitude=0; }
   if(kind===5) input.description='😀'.repeat(1000);

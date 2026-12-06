@@ -18,7 +18,8 @@ public class RetryTransportTest {
             server.enqueue(new MockResponse().setResponseCode(200).setHeader("Content-Type","application/json").setBody("{\"id\":42}"));
             server.start(); String baseUrl=server.url("/").toString(); ReportViewModel[] ref=new ReportViewModel[1];
             main(() -> { ref[0]=new ReportViewModel(ApplicationProvider.getApplicationContext(),
-                    new SavedStateHandle(Map.of("description","Retry test","category",1,"latitude",0.0,"longitude",0.0)),baseUrl); ref[0].submit(); });
+                    new SavedStateHandle(Map.of("description","Retry test","category",1,"latitude",0.0,"longitude",0.0,
+                            "draftRequestId",java.util.UUID.randomUUID().toString(),"reservationId",42L)),baseUrl); ref[0].submit(); });
             RecordedRequest first=server.takeRequest(10,TimeUnit.SECONDS); assertNotNull(first);
             await(ref[0]);
             String[] snapshot={null};
@@ -26,7 +27,7 @@ public class RetryTransportTest {
             RecordedRequest retry=server.takeRequest(10,TimeUnit.SECONDS); assertNotNull(retry);
             assertTrue(first.getBody().readUtf8().contains(snapshot[0])); assertTrue(retry.getBody().readUtf8().contains(snapshot[0]));
             await(ref[0]);
-            main(() -> { assertFalse(ref[0].locked()); assertEquals("",ref[0].text("description")); assertTrue(ref[0].text("message").contains("42")); ref[0].onCleared(); });
+            main(() -> { assertFalse(ref[0].locked()); assertEquals("",ref[0].text("description")); assertTrue(ref[0].submitted()); assertEquals("000042",ref[0].formattedId()); ref[0].onCleared(); });
         }
     }
     private void await(ReportViewModel model) throws Exception {

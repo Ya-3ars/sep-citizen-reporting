@@ -1,6 +1,6 @@
 # Pflichtenheft — City Reports
 
-Status — implementation baseline updated 2026-12-06. Owner Anna. Issue #14.
+Status — implementation baseline updated 2026-12-07. Owner Anna. Issue #14.
 Technical contract and tasks are in [implementation-plan.md](implementation-plan.md).
 
 ## 0. Nature of this document
@@ -53,7 +53,7 @@ Each maps to a use case (`use-cases.md`) and is covered by test cases
 | ID | Requirement | Actor | Priority | Source | Use case | Tests |
 |----|-------------|-------|----------|--------|----------|-------|
 | **FR-01** | A citizen can submit a report. | Citizen | Core | Brief | UC-1 | TC-1.1, TC-1.5 |
-| **FR-02** | A report has a category (defect or pollution). | Citizen | Core | Brief | UC-1 | TC-1.1, TC-1.2 |
+| **FR-02** | A report has a category: Defekt, Schaden, Verunreinigung or Parkverstoß (FR-O1 selected). | Citizen | Core | Brief | UC-1 | TC-1.1, TC-1.2 |
 | **FR-03** | A report has a free-text description; it is mandatory. | Citizen | Core | Brief | UC-1 | TC-1.1, TC-1.4 |
 | **FR-04** | A citizen can optionally attach a photo to a report. | Citizen | Core | Brief | UC-1 | TC-1.1, TC-1.2 |
 | **FR-05** | A report has a required location shown on a map, set by manual selection or GPS prefill with correction available. | Citizen | Core | Brief | UC-1 | TC-1.1, TC-1.3 |
@@ -64,15 +64,16 @@ Each maps to a use case (`use-cases.md`) and is covered by test cases
 
 ## 4. Team extensions and deferred requirements
 
-Original IDs are preserved. The user selected FR-O2 and FR-O5 on 2026-12-06.
+Original IDs are preserved. The user selected FR-O2/FR-O5 on 2026-12-06 and FR-O1/FR-O6 on 2026-12-07.
 
 | ID | Requirement | Actor | Priority | Source | Use case and tests |
 |----|-------------|-------|----------|--------|--------------------|
-| FR-O1 | Parking-violation report category | Citizen | Deferred | Brief, explicitly optional | Existing legacy records remain readable |
+| FR-O1 | Parking-violation report category | Citizen | Selected | Brief, explicitly optional; user approval | UC-1, TC-1.11 |
 | FR-O2 | GPS prefill, with manual map selection on denial/failure and user correction | Citizen | Selected | User decision | UC-1, TC-1.6–1.8 |
 | FR-O3 | Staff authentication/login | Staff | Deferred | Team | Local demonstration uses loopback access |
 | FR-O4 | Map overview of all reports | Staff | Deferred | Team | UC-2 includes a map for an individual report |
 | FR-O5 | Report status OPEN / IN_PROGRESS / RESOLVED, editable by staff | Staff | Selected | User decision | UC-1/UC-2/UC-3, TC-3.5 |
+| FR-O6 | Citizen views only current status by shared six-digit report ID, reserved before submission | Citizen | Selected | User decision, 2026-12-07 | UC-5, TC-5.1–5.4, TC-1.12 |
 
 ## 5. Non-functional requirements
 

@@ -3,7 +3,8 @@
 University coursework: Android citizen reporting, a staff website, Spring Boot,
 and persistent PostgreSQL. Local laptop/emulator demonstration.
 
-- Citizens submit category, description and map location, with an optional photo.
+- Citizens use a five-step Android flow to submit category, description and map location, with an optional photo.
+- Both clients show the same six-digit ID; citizens can look up only the current status. Four categories are supported.
 - Staff view reports, edit description/category/status and delete with confirmation.
 - Creation retries use stable request IDs; staff writes use optimistic versions.
 

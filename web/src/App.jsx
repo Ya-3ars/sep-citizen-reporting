@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { fetchReport, fetchReports } from './api';
-import { categories, statuses, formatDate } from './report';
+import { categories, statuses, formatDate, formatId } from './report';
 import ReportDetail from './ReportDetail';
 import './App.css';
 export default function App() {
@@ -40,12 +40,12 @@ export default function App() {
           <button className="text-button refresh" disabled={loading || editing || opening} onClick={refresh}>Aktualisieren</button>
           {editing && <p className="metadata">Beenden Sie die Bearbeitung, um eine andere Meldung zu öffnen.</p>}
           {loading ? <p role="status">Meldungen werden geladen …</p> : reports.length === 0 ? <p>Noch keine Meldungen vorhanden.</p> :
-            <table><caption className="visually-hidden">Eingegangene Meldungen, neueste zuerst</caption><thead><tr><th>Meldung</th><th>Status</th><th>Eingang</th><th>Ort / Foto</th></tr></thead>
+            <table><caption className="visually-hidden">Eingegangene Meldungen, neueste zuerst</caption><thead><tr><th>Meldung</th><th>Status</th><th>Eingang</th><th>Kategorie</th></tr></thead>
               <tbody>{reports.map(report => <tr key={report.id} className={selected?.id === report.id ? 'selected' : ''}>
-                <td><span>{categories[report.category]}</span><br /><a href={'#report-' + report.id} aria-current={selected?.id === report.id ? 'true' : undefined} aria-disabled={editing} onClick={event => { event.preventDefault(); open(report.id); }}>
-                  <span className="visually-hidden">Meldung {report.id}: </span>{report.description.length > 95 ? report.description.slice(0, 95) + '…' : report.description}</a></td>
+                <td><a href={'#report-' + report.id} aria-current={selected?.id === report.id ? 'true' : undefined} aria-disabled={editing} onClick={event => { event.preventDefault(); open(report.id); }}>
+                  <span className="report-number">Meldung {formatId(report.id)}: </span>{report.description.length > 95 ? report.description.slice(0, 95) + '…' : report.description}</a></td>
                 <td data-label="Status">{statuses[report.status]}</td><td data-label="Eingang">{formatDate(report.createdAt)}</td>
-                <td data-label="Ort / Foto">{report.latitude.toFixed(4)}, {report.longitude.toFixed(4)}<br />{report.photoUrl ? 'Mit Foto' : 'Ohne Foto'}</td>
+                <td data-label="Kategorie">{categories[report.category]}</td>
               </tr>)}</tbody></table>}
         </section>
         {opening && <p className="detail" role="status">Meldung wird geladen …</p>}

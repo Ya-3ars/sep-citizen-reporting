@@ -276,3 +276,60 @@ was compared with every existing report column and each photo byte digest. IDs22
 timestamps, description, coordinates, status, version, original UUID/hash and photo
 remain unchanged; old DEFECT becomes DAMAGE, retaining the visible label Schaden.
 [Preservation evidence](evidence/2026-12-07-migration-preservation.json). No HTML edits.
+
+**Clients.** Android unit/lint/device checks passed:5 local unit tests and14 API37
+device tests. Tests cover required-step gating, exclusive category choice, back and
+confirmed cancellation, optional photo, map/GPS lifecycle, EXIF, retained retry
+snapshots, reservation response loss, same-ID photo/no-photo real submissions,
+restored legacy drafts/receipts, complete/incomplete tracking input, missing/network
+failure, retry and obsolete responses. New test setup initially resolved its mock
+hostname on Android's main thread; moving that setup off the UI thread fixed the
+harness. Web6 component/unit tests, lint/build and2 real Chrome lifecycle/failure
+scenarios passed, including all four editing options, six-digit labels, conflicts,
+safe literal text, keyboard dialog focus, narrow layout and200% zoom. One new DOM
+assertion was adjusted for whitespace normalization in accessible link names.
+[Suite summary](evidence/2026-12-07-verification.json). Backend JaCoCo:220/240 lines
+(91.7%) and114/137 branches (83.2%); not exhaustive paths.
+
+**Actual UI and cross-client exercise.** A marked synthetic Android report used the
+real camera and showed the same ID000045 on confirmation, receipt and staff detail.
+Chrome edited category/description and set In Bearbeitung then Erledigt; Android
+looked up the same ID after each save and showed only status/explanation. Cancelling
+deletion retained the report; confirmed deletion removed report/photo and made
+tracking return404 with visible not-found feedback. The test report was cleaned up.
+[Walkthrough result](evidence/2026-12-07-cross-client.json). The earlier run on000041
+also passed. Photo/no-photo submission has additional device integration evidence.
+
+Normal portrait screens were inspected for stationary layout, visible padding and
+fixed dot positions. Camera and numeric keyboard transitions worked. Android's focus
+highlight tinted the entire content after IME Done; disabling that highlight on the
+non-interactive focus container restored white. Enlarged text exposed wrapping in
+fixed-width zurück; equal flexible side spaces with a fixed central dot strip correct
+it without shifting dots. Relevant UI regressions were rerun after these fixes.
+
+Enlarged font1.5 now keeps zurück on one line with fixed dot centers. In landscape
+at that scale, scrolling reached and selected Parkverstoß. Tracking and the numeric
+keyboard remained usable. See [enlarged category](evidence/2026-12-07-android-large-category.png),
+[landscape](evidence/2026-12-07-android-landscape.png), and
+[tracking text](evidence/2026-12-07-android-large-text.png). Normal settings are restored
+for handoff. Physical/API24 runtime and full assistive-technology testing remain unverified.
+
+**Rework recovery and bounded QA.** The disposable-database script now compares the
+whole reservation ledger as well as reports/photos. Backend restart, PostgreSQL
+restart and pg_dump restoration preserved485 synthetic reports, photo hashes and
+all reservation rows. Re-reserving an unfinished UUID after restart/restore returned
+the original number; DB outage returned503 DATABASE_UNAVAILABLE. Owned QA databases
+were removed, the application database retained. The unchanged application rows were
+also checked against the pre-migration backup. New result files are dated, preserving
+previous evidence: [recovery](evidence/2026-12-07-qa-recovery.json),
+[HTTP checks](evidence/2026-12-07-qa-http.json).
+
+Seed42 again passed100 mixed valid/invalid inputs (50/50), literal SQL/HTML, image
+format/size, unknown-field and lost-response checks. Parking is now valid, so the
+invalid-category generator uses UNKNOWN. Thirty-second stages at5/10/20 concurrent
+clients completed890/1748/3679 requests with0 errors and correct counts; p95 was
+38.8/40.3/30.7ms. These are bounded local measurements, not a saturation or production
+capacity claim. Resource samples and precise timings are in the JSON artifact.
+
+User-requested rework is documented as real design feedback. QA-04/external QA-09
+remain pending human sessions in uat.md; technical checks do not substitute for them.
