@@ -52,6 +52,14 @@ ohne kopierte Buildausgaben. Vorinstallierte Toolchains und Dependency-Caches wa
 verfügbar; dies ist kein Nachweis einer Offline-Erstinstallation. Nachweis:
 [Paketprüfung](../docs/evidence/2026-12-07-submission-check.json).
 
+Anschließend präzisierte der Projektverantwortliche den Abgabeumfang: Die ZIP enthält
+ausschließlich die drei Anwendungskomponenten samt Tests/Ressourcen/Builddateien,
+Compose und eine kurze SOURCE-README.md. Berichtsmaterial, Screenshots, Nachweise
+und Teamdokumente bleiben separat im Repository. Alle 120 Anwendungs-/Builddateien
+stimmen bytegenau mit der bereits gebauten Fassung überein;
+[Nachweis](../docs/evidence/2026-12-07-source-only-package.json). Die früheren breiteren
+Archive werden durch city-reports-source-*.zip ersetzt.
+
 [SUBMISSION.md](../SUBMISSION.md) enthält den reproduzierbaren Befehl und die Grenzen.
 GitHub behält die optionalen Werkzeuge sichtbar; die Sprachstatistik wird nicht
 manipuliert. Die tatsächlich verwendeten Entwicklungswerkzeuge im Bericht korrekt

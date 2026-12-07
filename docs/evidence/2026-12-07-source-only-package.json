@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-07T15:16:56.495Z",
+  "revision": "5d7f54929195e0060a4c81780e09e110e21e0b1d",
+  "archiveSha256": "8b37f5f3ab731d2b09cf6973c4a41a17feb804c2d584178f9cb2e475edf79c13",
+  "archiveBytes": 224620,
+  "files": 121,
+  "includedRoots": [
+    "android",
+    "backend",
+    "web",
+    "compose.yaml",
+    "SOURCE-README.md"
+  ],
+  "pythonFiles": 0,
+  "comparison": {
+    "previouslyBuiltRevision": "16f1b198a39f55d3d00ed847b4dce23f2d21a84c",
+    "applicationBuildTestResourceFiles": 120,
+    "result": "Exact file set and byte-for-byte content match for all application/build/test/resource files, excluding only component READMEs and .gitignore; standalone SOURCE-README.md added."
+  },
+  "verification": "ZIP integrity and scope checks passed. Existing clean-extraction builds/regression remain applicable because application inputs are unchanged; suites were not rerun for packaging/docs.",
+  "priorBuildRecord": "2026-12-07-submission-check.json"
+}

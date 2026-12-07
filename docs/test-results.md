@@ -454,3 +454,21 @@ were packaging builds, not a duplicate execution of all tests.
 [Package/build record](evidence/2026-12-07-submission-check.json). Only documentation/
 evidence changes follow this code revision; the delivered ZIP is regenerated from
 the final committed state. No live database or emulator was needed for these builds.
+
+## 2026-12-07 — Source-only submission scope
+
+The author clarified that the source ZIP must exclude report/presentation material,
+screenshots/evidence and project/team documentation. Packaging at 5d7f549 now allows
+only android/, backend/, web/, compose.yaml and SOURCE-README.md. The latter is the
+only Markdown file inside the archive; it has standalone build/start/test commands.
+
+ZIP integrity/scope checks passed: 121 files, zero Python, approximately 225 kB.
+All 120 application/build/test/resource files match the previously built 16f1b19
+archive byte for byte and as a complete file set, after excluding only component
+READMEs and .gitignore files. No source, test, migration, wrapper, lockfile or required
+resource was removed or changed. The existing clean-extraction build evidence thus
+remains applicable; application suites were not rerun for this packaging-only change.
+[Content-comparison record](evidence/2026-12-07-source-only-package.json).
+The final archive is regenerated after recording this evidence; its application
+contents remain the same. Earlier broad city-reports-*.zip files are superseded
+by city-reports-source-*.zip. Repository report material and HTML remain available.

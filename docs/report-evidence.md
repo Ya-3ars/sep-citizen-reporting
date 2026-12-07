@@ -421,3 +421,17 @@ startup/report/UAT/submission material, and explains how to record results and
 close tasks. It adds no claim of human work already performed. README and the
 report index link it prominently. Local links and diff checks verify this docs-only
 change; application suites need no rerun. Historical HTML and running services remain unchanged.
+
+### E-018 — Source ZIP scope clarification, 2026-12-07
+
+The author clarified the assignment's „Quelltext (als ZIP-Archiv)“: package the
+application for source inspection/local reproduction, and leave report material,
+screenshots, evidence, planning and onboarding documents outside it. Codex corrected
+the packager to use an explicit allowed-path list and added SOURCE-README.md as the
+sole minimal setup document. All other material remains in the repository.
+
+The 121-file source package contains all 120 previously verified application/build/
+test/resource files unchanged, plus the standalone README. A full archive comparison
+and integrity/scope checks passed; details are in test-results.md and the dated
+source-only-package.json. This verifies packaging without claiming another execution
+of the unchanged application suites. Old broader archives are explicitly superseded.
