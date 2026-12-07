@@ -61,5 +61,16 @@
       "49": 6
     },
     "settingsRestored": "portrait / fontScale1.0"
+  },
+  "publishedCommit": "f281f99564ae23b22d6d327d323c6d9bfc8ec691",
+  "ci": {
+    "android": {
+      "conclusion": "success",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/actions/runs/47725193847"
+    },
+    "web": {
+      "conclusion": "success",
+      "url": "https://github.com/Ya-3ars/sep-citizen-reporting/actions/runs/47725193891"
+    }
   }
 }

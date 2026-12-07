@@ -5,6 +5,7 @@ content alignment, matching frames/display-only photo crop, stable GPS/status,
 receipt Back lock and © 2026 footer; fixed staff actions and persistent edit time.
 See user-feedback.md for both real feedback rounds and before/after screenshots.
 Original flow/tracking milestones0f0d938/7603aa0 remain the backend/client baseline.
+Refinement milestone f281f99 is published; Android and web CI passed.
 Current technical verification is in test-results.md; human UAT(T08) and final
 coursework(T09) remain separate pending activities.
 Start here, then read the relevant contract/task in implementation-plan.md.

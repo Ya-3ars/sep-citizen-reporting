@@ -387,3 +387,13 @@ Screenshots are indexed in [user-feedback.md](user-feedback.md), with extra enla
 landscape captures in evidence/feedback-round-2/. Physical/API24 runtime, comprehensive
 screen-reader evaluation and independent volunteer UAT remain unverified. This is
 technical regression plus real author feedback, not a fabricated participant session.
+
+
+Published milestone[f281f99](https://github.com/Ya-3ars/sep-citizen-reporting/commit/f281f99)
+passed [Android CI](https://github.com/Ya-3ars/sep-citizen-reporting/actions/runs/47725193847)
+and [web CI](https://github.com/Ya-3ars/sep-citizen-reporting/actions/runs/47725193891).
+Device/browser tests ran locally; these CI jobs run the local-unit/lint/build checks.
+The [second-round Kanban snapshot](evidence/feedback-round-2/kanban.json) records
+technical completion and pending human UAT. API/site remain running, emulator home
+is restored, and the working tree is committed. Original HTML and screenshots remain
+unchanged relative to181420d.

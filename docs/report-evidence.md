@@ -333,3 +333,8 @@ button; separate keyed controls fixed it and both browser scenarios passed. Sele
 before/after pairs and actual verification are in user-feedback.md/test-results.md.
 A screenshot is evidence of implementation; improved usability still requires the
 user’s next review or volunteer observations. Historical HTML/screenshots are retained.
+
+
+Refinement code/evidence is published as f281f99 with passing Android/web CI; links
+are in test-results.md. The [dated board snapshot](evidence/feedback-round-2/kanban.json)
+records completed technical cards and the separate pending volunteer activity.

@@ -41,7 +41,7 @@ not reconstructed mockups. See E-012/E-013 in report-evidence.md and dated test-
 
 Reviewed baseline: [181420d](https://github.com/Ya-3ars/sep-citizen-reporting/tree/181420d),
 application code 7603aa0. The user says they are happy with the rework and identifies
-the following refinements. Implemented and technically verified in this refinement round. The project
+the following refinements. Implemented and technically verified in [f281f99](https://github.com/Ya-3ars/sep-citizen-reporting/commit/f281f99); Android/web CI passed. The project
 author’s subsequent review of these changes and independent volunteer sessions
 remain pending; technical verification is not reported as human acceptance.
 
