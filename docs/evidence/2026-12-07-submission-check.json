@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-07T14:47:02.391Z",
+  "testedRevision": "16f1b198a39f55d3d00ed847b4dce23f2d21a84c",
+  "testedArchiveSha256": "1414657b2c7f01fbbb41d9ed33e4965c47a8745eb35eb195f7b4b23dc4240b7d",
+  "entries": 378,
+  "pythonFiles": 0,
+  "archiveChecks": "ZIP integrity, required build/source files, no Python or generated/private directories",
+  "extraction": "Fresh temporary directory; no Git directory, dependencies, build outputs or personal Android SDK configuration from the working checkout",
+  "environment": "macOS arm64; installed JDK17/JDK25, API37 SDK, Node26.5; existing Maven/Gradle/npm caches available",
+  "builds": [
+    {
+      "component": "backend",
+      "command": "JAVA_HOME=<JDK17> ./mvnw -B -DskipTests package",
+      "result": "passed",
+      "log": "code-quality/package-backend.log"
+    },
+    {
+      "component": "android",
+      "command": "ANDROID_HOME=<installed SDK> ./gradlew assembleDebug",
+      "result": "passed",
+      "log": "code-quality/package-android.log"
+    },
+    {
+      "component": "web",
+      "command": "npm ci; npm run build (sequential commands)",
+      "result": "passed",
+      "log": "code-quality/package-web.log"
+    }
+  ],
+  "limitations": "Build checks only; application regression recorded separately. No offline first-build/new-machine claim. No live DB or user emulator used.",
+  "delivery": "Final archive regenerated after documentation/evidence commit; application/build source remains at the tested revision.",
+  "ci": {
+    "backend": 47845517491,
+    "android": 47845517180,
+    "web": 47845517330
+  }
+}

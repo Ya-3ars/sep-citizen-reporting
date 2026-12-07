@@ -404,3 +404,10 @@ configuration remains included.
 Existing application data, emulator state, HTML and historical screenshots were
 preserved. The author selected the scope; Codex performed the code/doc changes and
 technical checks. No human peer review, UAT, rehearsal or final submission is implied.
+
+Milestone 16f1b19 passed all three application CI workflows. The Python-free archive
+also built all three components from a fresh extraction using installed toolchains/
+caches. The dated submission-check.json records the tested source revision and
+commands; subsequent documentation-only changes are included by regenerating the
+final archive. GitHub #28/#32 record this evidence; #36 tracks package preparation
+as In Progress while actual coursework upload/printing remains open.

@@ -440,3 +440,17 @@ The source-package language audit found only three optional Python helpers. They
 are excluded with export-ignore; direct startup instructions and the JavaScript
 archive verifier are in [SUBMISSION.md](../SUBMISSION.md). Package extraction/build
 verification is recorded separately after creating the committed archive.
+
+**Publication and source-package verification.** Code milestone 16f1b19 passed
+[backend CI](https://github.com/Ya-3ars/sep-citizen-reporting/actions/runs/47845517491),
+[Android CI](https://github.com/Ya-3ars/sep-citizen-reporting/actions/runs/47845517180)
+and [web CI](https://github.com/Ya-3ars/sep-citizen-reporting/actions/runs/47845517330).
+The archive contained zero Python files and passed ZIP integrity/source checks. A
+fresh extraction (no .git, node_modules, build outputs or Android local.properties)
+built successfully with Maven/JDK17 package, npm ci + build, and Gradle assembleDebug
+using the installed SDK/JDK25. Existing dependency caches were available; this is
+not a claim of an offline first build or a new-machine installation trial. These
+were packaging builds, not a duplicate execution of all tests.
+[Package/build record](evidence/2026-12-07-submission-check.json). Only documentation/
+evidence changes follow this code revision; the delivered ZIP is regenerated from
+the final committed state. No live database or emulator was needed for these builds.

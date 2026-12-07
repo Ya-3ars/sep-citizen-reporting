@@ -80,8 +80,10 @@ previously documented limitations; neither is treated as evidence of public read
 - Android: all 15 device tests passed on a separate API-37 emulator. Data preservation is recorded in
   [evidence/2026-12-07-code-quality-runtime.json](evidence/2026-12-07-code-quality-runtime.json).
 - Source ZIP: package-submission.mjs verifies ZIP integrity, required source/build
-  files, absence of Python, and absence of generated/private directories. Build from
-  a clean extraction is a separate packaging check; it does not replace human UAT.
+  files, absence of Python, and absence of generated/private directories. Backend,
+  web and Android built successfully from a clean extraction of 16f1b19 using the
+  installed toolchains and dependency caches; see the
+  [package record](evidence/2026-12-07-submission-check.json). This does not replace human UAT.
 
 ## Why GitHub showed Python
 

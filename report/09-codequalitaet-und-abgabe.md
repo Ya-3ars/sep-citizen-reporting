@@ -46,6 +46,12 @@ notwendige Quellen, Wrapper, Lockfiles/Migrationen und darauf, dass keine Python
 oder erzeugte/private Verzeichnisse enthalten sind. Eine neue ZIP ist vor der finalen
 Abgabe erneut aus dem finalen Commit zu erzeugen.
 
+Der Code-Meilenstein 16f1b19 bestand alle drei GitHub-CI-Prüfungen. Aus seiner frisch
+entpackten ZIP wurden Backend, Web und Android erfolgreich gebaut, ohne Python und
+ohne kopierte Buildausgaben. Vorinstallierte Toolchains und Dependency-Caches waren
+verfügbar; dies ist kein Nachweis einer Offline-Erstinstallation. Nachweis:
+[Paketprüfung](../docs/evidence/2026-12-07-submission-check.json).
+
 [SUBMISSION.md](../SUBMISSION.md) enthält den reproduzierbaren Befehl und die Grenzen.
 GitHub behält die optionalen Werkzeuge sichtbar; die Sprachstatistik wird nicht
 manipuliert. Die tatsächlich verwendeten Entwicklungswerkzeuge im Bericht korrekt

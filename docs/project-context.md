@@ -11,6 +11,10 @@ do not port them unless separately requested. ../STARTUP.md uses direct Java/npm
 Docker commands. node scripts/package-submission.mjs packages a clean committed
 revision into .run/submission/ and verifies contents/integrity. Historical HTML and
 screenshots remain unchanged. Technical inspection is not independent human UAT.
+Code milestone 16f1b19 is published with passing backend/Android/web CI. All three
+components also built from a fresh extracted source ZIP with no Python files. See
+evidence/2026-12-07-submission-check.json for exact scope. Regenerate the archive
+after future changes; #36 remains In Progress until actual final submission.
 
 The second author-feedback round is implemented: upper Android
 content alignment, matching frames/display-only photo crop, stable GPS/status,
