@@ -375,3 +375,32 @@ snapshots are preserved in report/assets/evidence; eleven issues remain open.
 Documentation verification checked138 local links, all copied/new artifact hashes,
 34 unchanged source copies, JSON parsing, PNG/SVG integrity and final board/issue
 agreement. HTML and application source files are unchanged.
+
+### E-016 — Code inspection, error handling and language-compliant source package, 2026-12-07
+
+The project author requested a proportionate source inspection and asked why GitHub
+showed about 5% Python. Codex reviewed the application and helpers, improved dense
+formatting, split Android rendering into named responsibilities, and corrected two
+web transport-error behaviors with failing-before/passing-after tests.
+[code-review.md](code-review.md) records the findings, strengths, remaining debt and
+verification limits. [Report supplement 09](../report/09-codequalitaet-und-abgabe.md)
+provides material for architecture, QA and development-tool sections.
+
+This is static inspection plus component/integration/system regression evidence
+(Dorrhauer SE 145–160). Fresh-emulator failures also demonstrate why test fixtures
+and synchronization matter: corrected focus/inset/dialog assumptions pass all 15
+device tests. Backend 41, Android local 5, web 10 and two browser scenarios passed;
+full results and preservation checks are in test-results.md. Browser screenshots
+now use generated output paths, protecting historical report evidence.
+
+Python's 5.10% was 11,367 counted bytes in three optional launch/demo/recovery tools.
+No application feature or build depends on them. The author's explicit decision
+was to retain those tools in Git and omit them from the source ZIP. .gitattributes
+and scripts/package-submission.mjs implement that choice without changing GitHub's
+language classification. STARTUP.md uses Java/npm/Docker directly; SUBMISSION.md
+explains the package, prerequisites and exclusions. Necessary SQL/XML/build
+configuration remains included.
+
+Existing application data, emulator state, HTML and historical screenshots were
+preserved. The author selected the scope; Codex performed the code/doc changes and
+technical checks. No human peer review, UAT, rehearsal or final submission is implied.

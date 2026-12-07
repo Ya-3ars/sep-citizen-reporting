@@ -1,7 +1,7 @@
 # City Reports — Materialpaket für Bericht und Präsentation
 
-Stand: **07.12.2026**, Quellcodebasis **f281f99**, letzter bisheriger Dokumentationsstand
-**2d45e5c**. Dies ist eine geprüfte Schreibgrundlage mit Abbildungen, keine bereits
+Stand: **07.12.2026**, Bildbasis **f281f99**, ergänzt um die spätere Codeinspektion
+und ZIP-Vorbereitung in [09](09-codequalitaet-und-abgabe.md). Dies ist eine geprüfte Schreibgrundlage mit Abbildungen, keine bereits
 fertiggestellte/abgegebene Ausarbeitung. Die Unterlagen wurden aus Aufgabenstellung,
 Gesprächsnotizen, Vorlesungen, aktuellem Code, Tests und GitHub zusammengeführt.
 
@@ -19,6 +19,7 @@ verwendbare Textbausteine, Nachweise und noch zu ergänzende Stellen.
 | [06-abbildungen.md](06-abbildungen.md) | Abbildungswahl, deutsche Bildunterschriften und Herkunft; aktuelle und historische Screenshots getrennt |
 | [07-architektur-und-muster.md](07-architektur-und-muster.md) | Tatsächliche Schichten, Schnittstellen, Datenmodell, Muster und Quellcodeverweise |
 | [08-menschliche-nachweise.md](08-menschliche-nachweise.md) | Noch auszufüllende UAT-, Beitrags- und Review-Protokolle |
+| [09-codequalitaet-und-abgabe.md](09-codequalitaet-und-abgabe.md) | Codeinspektion, zusätzliche Fehler-/Retest-Beispiele und Quelltext-ZIP ohne optionale Python-Werkzeuge |
 | [diagrams/](diagrams/) | Vier Diagramme als bearbeitbare PlantUML-Quelle, SVG und PNG |
 | [assets/screenshots/](assets/screenshots/) | Unveränderte Kopien ausgewählter echter Anwendungsscreenshots; zusätzlich aktuelle Webaufnahme |
 | [assets/evidence/](assets/evidence/) | Datierte Test-/GitHub-/Bestandsnachweise; keine Datenbankkopie |

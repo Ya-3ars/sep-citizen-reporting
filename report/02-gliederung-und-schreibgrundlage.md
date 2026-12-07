@@ -253,8 +253,9 @@ keine Testmethode; eine hohe Quote beweist keine Fehlerfreiheit.
 ### 6.2 Aktueller technischer Nachweis
 
 41 Backend-Tests und SpotBugs; 5 Android-Unit- und 15 Emulator-Tests plus lint/build;
-6 Web-Unit-/Komponententests und 2 Chrome-Szenarien plus lint/build. Der Backendstand
-wurde beim Flow-Rework geprüft, Android/Web zusätzlich beim zweiten UI-Rework.
+10 Web-Unit-/Komponententests und 2 Chrome-Szenarien plus Formatprüfung/lint/build.
+Nach der Codeinspektion wurden diese Prüfungen erneut erfolgreich ausgeführt; vier
+Web-Tests für Fehlerbehandlung kamen hinzu. Siehe [09](09-codequalitaet-und-abgabe.md).
 Nicht behaupten, jede Suite sei nach jeder reinen Dokumentationsänderung neu gelaufen.
 Linux-CI und lokale Geräte-/Browserläufe sind getrennte Nachweise.
 

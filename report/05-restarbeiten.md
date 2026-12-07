@@ -25,7 +25,7 @@ halten den Stand vor und nach dieser Aktualisierung auseinander.
 | [#30 Android-Bericht](https://github.com/Ya-3ars/sep-citizen-reporting/issues/30) | Funktion, Entwurf, Entscheidungen, Screenshots/Testbelege | Passende Abschnitte in den Gesamtbericht schreiben, Feedback/Beiträge ergänzen, redigieren |
 | [#31 Web-Bericht](https://github.com/Ya-3ars/sep-citizen-reporting/issues/31) | Entsprechende Webgrundlage und aktuelle Bilder | Entsprechende Endfassung im Gesamtbericht |
 | [#32 QA/Abgabe](https://github.com/Ya-3ars/sep-citizen-reporting/issues/32) | Theoriebezug, echte Testergebnisse, Fehler/Fix/Retest | Reale UAT ergänzen, QA-Text und Gesamtbericht finalisieren, Abgaben prüfen |
-| [#36 Logistik](https://github.com/Ya-3ars/sep-citizen-reporting/issues/36) | Fristen/Kanäle aus der Aufgabenstellung | Neue Hinweise prüfen, PDF/ZIP erstellen, drucken, hochladen und Eingang kontrollieren |
+| [#36 Logistik](https://github.com/Ya-3ars/sep-citizen-reporting/issues/36) | Fristen/Kanäle, reproduzierbare Quelltextpaketierung ohne optionale Python-Werkzeuge; siehe SUBMISSION.md | Neue Hinweise prüfen, finale PDFs/ZIP erstellen, drucken, hochladen und Eingang kontrollieren |
 
 Die benannten Owner bleiben Planungsrollen. Keine bereits erfolgte Mitarbeit aus
 der Zuordnung ableiten. Reale Abschlüsse stehen über einer möglichst grünen Tafel.

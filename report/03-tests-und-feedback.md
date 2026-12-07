@@ -1,7 +1,9 @@
 # Nachweise zu Qualitätssicherung und Feedback
 
-Dies ist eine Verdichtung vorhandener Ausführungen, keine neue Testausführung am
-Tag der Berichtszusammenstellung. Aktueller Produktcode: f281f99. Die vollständige
+Die folgende Tabelle bewahrt den Nachweisstand des Bildmeilensteins f281f99.
+Die spätere Codeinspektion führte Backend/Android/Web-Prüfungen erneut erfolgreich
+aus und ergänzte vier Web-Tests (jetzt 10). Dazu gehören isolierte Browser-/Geräteläufe
+und ein Datenvergleich; siehe [09](09-codequalitaet-und-abgabe.md). Die vollständige
 Historie einschließlich Fix/Retest liegt in [test-results.md](../docs/test-results.md).
 
 ## 1. Tatsächlicher Stand der Prüfungen

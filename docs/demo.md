@@ -7,18 +7,19 @@ backend/Android/web on Linux. No database reset is needed for startup or upgrade
 
 ## Prerequisites and startup
 
-1. Install JDK17, JDK25, Node24+ and Python3. Set JAVA17_HOME if Java17 is not the
-   default (the startup script locates Java17 automatically on macOS).
-2. Start Docker Desktop or Colima. The Mac has standalone docker-compose.
-3. From the root run the command below. It starts the persistent Compose database,
-   builds the backend, installs locked web dependencies, and starts API/site.
-   After the first successful build, --no-build reuses artifacts.
-4. Open http://127.0.0.1:5173. API: http://127.0.0.1:8080/api/reports. Logs: .run/.
-   Ctrl+C stops only the script-owned API/site. PostgreSQL continues running.
+1. Install JDK17, JDK25, Node24+, Android SDK and Docker Desktop or Colima.
+2. Follow [STARTUP.md](../STARTUP.md): start Compose PostgreSQL, build/run the Java
+   backend, then install/run the npm website in a separate terminal. These direct
+   instructions also work in the source ZIP and require no Python.
+3. Open http://127.0.0.1:5173. API: http://127.0.0.1:8080/api/reports.
+   Ctrl+C in each service terminal stops it; PostgreSQL continues running.
+
+Optional convenience in the Git checkout only: with Python3 installed, the existing
+helper combines these commands. It is deliberately excluded from the submission ZIP.
 
     python3 scripts/dev.py
 
-Ports8080/5173 must be free. The script refuses to kill existing processes. Backend
+Ports8080/5173 must be free. The optional script refuses to kill existing processes. Backend
 and web bind loopback. Standard local DB settings are in backend/README.md; overrides
 use DB_URL/DB_USER/DB_PASSWORD. Keep DB credentials consistent with Compose.
 
@@ -51,7 +52,9 @@ The emulator GPS can be set via Extended Controls → Location or the command be
 
 Use clearly synthetic reports; do not photograph identifiable people.
 For two repeatable starting examples (one with a synthetic image, one without),
-run `python3 scripts/demo-data.py`. It records the new IDs in `.run/demo-data.json`,
+the Git checkout optionally offers `python3 scripts/demo-data.py`. This helper is
+excluded from the source ZIP; the Android flow itself creates reports without it.
+It records the new IDs in `.run/demo-data.json`,
 refuses to seed twice, and never modifies existing reports. Remove the recorded
 examples through the staff UI after use. The interactive sequence below also
 demonstrates citizen creation rather than relying solely on preloaded examples.
@@ -93,6 +96,7 @@ name ending _test; they do not clear application tables. Reports: backend/target
 In web/:
 
     npm ci
+    npm run format:check
     npm run lint
     npm test
     npm run build
@@ -101,8 +105,11 @@ In web/:
 
 On macOS tests use installed Chrome. Else install Playwright Chromium with
 npx playwright install chromium or set PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH.
-Browser tests create and remove only their own synthetic reports. Failure artifacts
-are in web/test-results; selected evidence is under docs/evidence.
+Browser tests create and remove only their own synthetic reports. All automatic
+screenshots/traces go to web/test-results; they never overwrite dated report figures.
+Copy selected evidence into a new dated docs/evidence location deliberately.
+For isolation, API_PROXY_TARGET changes Vite's backend and PLAYWRIGHT_BASE_URL
+selects the test site. Keep their defaults for the ordinary laptop demonstration.
 
 In android/:
 
@@ -113,8 +120,12 @@ In android/:
 Device tests include real API submissions and clean their own IDs. The runner may
 uninstall the app afterward; reinstall with installDebug before a demo. Use the
 emulator; avoid a phone containing valuable unsaved drafts.
+Keyboard tests require the software keyboard to be enabled for the test emulator:
+adb -s DEVICE_ID shell settings put secure show_ime_with_hard_keyboard 1.
+Use a separate test device/database if existing drafts and the ID sequence must stay unchanged.
 
-From the root, with a built backend and Java17:
+Optional repository-only recovery orchestration (requires Python3, not included in
+the source ZIP). From the root, with a built backend and Java17:
 
     JAVA17_HOME=/path/to/jdk17 python3 scripts/qa-recovery.py
 

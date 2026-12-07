@@ -1,2 +1,8 @@
 backend/mvnw text eol=lf
 backend/mvnw.cmd text eol=crlf
+
+# Optional repository tools, not required to build/run the submitted application.
+# git archive (used by package-submission.mjs) omits them from the source ZIP.
+scripts/dev.py export-ignore
+scripts/demo-data.py export-ignore
+scripts/qa-recovery.py export-ignore

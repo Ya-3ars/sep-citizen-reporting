@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-07T14:36:22.964Z",
+  "sourceBaseline": "b8ce917ea12ae342edaab703404e16ac55c4c5b8",
+  "workingTree": "quality cleanup under verification",
+  "before": {
+    "count": 7,
+    "ids": [
+      22,
+      23,
+      49,
+      63,
+      64,
+      65,
+      66
+    ],
+    "reports": "ee5b30e1efe03b4821dc2265c943f17a",
+    "photos": "556697e43e558c6a78b04e189c648698",
+    "reservations": "4b1e9659626b6695a46815988f1470dd",
+    "sequence": 66
+  },
+  "browser": "2 Playwright scenarios passed in the preceding isolated run; log code-quality/browser.log",
+  "android": "15 instrumentation tests passed on a separate temporary API37 device, emulator-5556",
+  "after": {
+    "count": 7,
+    "ids": [
+      22,
+      23,
+      49,
+      63,
+      64,
+      65,
+      66
+    ],
+    "reports": "ee5b30e1efe03b4821dc2265c943f17a",
+    "photos": "556697e43e558c6a78b04e189c648698",
+    "reservations": "4b1e9659626b6695a46815988f1470dd",
+    "sequence": 66
+  },
+  "dataPreservation": "Application reports, photos, reservations and ID sequence unchanged; emulator-5554 untouched",
+  "androidLog": "code-quality/android-device.log"
+}

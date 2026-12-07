@@ -1,0 +1,11 @@
+
+> web@0.0.0 test:e2e
+> playwright test
+
+
+Running 2 tests using 1 worker
+
+  ✓  1 e2e/failures.spec.js:4:1 › load failure, cancelled edit, failed save/delete, stale delete and deleted-elsewhere feedback (1.9s)
+  ✓  2 e2e/reports.spec.js:8:1 › staff lifecycle, stale edits, literal text, keyboard dialog and responsive layout (2.1s)
+
+  2 passed (9.1s)

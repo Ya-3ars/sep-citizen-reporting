@@ -397,3 +397,46 @@ The [second-round Kanban snapshot](evidence/feedback-round-2/kanban.json) record
 technical completion and pending human UAT. API/site remain running, emulator home
 is restored, and the working tree is committed. Original HTML and screenshots remain
 unchanged relative to181420d.
+
+## 2026-12-07 — Code-quality inspection and submission-language audit
+
+Starting revision b8ce917. See [code-review.md](code-review.md) for inspection scope,
+findings and limits. Java formatting and focused Android rendering methods preserve
+the application contract; a syntax-tree comparison found 43 of 46 Java files
+unchanged apart from comments/imports. Intentional changes are MainActivity and two
+instrumentation tests. No migration, database contract or backend behavior changed.
+
+**Passing verification:** backend clean verify (41 tests, SpotBugs 0 findings);
+Android 5 local unit tests, lint, app/instrumentation builds and 15 API-37 device
+tests; web format check, lint, 10 unit/component tests, production build and 2
+Chrome scenarios. Android lint has 0 errors and 25 warnings, mainly version advice
+plus existing resource/accessibility warnings; these were not suppressed.
+
+Four web request tests cover a 25-second timeout, caller cancellation, unreadable
+successful JSON and preserved conflict details. Running them before the fix showed
+two failures: the stalled request never settled, and a SyntaxError escaped. They
+pass after the fix; timeout/invalid response correctly leave the write outcome
+unconfirmed. The browser suite now writes screenshots into generated test output,
+so it cannot overwrite the dated report figures.
+
+Fresh-device runs exposed test assumptions: hint assertions after keyboard dismissal,
+IME visibility before inset delivery, and an ambiguous dialog/root match. The test
+fixture enables the soft keyboard; assertions check focus at the correct moment,
+wait a bounded time for insets, and target dialog roots explicitly. First 13/15,
+then 14/15, and finally **15/15 passed**. No production UI change was needed for
+these test corrections.
+
+Runtime tests used a disposable PostgreSQL database, API 8081/site 5174, and a
+separate temporary emulator (5556). The original emulator (5554) was untouched.
+Before/after fingerprints agree for all live report/photo/reservation rows and the
+ID sequence. This later snapshot contains 7 reports (22, 23, 49, 63, 64, 65, 66),
+unchanged by this run; the earlier five-report snapshot remains historical.
+[Runtime/data comparison](evidence/2026-12-07-code-quality-runtime.json),
+[device log](evidence/code-quality/android-device.log),
+[browser log](evidence/code-quality/browser.log). Owned test services/DB/emulator
+were stopped/removed afterward. Load/recovery and human UAT were not rerun here.
+
+The source-package language audit found only three optional Python helpers. They
+are excluded with export-ignore; direct startup instructions and the JavaScript
+archive verifier are in [SUBMISSION.md](../SUBMISSION.md). Package extraction/build
+verification is recorded separately after creating the committed archive.

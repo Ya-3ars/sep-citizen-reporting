@@ -1,6 +1,18 @@
 # Project context
 
-Updated 2026-12-07. The second author-feedback round is implemented: upper Android
+Updated 2026-12-07. Code-quality inspection and submission packaging now follow the
+second author-feedback round. See code-review.md and ../SUBMISSION.md. Java/web
+formatting is readable, Android rendering has focused methods, and web requests
+have a 25-second deadline with clear uncertain-outcome errors. All 41 backend,
+5 Android local, 15 device, 10 web and 2 browser checks passed during this review.
+The three optional Python orchestration helpers stay in Git but are excluded from
+the source ZIP through export-ignore. They are not application/build dependencies;
+do not port them unless separately requested. ../STARTUP.md uses direct Java/npm/
+Docker commands. node scripts/package-submission.mjs packages a clean committed
+revision into .run/submission/ and verifies contents/integrity. Historical HTML and
+screenshots remain unchanged. Technical inspection is not independent human UAT.
+
+The second author-feedback round is implemented: upper Android
 content alignment, matching frames/display-only photo crop, stable GPS/status,
 receipt Back lock and © 2026 footer; fixed staff actions and persistent edit time.
 See user-feedback.md for both real feedback rounds and before/after screenshots.
@@ -64,12 +76,14 @@ Start here, then read the relevant contract/task in implementation-plan.md.
 | test-results.md | Actual executions and future result-record format |
 | report-evidence.md | Required task wrap-up, report coverage, decision/contribution evidence and artifact index |
 | user-feedback.md | Actual project-author feedback, approved responses, historical and current screenshots |
+| code-review.md | University-level code inspection, maintainability fixes, language audit and verification limits |
 | ui-guidelines.md | User-selected retro/serif style, visual tokens, client layouts, accessibility and early review |
 | map-compatibility.md | Android dependency feasibility evidence and decision |
 | tech-stack.md | Technology explanations for team understanding and the report |
 | personas.md | Markus, outdoor citizen reporter, and Sabine, desktop municipal staff |
 | ../backend/README.md | PostgreSQL and backend local setup |
 | ../STARTUP.md | Short step-by-step startup/shutdown on the current Mac |
+| ../SUBMISSION.md | Reproducible source ZIP with all build inputs and no optional Python helpers |
 | ../report/README.md | Report/presentation writing package; requirements, outline, diagrams, figures, evidence and remaining human work |
 
 **Source authority and theory**
@@ -124,7 +138,7 @@ date/edit time in both modes; version0 means bearbeitet: original, otherwise sho
 updatedAt. No second-round backend/schema change was necessary.
 
 Current verification: 41 backend tests + SpotBugs; 5 Android local unit tests + 15 device
-tests + lint; 6 web component/unit tests, 2 browser scenarios + lint/build. Device checks
+tests + lint; 10 web component/unit tests, 2 browser scenarios + format/lint/build. Device checks
 cover gating/back/cancel, map lifecycle/GPS, photo/no-photo API submission, lost
 responses, restored state and obsolete tracking callbacks. Actual camera/Chrome/
 Android tracking walkthrough and screenshots are in dated evidence. Bounded
@@ -133,8 +147,9 @@ ledger and unfinished allocation after restart/restore. See dated JSON results.
 Author feedback is recorded in user-feedback.md; it is not independent volunteer UAT.
 Human UAT, physical-device testing and full assistive-technology evaluation remain pending.
 
-../STARTUP.md, README.md and demo.md give startup/verification. scripts/dev.py starts existing Compose
-volume, API and website without deleting data. Java17 on this Mac is at
+../STARTUP.md, README.md and demo.md give direct startup/verification with no Python.
+scripts/dev.py is an optional repository-only launcher, excluded from the submission
+ZIP along with demo-data.py and qa-recovery.py. Java17 on this Mac is at
 /Users/I750121/Library/Java/JavaVirtualMachines/temurin-17.0.21/Contents/Home.
 SDK: ~/Library/Android/sdk. Docker uses Colima +standalone docker-compose; persistent
 volume sep-cityreports_postgres-data. Test databases/schemas are separate. Local API/site

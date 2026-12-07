@@ -16,11 +16,13 @@ source requirements, test/feedback evidence, diagrams, screenshots and remaining
 For future implementation sessions, read [AGENTS.md](AGENTS.md) and
 [project-context.md](docs/project-context.md).
 
-    # Docker/Colima running; JDK17, Node24+, Python3 installed
-    python3 scripts/dev.py
-
-Open http://127.0.0.1:5173. Android setup and all repeatable checks are in
-[docs/demo.md](docs/demo.md). Ctrl+C stops the API/site and retains the database.
+Follow [STARTUP.md](STARTUP.md) to start Docker/PostgreSQL, Java and npm directly;
+Python is not required. Open http://127.0.0.1:5173. Android setup and repeatable
+checks are in [docs/demo.md](docs/demo.md). Stop Java/npm with Ctrl+C; retain the DB volume.
+Create the source ZIP with node scripts/package-submission.mjs from a clean, committed
+checkout. [SUBMISSION.md](SUBMISSION.md) explains its contents and excluded optional tools.
+The [code-quality inspection](docs/code-review.md) records the review, cleanup,
+verified fixes and why the optional Python tools are absent from the ZIP.
 The local demo has no staff login and listens only on loopback. It is not a public
 production deployment. Human acceptance sessions remain to be conducted.
 Historical HTML comparison pages are not maintained as implementation records.
