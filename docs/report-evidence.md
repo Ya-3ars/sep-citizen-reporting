@@ -411,3 +411,13 @@ caches. The dated submission-check.json records the tested source revision and
 commands; subsequent documentation-only changes are included by regenerating the
 final archive. GitHub #28/#32 record this evidence; #36 tracks package preparation
 as In Progress while actual coursework upload/printing remains open.
+
+### E-017 — Teammate onboarding, 2026-12-07
+
+At the author's request, Codex added [TEAM-HANDOVER.md](../TEAM-HANDOVER.md), a short
+German entry point for teammates. Live GitHub issues/board confirmed eleven open
+cards. The guide maps their planned owners to concrete remaining work, links the
+startup/report/UAT/submission material, and explains how to record results and
+close tasks. It adds no claim of human work already performed. README and the
+report index link it prominently. Local links and diff checks verify this docs-only
+change; application suites need no rerun. Historical HTML and running services remain unchanged.

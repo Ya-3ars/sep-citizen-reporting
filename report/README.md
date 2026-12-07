@@ -1,5 +1,8 @@
 # City Reports — Materialpaket für Bericht und Präsentation
 
+Neu im Projekt? Der kurze [Teameinstieg](../TEAM-HANDOVER.md) erklärt die nächsten
+Schritte, GitHub-Aufgaben und geplanten Zuständigkeiten.
+
 Stand: **07.12.2026**, Bildbasis **f281f99**, ergänzt um die spätere Codeinspektion
 und ZIP-Vorbereitung in [09](09-codequalitaet-und-abgabe.md). Dies ist eine geprüfte Schreibgrundlage mit Abbildungen, keine bereits
 fertiggestellte/abgegebene Ausarbeitung. Die Unterlagen wurden aus Aufgabenstellung,

@@ -72,6 +72,7 @@ Start here, then read the relevant contract/task in implementation-plan.md.
 
 | Document | Role |
 |---|---|
+| ../TEAM-HANDOVER.md | Short German onboarding for teammates: first steps, GitHub issues/board, planned responsibilities and materials |
 | implementation-plan.md | Decisions, schema/API, failures/retries, client details, T01–T09 dependencies and acceptance, final-report rationale |
 | pflichtenheft.md | Core FR-01–09, selected FR-O2/FR-O5, deferred features, NFR-01–08 |
 | use-cases.md | UC-1 submit, UC-2 view, UC-3 edit/status, UC-4 delete, UC-5 track status |
