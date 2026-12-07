@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 16
+skinparam shadowing false
+top to bottom direction
+package "Lokale Vorführung auf dem Laptop" {
+  node "Android-Emulator" {
+    component "Bürger-App\nJava / XML Views\nViewModel" as A
+  }
+  node "Browser / Vite :5173" {
+    component "Sachbearbeitung\nReact / JavaScript" as W
+  }
+  node "Spring Boot :8080 (Loopback)" {
+    component "HTTP-Controller\nReport / Tracking" as C
+    component "ReportService / PhotoService\nRegeln, Bildprüfung, Transaktionen" as S
+    component "ReservationService\nUUID / Nummer / Lock" as R
+    component "JPA-Repositories\nReport / Photo" as J
+  }
+  database "PostgreSQL 16\nReport / Photo / Reservation\npersistentes Volume" as D
+}
+cloud "OpenStreetMap\nKachelserver" as O
+A -down-> C : HTTP / adb reverse
+W -down-> C : /api-Proxy
+C --> S
+C --> R : Nummer reservieren
+S --> R : reservieren / sperren / markieren
+S --> J
+J --> D : JPA / JDBC
+R --> D : JdbcTemplate / SQL
+A ..> O : HTTPS-Kacheln
+W ..> O : HTTPS-Kacheln
+note left of A : Standort / Kamera / Auswahl\nüber lokale Android-APIs
+@enduml

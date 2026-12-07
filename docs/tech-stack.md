@@ -4,8 +4,11 @@ A study reference for the team, and raw material for the report's *"eingesetzte 
 section. For every technology: **what it is · how it works · why it works that way ·
 what it does for us · why we chose it over alternatives.**
 
-Updated 2026-12-06. See [implementation-plan.md](implementation-plan.md) for the
+Updated 2026-12-07. See [implementation-plan.md](implementation-plan.md) for the
 selected contract and task order. The HTML comparison is historical.
+For the verified implemented architecture and report-ready rationale, use
+[the report package](../report/07-architektur-und-muster.md). General framework
+capabilities below do not establish that every capability is used in this code.
 
 ---
 
@@ -17,9 +20,9 @@ selected contract and task order. The HTML comparison is historical.
 | Backend framework | Spring Boot | 3.3.5 | Web API + wiring |
 | Persistence | Spring Data JPA (Hibernate) | via Boot 3.3.5 | Object ↔ table mapping |
 | Database | PostgreSQL | 16 in Compose | Persistent local data and photo bytes |
-| Validation | Jakarta Bean Validation | via Boot | Input checking |
+| Validation | Explicit ReportRules / PhotoService checks | project code | Input and decoded image checking |
 | HTTP server | Spring MVC / embedded Tomcat | via Boot | Local loopback API |
-| Backend build | Maven | IntelliJ-bundled | Build + dependencies |
+| Backend build | Maven Wrapper | 3.9.9 | Build + dependencies |
 | Android language | Java | (source compat 11) | App logic |
 | Android UI | XML layouts + AndroidX Views | AppCompat 1.6.1, ConstraintLayout 2.1.4, Material 1.10.0 | Screens |
 | Android build | Gradle (AGP 9.4.1) | wrapper | Build + dependencies |
@@ -44,7 +47,7 @@ selected contract and task order. The HTML comparison is historical.
 - **What:** A framework that turns Java into a productive web-application platform. It bundles an embedded web server (Tomcat), dependency injection, and "starters" that pre-wire common tech.
 - **How:** **Auto-configuration** — Boot inspects which libraries are on the classpath and configures sensible defaults automatically (see a JPA starter → it sets up a datasource + ORM). **Dependency Injection / Inversion of Control** — you annotate classes (`@RestController`, `@Service`, `@Repository`) and Spring instantiates and connects them for you, as singletons, instead of you writing `new` everywhere.
 - **Why that way:** Convention over configuration. It removes the mountain of boilerplate that plain Java web apps needed, so a small team ships features instead of plumbing.
-- **For us:** Hosts our REST API (`/api/reports`), will wire controllers → services → repositories during implementation, runs the embedded server on port 8080 — no separate server to install.
+- **For us:** Hosts report/reservation/status APIs, wires controllers and services, and runs the embedded server on port 8080. Spring Data/JPA handles Report/Photo; ReservationService uses JdbcTemplate directly. Default singleton scope is per Bean definition and container, not a manually implemented global singleton.
 - **Chosen over:** Plain Java Servlets / Jakarta EE (far more boilerplate, more manual setup) and Quarkus/Micronaut (capable, but Spring Boot has the largest community and the most tutorials, which matters for a student team — when stuck, the answer exists online).
 
 ### Spring Data JPA and Hibernate
@@ -70,12 +73,10 @@ selected contract and task order. The HTML comparison is historical.
 - **Setup** — [backend/README.md](../backend/README.md) describes the default
   PostgreSQL configuration. Record provisioning and persistence checks as they run.
 
-### Jakarta Bean Validation
-- **What:** A standard for declaring input rules with annotations (`@NotNull`, `@Size`, etc.).
-- **How:** You annotate DTO fields; Spring validates incoming request bodies automatically and rejects bad input with HTTP 400 before it reaches your logic.
-- **Why that way:** Declarative validation keeps rules next to the data and out of the business logic.
-- **For us:** Selected for API validation. DTO constraints and controller validation are implemented in T02, together with structured errors.
-- **Chosen over:** Hand-written `if` checks in every controller (repetitive, easy to forget).
+### Input validation: actual implementation
+- **For us:** ReportRules normalizes/checks description, enums and coordinates; PhotoService checks byte limits, decoded image format and pixel limits. Services share the rules and ApiErrorHandler produces structured errors.
+- **Alternative:** Jakarta Bean Validation supports declarative DTO constraints such as `@NotNull`/`@Size`, typically activated with `@Valid` at the controller boundary.
+- **Correction of the earlier plan:** The validation starter is present, but the implemented DTOs/controller do not use those annotations. Do not claim annotation-based validation ran. Explicit checks also cover image decoding and cross-field behavior.
 
 ### Local HTTP scope
 
@@ -87,7 +88,7 @@ Spring Security scaffolds. Internet deployment would require a separate access-c
 - **What:** A build-and-dependency-management tool for Java.
 - **How:** You declare dependencies and build config in `pom.xml` (declarative XML). Maven downloads the libraries, compiles, tests, and packages the app, following a fixed lifecycle.
 - **Why that way:** Declarative and predictable — the same `pom.xml` builds the same way everywhere.
-- **For us:** Resolves all the Spring libraries and builds the backend. IntelliJ's bundled Maven runs it (nothing installed system-wide).
+- **For us:** The committed Maven Wrapper downloads/uses Maven 3.9.9 and builds with JDK 17. Tests and CI use ./mvnw; no IDE-bundled Maven is required.
 - **Chosen over:** **Gradle** (which we *do* use for Android). Maven is Spring's documentation default and uses boring, predictable XML — better for a student team than Gradle's more powerful but trickier build-as-code. (Note: Android *must* use Gradle — Google ships it that way — so the project uses both, each in its own component. That's standard for a hybrid app, not an inconsistency.)
 
 ---

@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-07",
+  "backend": {
+    "tests": 41,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "coverage": {
+      "BRANCH": {
+        "covered": 114,
+        "missed": 23
+      },
+      "LINE": {
+        "covered": 220,
+        "missed": 20
+      }
+    },
+    "spotBugsFindings": 0
+  },
+  "android": {
+    "lint": "passed",
+    "device": "Medium_Phone_API_37.0 API37",
+    "physicalDevice": "not tested"
+  },
+  "web": {
+    "unitComponentTests": 6,
+    "browserScenarios": 2,
+    "lint": "passed",
+    "productionBuild": "passed"
+  },
+  "androidUnit": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "androidDevice": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

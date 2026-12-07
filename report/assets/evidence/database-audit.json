@@ -1,0 +1,66 @@
+{
+  "checkedOn": "2026-12-07",
+  "timezone": "Europe/Berlin",
+  "applicationCode": "f281f99",
+  "operations": "Read-only PostgreSQL SELECT, GET /api/reports and Chrome register/detail inspection. No application records created, edited or deleted in this task.",
+  "postgres": {
+    "existingReportCount": 5,
+    "existingReportIds": [
+      22,
+      23,
+      49,
+      63,
+      64
+    ],
+    "reportVersions": {
+      "22": 4,
+      "23": 3,
+      "49": 7,
+      "63": 0,
+      "64": 0
+    },
+    "sequenceLastValue": 64,
+    "reservations": 35,
+    "submittedReservations": 27,
+    "unsubmittedReservations": 8,
+    "submittedWithoutReport": 22
+  },
+  "api": {
+    "route": "GET /api/reports",
+    "count": 5,
+    "ids": [
+      22,
+      23,
+      49,
+      63,
+      64
+    ],
+    "versions": {
+      "22": 4,
+      "23": 3,
+      "49": 7,
+      "63": 0,
+      "64": 0
+    }
+  },
+  "browser": {
+    "url": "http://127.0.0.1:5173",
+    "visibleReportIds": [
+      22,
+      23,
+      49,
+      63,
+      64
+    ],
+    "detailOpened": 22,
+    "screenshot": "report/assets/screenshots/current-web-register-detail.png"
+  },
+  "interpretation": [
+    "IDs are permanent identifiers rather than row counts.",
+    "Abandoned reservations and deleted reports are not reused.",
+    "The reservation ledger was introduced after earlier tests; 64 minus 5 is not a verified deletion count.",
+    "Synthetic test report 62 was deleted by the previous technical walkthrough; no report was deleted in this documentation task.",
+    "Sequence allocation can also produce gaps.",
+    "The staff page requires Aktualisieren to fetch later changes."
+  ]
+}

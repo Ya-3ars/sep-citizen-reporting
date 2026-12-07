@@ -338,3 +338,40 @@ user’s next review or volunteer observations. Historical HTML/screenshots are 
 Refinement code/evidence is published as f281f99 with passing Android/web CI; links
 are in test-results.md. The [dated board snapshot](evidence/feedback-round-2/kanban.json)
 records completed technical cards and the separate pending volunteer activity.
+
+### E-015 — Report preparation and read-only data audit, 2026-12-07
+
+The user requested the current database count, remaining GitHub work, a short startup
+guide, and an evidence-based report/presentation package. Codex checked the assignment
+PDF, relevant Dorrhauer lecture pages, Melcher meeting notes, implemented code, actual
+test results and live GitHub issues. [STARTUP.md](../STARTUP.md) describes existing
+Mac services/emulator setup without resetting data. Commands were checked against
+scripts/dev.py and this environment; services were not restarted for a docs-only task.
+
+[report/README.md](../report/README.md) indexes the German writing foundation for
+roughly 20 text pages, all six assessed areas, exact deadlines, four rendered UML/
+architecture models, captioned current/historical screenshots, QA and feedback,
+30-minute presentation/demo plan, remaining work and unfilled human evidence.
+Source diagrams were checked against code and visually inspected; copied artifacts
+retain SHA-256 provenance. Fresh Chrome screenshots only opened existing report22.
+The course PDFs remain local and historical HTML remains untouched.
+
+Read-only SQL, API and refreshed website agree on five reports:22,23,49,63,64,
+sequence64. The reservation ledger contains35 rows:27 submitted (22 since deleted),
+8 unsubmitted. Older sequence gaps predate the ledger; not every missing ID proves
+a deletion. Existing record versions also remained unchanged. See the
+[audit](../report/assets/evidence/database-audit.json). No application data changed.
+
+The writing package corrects old planning claims: validation is explicit service
+code, Maven is the wrapper, Spring singleton scope is container-local, and actual
+test databases/instrumentation must not be called Testcontainers/Robolectric runs.
+This is traceability, model selection and retrospective inspection evidence. It
+does not invent UAT results, group contributions, rehearsals or final submission.
+Diagram/pattern preparation is delivered; final writing, voluntary UAT and submission
+remain tracked separately. Application suites were not rerun for documentation.
+GitHub #13/#37 are now complete; #28–#32 remain In Progress with links to the
+delivered material and explicit remaining work. Before/after issue and board
+snapshots are preserved in report/assets/evidence; eleven issues remain open.
+Documentation verification checked138 local links, all copied/new artifact hashes,
+34 unchanged source copies, JSON parsing, PNG/SVG integrity and final board/issue
+agreement. HTML and application source files are unchanged.

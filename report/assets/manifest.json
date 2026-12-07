@@ -1,0 +1,398 @@
+{
+  "assembled": "2026-12-07",
+  "copiedArtifacts": [
+    {
+      "file": "report/assets/screenshots/after-android-category.png",
+      "source": "docs/evidence/feedback-round-2/after-android-category.png",
+      "sourceCommit": "f281f99",
+      "sha256": "bdfdc4f8293ef24517ccdd767928e4b6bdf18ec2fd519e8d15c95c69d59dc80c",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-android-confirmation.png",
+      "source": "docs/evidence/feedback-round-2/after-android-confirmation.png",
+      "sourceCommit": "f281f99",
+      "sha256": "5cd20e5ad612ddf3cc2296cd7043bed9b1c6a440c22ec62454a941918046880e",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-android-description.png",
+      "source": "docs/evidence/feedback-round-2/after-android-description.png",
+      "sourceCommit": "f281f99",
+      "sha256": "2ce4e52e7758b3be9ca612a6bcc5702046f373d95bae9e7e43aeee52c9497cd3",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-android-home.png",
+      "source": "docs/evidence/feedback-round-2/after-android-home.png",
+      "sourceCommit": "f281f99",
+      "sha256": "c7fde071bad478c65b478181b6158494e593b113445c00ca976bd7b1a9e09b08",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-android-location-gps.png",
+      "source": "docs/evidence/feedback-round-2/after-android-location-gps.png",
+      "sourceCommit": "f281f99",
+      "sha256": "bf18cfa19300d64a74a8668b992493f3c6910a860448edcbbc46add91b12625b",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-android-location-success.png",
+      "source": "docs/evidence/feedback-round-2/after-android-location-success.png",
+      "sourceCommit": "f281f99",
+      "sha256": "e00f3c8e03cd2941b2f4988954c233610bda086154da9596ff66f6aaa8025c46",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-android-location.png",
+      "source": "docs/evidence/feedback-round-2/after-android-location.png",
+      "sourceCommit": "f281f99",
+      "sha256": "f07102624c0ca9ed0c576bdd2884cadb23d0cf16b9e6e0afdd714287f6374081",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-android-photo-empty.png",
+      "source": "docs/evidence/feedback-round-2/after-android-photo-empty.png",
+      "sourceCommit": "f281f99",
+      "sha256": "30f0423dde18ef70087f140fc786639173384b2ea8118453cee4ad0e1c5fc009",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-android-photo.png",
+      "source": "docs/evidence/feedback-round-2/after-android-photo.png",
+      "sourceCommit": "f281f99",
+      "sha256": "132d1e66b00aa3ad31f576a9d48da13e7a31bfe00903a6d38b30ffbcae041709",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-android-receipt.png",
+      "source": "docs/evidence/feedback-round-2/after-android-receipt.png",
+      "sourceCommit": "f281f99",
+      "sha256": "5b8dbd1aeed0acd7a8aaf534d7ef11b325e3644c91fb3178695cc36dd0370b20",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-android-tracking-deleted.png",
+      "source": "docs/evidence/feedback-round-2/after-android-tracking-deleted.png",
+      "sourceCommit": "f281f99",
+      "sha256": "9393ce64fe432a542db28c2aefe96f64df75548512b4cb5d88559559fca3376e",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-android-tracking-empty.png",
+      "source": "docs/evidence/feedback-round-2/after-android-tracking-empty.png",
+      "sourceCommit": "f281f99",
+      "sha256": "28a4cb69ac3ebaf59c1460a74fd5630f1bad1db0aac65e4331839a66e9a5115c",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-android-tracking-landscape.png",
+      "source": "docs/evidence/feedback-round-2/after-android-tracking-landscape.png",
+      "sourceCommit": "f281f99",
+      "sha256": "2fa01a38a10ab924bfb01f70ef0523dd48e8fc2a728567048d1ee8d62b76a4d6",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-android-tracking-large.png",
+      "source": "docs/evidence/feedback-round-2/after-android-tracking-large.png",
+      "sourceCommit": "f281f99",
+      "sha256": "28e4fe74fbea1e9367bde7ed6063295e81e9a9a8903bd844e7acbdd6d3b8f815",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-android-tracking-open.png",
+      "source": "docs/evidence/feedback-round-2/after-android-tracking-open.png",
+      "sourceCommit": "f281f99",
+      "sha256": "5dbfc135b3165be029967c4a9e7cc7153b07ec1fe38f302f6754917cb9a09ac9",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-android-tracking-progress.png",
+      "source": "docs/evidence/feedback-round-2/after-android-tracking-progress.png",
+      "sourceCommit": "f281f99",
+      "sha256": "9e05782679a9c9de208fd575884f2514e89e55204089e58a11a66b0a4b8f8641",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-web-200percent.png",
+      "source": "docs/evidence/feedback-round-2/after-web-200percent.png",
+      "sourceCommit": "f281f99",
+      "sha256": "df8433521ae5a9387a7de49f29f42a3745dc8641c60c606d6c46987f6db80782",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-web-camera-report.png",
+      "source": "docs/evidence/feedback-round-2/after-web-camera-report.png",
+      "sourceCommit": "f281f99",
+      "sha256": "eaaffba4814378e21c6f8bfdae62ad149213dc1b3be11ddd811b1622fd0adccd",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-web-delete.png",
+      "source": "docs/evidence/feedback-round-2/after-web-delete.png",
+      "sourceCommit": "f281f99",
+      "sha256": "89055e118ab8beb3ffe66612e5fba8ba32b0c4cbca5967a175e5ca1488a2a521",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-web-detail.png",
+      "source": "docs/evidence/feedback-round-2/after-web-detail.png",
+      "sourceCommit": "f281f99",
+      "sha256": "50526a69caed68e4f2997a02e444ac2056f93cd6ba20a646029c12d871c94c72",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-web-edit.png",
+      "source": "docs/evidence/feedback-round-2/after-web-edit.png",
+      "sourceCommit": "f281f99",
+      "sha256": "f94695840c9f6c1b562133c4ffa36fdd3bd1052b9ea39b796d8e57eb0c45e63d",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-web-narrow.png",
+      "source": "docs/evidence/feedback-round-2/after-web-narrow.png",
+      "sourceCommit": "f281f99",
+      "sha256": "3a426642ad23e046ac151b8f8b1a5fb85dac3771b7954d9d639421ce994486f5",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/after-web-saved.png",
+      "source": "docs/evidence/feedback-round-2/after-web-saved.png",
+      "sourceCommit": "f281f99",
+      "sha256": "556ff118a95e182d779c082f4b60eecd0fe0b5c5690ca00a2bfdba8a3cdb9ce0",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/before-android-home.png",
+      "source": "docs/evidence/feedback-round-2/before-android-home.png",
+      "sourceCommit": "f281f99",
+      "sha256": "be7a37a0c2d3fa9d34003647370a70d0f0b25a72452e08fb55678cc065300a1c",
+      "kind": "working application; synthetic test content; before/after labels retained"
+    },
+    {
+      "file": "report/assets/screenshots/historical-android-single-form.png",
+      "source": "docs/evidence/2026-12-06-android-form.png",
+      "sourceCommit": "0c03e0a",
+      "sha256": "cfe0bd7197a08b6a82d19517280fb86cc6081aa22bf13513f9d5dcd19258ea6c",
+      "kind": "historical working application; not current UI"
+    },
+    {
+      "file": "report/assets/screenshots/historical-web-register.png",
+      "source": "docs/evidence/2026-12-06-web-register.png",
+      "sourceCommit": "0c03e0a",
+      "sha256": "ed7ca818abcba9dc6b98c43c3f713ffadc24e16e08415f26f6bcc50f2f0cab88",
+      "kind": "historical working application; not current UI"
+    },
+    {
+      "file": "report/assets/screenshots/historical-first-flow-photo.png",
+      "source": "docs/evidence/2026-12-07-android-photo.png",
+      "sourceCommit": "181420d",
+      "sha256": "7ce5bc1e5824028ce5712e18d6a142665bc776ae09628303d7717f46e666aa06",
+      "kind": "historical working application; not current UI"
+    },
+    {
+      "file": "report/assets/screenshots/historical-first-flow-tracking.png",
+      "source": "docs/evidence/2026-12-07-android-tracking-open.png",
+      "sourceCommit": "181420d",
+      "sha256": "c3afbdca830dc882d1f643f25fd6978f7112d79f47f71ae5327b2dd4a45a48e6",
+      "kind": "historical working application; not current UI"
+    },
+    {
+      "file": "report/assets/evidence/verification-flow.json",
+      "source": "docs/evidence/2026-12-07-verification.json",
+      "sha256": "9555d3cf8215bef0a08dd081c55ff4891bfa6514830d91484d5c2362301c88d0",
+      "kind": "unchanged historical test evidence; see embedded run date"
+    },
+    {
+      "file": "report/assets/evidence/verification-feedback-2.json",
+      "source": "docs/evidence/feedback-round-2/verification.json",
+      "sha256": "d62f71d32ae7bfcd02478ebba5bc1a66aa9fe1ef940c9a5dd237bc4960e7555c",
+      "kind": "unchanged historical test evidence; see embedded run date"
+    },
+    {
+      "file": "report/assets/evidence/http-checks.json",
+      "source": "docs/evidence/2026-12-07-qa-http.json",
+      "sha256": "d5e2f569aabab9cfd23067a3c98b02f2bae27c52ab5a76a0d52d23236eec8caf",
+      "kind": "unchanged historical test evidence; see embedded run date"
+    },
+    {
+      "file": "report/assets/evidence/recovery.json",
+      "source": "docs/evidence/2026-12-07-qa-recovery.json",
+      "sha256": "b523a2b3dd424becf7b999ca4c60a7b8058c986df644f954389688e32c252306",
+      "kind": "unchanged historical test evidence; see embedded run date"
+    },
+    {
+      "file": "report/assets/evidence/migration-preservation.json",
+      "source": "docs/evidence/2026-12-07-migration-preservation.json",
+      "sha256": "5ea7458e218bbd44ce4b600bfb48f4f119ef71a76a368c2470ac60d73298453b",
+      "kind": "unchanged historical test evidence; see embedded run date"
+    },
+    {
+      "file": "report/assets/evidence/cross-client-flow.json",
+      "source": "docs/evidence/2026-12-07-cross-client.json",
+      "sha256": "f00518fa46a3ef1e0cf98e959326e77f13290b04dbdfd834c2177ffba931814b",
+      "kind": "unchanged historical test evidence; see embedded run date"
+    }
+  ],
+  "notes": [
+    "sourceCommit identifies the commit containing the source artifact; it does not by itself establish the screenshot capture time or depicted product version.",
+    "Historical screenshots remain historical. Current after-* screenshots depict code f281f99; before-android-home depicts its preceding state.",
+    "Evidence run dates remain inside the original JSON files; copying them is not a new execution.",
+    "Course PDFs remain local and gitignored; only filenames and hashes are recorded here.",
+    "GitHub snapshots without -after precede task updates; -after snapshots include the two completed documentation tasks."
+  ],
+  "newArtifacts": [
+    {
+      "file": "report/assets/screenshots/current-web-register.png",
+      "sha256": "91dcc1128cf2638145ca0a4c8f4a925f9a2f6ee386b0ab9946a9e66ec20a65ae",
+      "kind": "new read-only Chrome capture from running application",
+      "applicationCode": "f281f99",
+      "capturedOn": "2026-12-07",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "fullPage": true
+      }
+    },
+    {
+      "file": "report/assets/screenshots/current-web-register-detail.png",
+      "sha256": "755496607fb5fb7cf28cbe99d7dc1bf1c0f29a1ae71b66e9ade3d922b60db40e",
+      "kind": "new read-only Chrome capture from running application",
+      "applicationCode": "f281f99",
+      "capturedOn": "2026-12-07",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "fullPage": true
+      }
+    },
+    {
+      "file": "report/assets/screenshots/contact-sheet-android-flow.png",
+      "sha256": "9e4073275a5d02598fc0d7909d97ed758a5a38d0b218f76f181d24147a63c358",
+      "kind": "derived overview; no original screenshot UI was edited",
+      "sources": [
+        "after-android-category.png",
+        "after-android-description.png",
+        "after-android-location-success.png",
+        "after-android-photo.png",
+        "after-android-confirmation.png"
+      ],
+      "transformation": "Pillow resize to 300px width, arrange on white canvas and label the five stages"
+    },
+    {
+      "file": "report/diagrams/anwendungsfaelle.png",
+      "sha256": "e28d1339a6d2363030a1ebeae116107f30236c8b03914b6da113b060a70f7751",
+      "kind": "rendered model of existing code; not an application screenshot",
+      "source": "report/diagrams/anwendungsfaelle.puml",
+      "sourceSha256": "61efb35a418ce6be38ea1eacd480ae597ee5d400a4dfa5432ccbc29c0e8cbadf",
+      "renderer": "PlantUML 1.2026.10 / Graphviz 16.1.1"
+    },
+    {
+      "file": "report/diagrams/anwendungsfaelle.svg",
+      "sha256": "227d3f4960966179e2cc0d4f2a7fdbfde749d824c0972d7a3e03c4b0379a270f",
+      "kind": "rendered model of existing code; not an application screenshot",
+      "source": "report/diagrams/anwendungsfaelle.puml",
+      "sourceSha256": "61efb35a418ce6be38ea1eacd480ae597ee5d400a4dfa5432ccbc29c0e8cbadf",
+      "renderer": "PlantUML 1.2026.10 / Graphviz 16.1.1"
+    },
+    {
+      "file": "report/diagrams/architektur.png",
+      "sha256": "70c95e01f81e53deeba55e15a79617004ec3fe3f7387593fa1260e333f2e15ab",
+      "kind": "rendered model of existing code; not an application screenshot",
+      "source": "report/diagrams/architektur.puml",
+      "sourceSha256": "4d5f8f728f782ec6b64ff94d23b570ac5d978ba2c0824a2cc28a199be28c2455",
+      "renderer": "PlantUML 1.2026.10 / Graphviz 16.1.1"
+    },
+    {
+      "file": "report/diagrams/architektur.svg",
+      "sha256": "b9ed1df97246ad384d6165d52aec021229e1a1b58ab7ba70c4e4731cbda1c41d",
+      "kind": "rendered model of existing code; not an application screenshot",
+      "source": "report/diagrams/architektur.puml",
+      "sourceSha256": "4d5f8f728f782ec6b64ff94d23b570ac5d978ba2c0824a2cc28a199be28c2455",
+      "renderer": "PlantUML 1.2026.10 / Graphviz 16.1.1"
+    },
+    {
+      "file": "report/diagrams/datenmodell.png",
+      "sha256": "196b053d0bc6f136a56eacf29d58d14eed81524a1746c2b987a6bd174917fdf9",
+      "kind": "rendered model of existing code; not an application screenshot",
+      "source": "report/diagrams/datenmodell.puml",
+      "sourceSha256": "f4b155f208b46a9607f695efe53bf2ac669e28b0c3dce9ff2e438417497e8743",
+      "renderer": "PlantUML 1.2026.10 / Graphviz 16.1.1"
+    },
+    {
+      "file": "report/diagrams/datenmodell.svg",
+      "sha256": "2bab0ccf5f68a9cf8c86130cf863bac203bbb581ec3430f47716a7aba07c959e",
+      "kind": "rendered model of existing code; not an application screenshot",
+      "source": "report/diagrams/datenmodell.puml",
+      "sourceSha256": "f4b155f208b46a9607f695efe53bf2ac669e28b0c3dce9ff2e438417497e8743",
+      "renderer": "PlantUML 1.2026.10 / Graphviz 16.1.1"
+    },
+    {
+      "file": "report/diagrams/meldung-sequenz.png",
+      "sha256": "aa78a7195fbd82fd95d31553bd3b4148fe1f5c3a7b8f9052b25b41fd985f9b22",
+      "kind": "rendered model of existing code; not an application screenshot",
+      "source": "report/diagrams/meldung-sequenz.puml",
+      "sourceSha256": "1e6f97e5dd8444376cde800e0b4c2a4a4efd4a8c8ec6b3de87aae74c0a9c27e2",
+      "renderer": "PlantUML 1.2026.10 / Graphviz 16.1.1"
+    },
+    {
+      "file": "report/diagrams/meldung-sequenz.svg",
+      "sha256": "a6e823a9d4e81a446d27ce15ba901b7fec13d81a8521962c199a6ad3551d3852",
+      "kind": "rendered model of existing code; not an application screenshot",
+      "source": "report/diagrams/meldung-sequenz.puml",
+      "sourceSha256": "1e6f97e5dd8444376cde800e0b4c2a4a4efd4a8c8ec6b3de87aae74c0a9c27e2",
+      "renderer": "PlantUML 1.2026.10 / Graphviz 16.1.1"
+    },
+    {
+      "file": "report/assets/evidence/github-board-after.json",
+      "sha256": "1c24038563bcbbf5f55122f39f14c63ff4db60c5588441ebb3da3ce7308aeffa",
+      "kind": "GitHub issue/project snapshot",
+      "capturedOn": "2026-12-07",
+      "stage": "after documentation task updates"
+    },
+    {
+      "file": "report/assets/evidence/github-board.json",
+      "sha256": "69e1b8dab5625616037fba110616e89636c37b23a06b48411783f59e2caf8d59",
+      "kind": "GitHub issue/project snapshot",
+      "capturedOn": "2026-12-07",
+      "stage": "before documentation task updates"
+    },
+    {
+      "file": "report/assets/evidence/github-open-issues-after.json",
+      "sha256": "da6d7f992f7fa90dc96bab7f7c60020b06dfc7dd861cf11a013f633cdd42f531",
+      "kind": "GitHub issue/project snapshot",
+      "capturedOn": "2026-12-07",
+      "stage": "after documentation task updates"
+    },
+    {
+      "file": "report/assets/evidence/github-open-issues.json",
+      "sha256": "bb71ddf9f73451e13548a2fe484c7bc4b4c5602c6b60755ebb2335bde09bdcc0",
+      "kind": "GitHub issue/project snapshot",
+      "capturedOn": "2026-12-07",
+      "stage": "before documentation task updates"
+    },
+    {
+      "file": "report/assets/evidence/database-audit.json",
+      "sha256": "a59ace17f14d3620cd58c11bb8e00dc341c7516c9bf561357cb617bcf4a13253",
+      "kind": "new read-only SQL/API/browser audit",
+      "checkedOn": "2026-12-07"
+    }
+  ],
+  "localCourseSources": [
+    {
+      "file": "00-Organisatorisches.pdf",
+      "sha256": "1b0f8554a9f76b6945e2d0fef91eb5d4b6c375d1edb73c2b44c69377116464cf",
+      "distribution": "local reference only; PDF not copied into this package or GitHub"
+    },
+    {
+      "file": "3Software Engineering ohne pw.pdf",
+      "sha256": "3d373bb7ee08f2e1091c54acb5bd0d7d07326b0dc94144c2b67b29b873eef547",
+      "distribution": "local reference only; PDF not copied into this package or GitHub"
+    },
+    {
+      "file": "2Modellierung_unlocked.pdf",
+      "sha256": "419754e0dd802512f8ff7569fcd62372c331e7afc0cc1af504dae7a9a6aad4aa",
+      "distribution": "local reference only; PDF not copied into this package or GitHub"
+    }
+  ]
+}

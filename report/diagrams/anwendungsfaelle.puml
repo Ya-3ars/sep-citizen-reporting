@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 18
+skinparam shadowing false
+left to right direction
+actor "Bürger" as Citizen
+actor "Kommunale\nSachbearbeitung" as Staff
+rectangle "City Reports" {
+  usecase "UC-1\nMeldung einreichen" as U1
+  usecase "UC-5\nStatus anhand der ID abfragen" as U5
+  usecase "UC-2\nMeldungen einsehen" as U2
+  usecase "UC-3\nMeldung bearbeiten\n(inklusive Status)" as U3
+  usecase "UC-4\nMeldung löschen" as U4
+}
+Citizen -- U1
+Citizen -- U5
+U2 -- Staff
+U3 -- Staff
+U4 -- Staff
+note bottom of U1
+  Kategorie, Beschreibung und Kartenort erforderlich;
+  Foto optional. GPS unterstützt die Ortswahl.
+end note
+@enduml

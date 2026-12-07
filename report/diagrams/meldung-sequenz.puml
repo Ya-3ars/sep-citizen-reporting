@@ -1,0 +1,59 @@
+@startuml
+!theme plain
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 16
+skinparam shadowing false
+hide footbox
+participant "Android\nViewModel / API" as A
+participant "HTTP-Controller" as C
+participant "ReportService" as S
+participant "ReservationService" as R
+participant "JPA-Repositories" as J
+database "PostgreSQL" as D
+participant "Staff-Web" as W
+== Vor der Bestätigung ==
+A -> C : POST /report-reservations {UUID}
+C -> R : reserve(UUID)
+R -> D : vorhandene ID oder Sequenz + Upsert\n(eigene Transaktion)
+D --> R : ID
+R --> C : reservierte ID
+C --> A : 200 {id}
+note over A : dieselbe ID auf Bestätigungsseite
+== Abschicken ==
+A -> C : POST /reports\nJSON + optionales Foto
+C -> S : create(request, photo)
+S -> S : ReportRules / PhotoService\nnormalisieren, prüfen, Fingerprint
+S -> R : reserve(UUID), hier wiederholbar
+R --> S : vorhandene Reservierung
+group Meldungstransaktion
+  S -> R : lock(UUID)
+  R -> D : SELECT ... FOR UPDATE
+  D --> R : Reservierung / submitted
+  R --> S : Reservierung
+  S -> J : nach UUID suchen
+  J -> D : SELECT Report
+  D --> J : kein Report (Normalfall)
+  J --> S : leer
+  S -> J : reservierte ID einfügen, ggf. Foto speichern
+  J -> D : INSERT Report / optional Photo
+  S -> R : submitted(UUID)
+  R -> D : UPDATE submitted = true
+  S -> D : COMMIT (über Spring/JDBC)
+end
+S --> C : ReportDto, neu
+C --> A : 201 ReportDto, gleiche ID
+== Spätere Ansicht ==
+W -> C : GET /reports (Aktualisieren)
+C -> S : list()
+S -> J : Report- / Photo-Metadaten
+J -> D : SELECT
+D --> J : gespeicherte Daten
+J --> S
+S --> C : ReportDto[]
+C --> W : 200 JSON
+note over S,D
+  Fehler im Speicherblock: Rollback für Report, Foto und submitted.
+  Die zuvor gespeicherte Reservierung bleibt bestehen.
+  Retry-Zweig: gleicher UUID/Fingerprint -> vorhandener Report (200).
+end note
+@enduml

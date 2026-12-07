@@ -1,0 +1,41 @@
+@startuml
+!theme plain
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 16
+skinparam shadowing false
+hide methods
+hide circle
+entity "report" as Report {
+  * id : BIGINT <<PK, Sequenz>>
+  --
+  description : TEXT
+  category : VARCHAR
+  status : VARCHAR
+  latitude / longitude : NUMERIC(9,6)
+  created_at / updated_at : TIMESTAMPTZ
+  version : BIGINT
+  client_request_id : UUID <<UNIQUE>>
+  submission_hash : CHAR(64)
+}
+entity "photo" as Photo {
+  * id : BIGINT <<PK>>
+  --
+  report_id : BIGINT <<FK, UNIQUE>>
+  mime_type : VARCHAR
+  bytes : BYTEA
+}
+entity "report_reservation" as Reservation {
+  * client_request_id : UUID <<PK>>
+  --
+  report_id : BIGINT <<UNIQUE>>
+  submitted : BOOLEAN
+  reserved_at : TIMESTAMPTZ
+}
+Report ||--o| Photo : optional ein Foto\nON DELETE CASCADE
+Reservation .. Report : logische Zuordnung über UUID / ID\nkein Fremdschlüssel
+note bottom of Reservation
+  Bleibt nach Report-Löschung erhalten.
+  Kann schon vor dem Report existieren.
+  Eine Nummer wird nicht wiederverwendet.
+end note
+@enduml

@@ -8,8 +8,11 @@ and persistent PostgreSQL. Local laptop/emulator demonstration.
 - Staff view reports, edit description/category/status and delete with confirmation.
 - Creation retries use stable request IDs; staff writes use optimistic versions.
 
-Start here: [startup and demo](docs/demo.md), [verification](docs/test-results.md),
+Start here: [short startup guide for this Mac](STARTUP.md),
+[full demo and verification commands](docs/demo.md), [verification](docs/test-results.md),
 [UAT materials](docs/uat.md), [architecture/contracts](docs/implementation-plan.md).
+The [report and presentation package](report/README.md) contains a German outline,
+source requirements, test/feedback evidence, diagrams, screenshots and remaining work.
 For future implementation sessions, read [AGENTS.md](AGENTS.md) and
 [project-context.md](docs/project-context.md).
 

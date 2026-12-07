@@ -1,0 +1,275 @@
+[
+  {
+    "assignees": [],
+    "body": "Implementation baseline updated 2026-12-06. Planned owner Simon.\n\nT09 report subsection. Explain patterns used in completed code, especially DI/IoC, Repository and layered responsibilities. Describe Spring container singleton scope precisely. Chapter 10 introduces patterns conceptually, and the framework chapter also discusses MVC. Use concrete evidence and explain consequences/trade-offs. Implementation work remains driven by the core and selected requirements.\n\nThe matching Markdown plan is prepared in the working repository. Product implementation and test execution are tracked separately from planning completion.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_AZWZA",
+        "name": "phase-5",
+        "description": "Phase 5",
+        "color": "FBCA04"
+      },
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_Ai61w",
+        "name": "owner-Simon",
+        "description": "Owner: Simon",
+        "color": "6C63FF"
+      }
+    ],
+    "number": 37,
+    "title": "Document design patterns used (Entwurfsmuster)",
+    "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/37"
+  },
+  {
+    "assignees": [],
+    "body": "The three deliverables and their EXACT channels/deadlines (Organisatorisches slides 11-17):\n\n1. Written report (~20 pages text; title/TOC/bibliography don't count): PRINTED in a Schnellhefter, handed to Melcher in person (preferred) OR Frau Liew/Frau Paul OR by post. Deadline FR 08.01.2027 12:00. ALSO upload PDF via OpenOLAT 'Teilnehmer-Ordner'. Deadline 12:00.\n2. Presentation slides as PDF: upload via OpenOLAT. Deadline FR 08.01.2027 15:00.\n3. Source code as ZIP: upload via Seafile. Deadline 15:00.\n\nNOTE (don't forget): Report deadline (12:00) is EARLIER than slides/code (15:00). Printed version must be physically handed in — leave time to print + buy a Schnellhefter. Report covers all six graded dimensions + screenshots of key functions.",
+    "labels": [
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_AZWZA",
+        "name": "phase-5",
+        "description": "Phase 5",
+        "color": "FBCA04"
+      },
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_Ai7xA",
+        "name": "owner-Louis",
+        "description": "Owner: Louis",
+        "color": "3949AB"
+      }
+    ],
+    "number": 36,
+    "title": "Final submission logistics (print, Schnellhefter, OpenOLAT, Seafile)",
+    "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/36"
+  },
+  {
+    "assignees": [],
+    "body": "Implementation baseline updated 2026-12-06. Planned owner Louis.\n\nT09. Assemble the verification/validation section from actual inspections, automated tests, system runs, load/stress/recovery/security exercises, and user feedback/retests. Use docs/test-results.md as evidence. Explain limitations and performed scope accurately. Coordinate print/PDF/source ZIP and deadline logistics with #36.\n\nThe matching Markdown plan is prepared in the working repository. Product implementation and test execution are tracked separately from planning completion.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_AZWZA",
+        "name": "phase-5",
+        "description": "Phase 5",
+        "color": "FBCA04"
+      },
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_Ai7xA",
+        "name": "owner-Louis",
+        "description": "Owner: Louis",
+        "color": "3949AB"
+      }
+    ],
+    "number": 32,
+    "title": "Report — QA section & final submission",
+    "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/32"
+  },
+  {
+    "assignees": [],
+    "body": "Implementation baseline updated 2026-12-06. Planned owner Charlene.\n\nT09. Document the implemented React staff list/detail, individual report map/photo, category/description/status edits, deletion and error/conflict behavior. Explain the local API proxy and relevant UI/test findings. Include real screenshots and accurate contributions.\n\nThe matching Markdown plan is prepared in the working repository. Product implementation and test execution are tracked separately from planning completion.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_AZWZA",
+        "name": "phase-5",
+        "description": "Phase 5",
+        "color": "FBCA04"
+      },
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_Ai7hA",
+        "name": "owner-Charlene",
+        "description": "Owner: Charlene",
+        "color": "F9A825"
+      }
+    ],
+    "number": 31,
+    "title": "Report — Web section",
+    "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/31"
+  },
+  {
+    "assignees": [],
+    "body": "Implementation baseline updated 2026-12-06. Planned owner Yoana.\n\nT09. Document the implemented Java/XML citizen flow, map/GPS fallback, photo preparation, backend submission/retries, and observed UI/test feedback. Use concise design explanations and screenshots from the running app. Cite the archived OSMDroid decision and compatibility evidence accurately. Include actual contribution attribution.\n\nThe matching Markdown plan is prepared in the working repository. Product implementation and test execution are tracked separately from planning completion.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_AZWZA",
+        "name": "phase-5",
+        "description": "Phase 5",
+        "color": "FBCA04"
+      },
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_Ai7SQ",
+        "name": "owner-Yoana",
+        "description": "Owner: Yoana",
+        "color": "00897B"
+      }
+    ],
+    "number": 30,
+    "title": "Report — Android section",
+    "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/30"
+  },
+  {
+    "assignees": [],
+    "body": "Implementation baseline updated 2026-12-06. Planned owner Anna.\n\nT09. Write the project-management account from actual Kanban practice, milestones, decisions and contributions. Coordinate slides covering all six assessed areas. Use approximately 20 text pages for the report and 30 minutes total for the final presentation including demo/questions/hands-on use. Check the latest formatting template. Coordinate with #36 deadlines.\n\nThe matching Markdown plan is prepared in the working repository. Product implementation and test execution are tracked separately from planning completion.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_AZWZA",
+        "name": "phase-5",
+        "description": "Phase 5",
+        "color": "FBCA04"
+      },
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_Ai7DA",
+        "name": "owner-Anna",
+        "description": "Owner: Anna",
+        "color": "E91E63"
+      }
+    ],
+    "number": 29,
+    "title": "Report PM section & slides",
+    "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/29"
+  },
+  {
+    "assignees": [],
+    "body": "Implementation baseline updated 2026-12-06. Planned owner Simon.\n\nT09. Explain the actual Java/Spring/JPA/PostgreSQL, Java/XML Android and React/Vite architecture and rationale. Separate implemented components from plans. Use docs/implementation-plan.md report rationale, including accurate browser capabilities and the local PostgreSQL choice. Prepare/rehearse the laptop/emulator demo with adb reverse, startup checks, and representative CRUD/photo/GPS/status/error flows. Cover all six assessed topics across report/presentation.\n\nThe matching Markdown plan is prepared in the working repository. Product implementation and test execution are tracked separately from planning completion.\n\n## Implementation progress\n\nReproducible startup/shutdown, emulator instructions, demo sequence, safe sample-data script and verification commands are delivered in README.md/docs/demo.md at 7d243bb. Final report/architecture presentation and full team presentation rehearsal remain T09.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_AZWZA",
+        "name": "phase-5",
+        "description": "Phase 5",
+        "color": "FBCA04"
+      },
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_Ai61w",
+        "name": "owner-Simon",
+        "description": "Owner: Simon",
+        "color": "6C63FF"
+      }
+    ],
+    "number": 28,
+    "title": "Technical docs & live demo prep",
+    "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/28"
+  },
+  {
+    "assignees": [],
+    "body": "Implementation baseline updated 2026-12-06. Planned owner Anna.\n\nT08. Run an internal alpha walkthrough and a small external beta/usability trial after both clients work. Plan two volunteers for citizen and staff tasks. Record participant codes, tasks, completion, time, mistakes, actual comments, system feedback, fixes and retest. Use QA-04/QA-09 and the functional TC cases. No-code-access UAT checks the delivered user experience. Capture screenshots of the running app for the report.\n\nThe matching Markdown plan is prepared in the working repository. Product implementation and test execution are tracked separately from planning completion.\n\n## Implementation progress\n\nUAT materials updated for the 2026-12-07 guided flow, reserved shared ID and citizen tracking (docs/uat.md). Actual user design feedback drove the rework and is recorded as such. Technical regression is complete; two volunteer sessions, observed comments, any fixes and participant retest remain pending. No volunteer acceptance results claimed.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_AZWFQ",
+        "name": "phase-4",
+        "description": "Phase 4",
+        "color": "B60205"
+      },
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_Ai7DA",
+        "name": "owner-Anna",
+        "description": "Owner: Anna",
+        "color": "E91E63"
+      }
+    ],
+    "number": 24,
+    "title": "UAT coordination",
+    "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/24"
+  },
+  {
+    "assignees": [],
+    "body": "Implementation baseline updated 2026-12-06. Planned owner Anna.\n\nCoordinate Kanban flow using T01–T09 from docs/implementation-plan.md. Track dependencies, test evidence, blockers and the course milestones. Maintain the selected scope and planned responsibilities. Record actual practices and contributions for the report. The prior sprint terminology is superseded by the selected Kanban approach.\n\nThe matching Markdown plan is prepared in the working repository. Product implementation and test execution are tracked separately from planning completion.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_AZVxw",
+        "name": "phase-3",
+        "description": "Phase 3",
+        "color": "5319E7"
+      },
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_Ai7DA",
+        "name": "owner-Anna",
+        "description": "Owner: Anna",
+        "color": "E91E63"
+      }
+    ],
+    "number": 19,
+    "title": "Kanban coordination and backlog refinement",
+    "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/19"
+  },
+  {
+    "assignees": [],
+    "body": "Implementation baseline updated 2026-12-06. Planned owner Charlene.\n\nT06 and T08. Design a laptop-friendly React staff list/detail UI with per-report map/photo, description/category/status editing, and cancel/confirm deletion. Provide loading/empty/error/conflict feedback. The multi-report map and login remain deferred. Use German labels as the current default. Record actual UI feedback and resulting changes, and capture implemented-app screenshots.\n\nThe matching Markdown plan is prepared in the working repository. Product implementation and test execution are tracked separately from planning completion.\n\n## Implementation progress\n\nWorking staff UI, real screenshots and technical polish complete (7d243bb). Browser keyboard/responsive/failure checks passed. Actual volunteer usability feedback remains pending; use docs/uat.md.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_AZVgA",
+        "name": "phase-2",
+        "description": "Phase 2",
+        "color": "1D76DB"
+      },
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_Ai7hA",
+        "name": "owner-Charlene",
+        "description": "Owner: Charlene",
+        "color": "F9A825"
+      }
+    ],
+    "number": 16,
+    "title": "Web UI prototype",
+    "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/16"
+  },
+  {
+    "assignees": [],
+    "body": "Implementation baseline updated 2026-12-06. Planned owner Yoana.\n\nT04/T05 and T08. Design the Java/XML citizen form with category, required description, required visible map point, GPS prefill/correction, optional photo preview/remove, and clear submission feedback. Use German UI copy as the current design default. Validate early screens with users and record feedback. Acceptance includes usable touch targets, readable contrast, rotation/state retention, denied GPS fallback, photo cancellation, and retry feedback. Screenshots for the report come from the implemented app.\n\nThe matching Markdown plan is prepared in the working repository. Product implementation and test execution are tracked separately from planning completion.\n\n## Implementation progress\n\nWorking Android UI, screenshots and technical polish complete (7d243bb). Camera/picker/GPS/lifecycle/large-text checks passed. User-approved visual direction is recorded; actual volunteer feedback remains pending. Use docs/uat.md.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_AZVgA",
+        "name": "phase-2",
+        "description": "Phase 2",
+        "color": "1D76DB"
+      },
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_Ai7SQ",
+        "name": "owner-Yoana",
+        "description": "Owner: Yoana",
+        "color": "00897B"
+      }
+    ],
+    "number": 15,
+    "title": "Android UI prototype",
+    "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/15"
+  },
+  {
+    "assignees": [],
+    "body": "Implementation baseline updated 2026-12-06. Planned owner Simon.\n\nT09. Prepare a concise component/interface architecture overview and a representative submission sequence through Android, controller, service, repository, PostgreSQL, and web. Include one proper UML use-case diagram with TC traceability. Choose detail for the report audience and approximately 20-page limit. Use the actual implemented design. The older all-classes deliverable is superseded by Melcher’s guidance.\n\nThe matching Markdown plan is prepared in the working repository. Product implementation and test execution are tracked separately from planning completion.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_AZVgA",
+        "name": "phase-2",
+        "description": "Phase 2",
+        "color": "1D76DB"
+      },
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_Ai61w",
+        "name": "owner-Simon",
+        "description": "Owner: Simon",
+        "color": "6C63FF"
+      }
+    ],
+    "number": 13,
+    "title": "Architecture overview and representative UML diagrams",
+    "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/13"
+  },
+  {
+    "assignees": [],
+    "body": "Implementation baseline updated 2026-12-06. Planned owner Anna.\n\nMaintain the Kanban board with Todo/In Progress/Done, pull-based work, a stated maximum of two active cards per person, and course milestones. Use the T01–T09 dependencies in docs/implementation-plan.md. Record actual coordination/contributions and update task status using acceptance evidence. The named Owner field expresses planned responsibility. HTML maintenance is discontinued.\n\nThe matching Markdown plan is prepared in the working repository. Product implementation and test execution are tracked separately from planning completion.\n",
+    "labels": [
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_AZVUw",
+        "name": "phase-1",
+        "description": "Phase 1",
+        "color": "0E8A16"
+      },
+      {
+        "id": "LA_kwDOVVvKAM8AAAAC_Ai7DA",
+        "name": "owner-Anna",
+        "description": "Owner: Anna",
+        "color": "E91E63"
+      }
+    ],
+    "number": 8,
+    "title": "Project roadmap & team roles",
+    "url": "https://github.com/Ya-3ars/sep-citizen-reporting/issues/8"
+  }
+]

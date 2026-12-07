@@ -8,6 +8,12 @@ Original flow/tracking milestones0f0d938/7603aa0 remain the backend/client basel
 Refinement milestone f281f99 is published; Android and web CI passed.
 Current technical verification is in test-results.md; human UAT(T08) and final
 coursework(T09) remain separate pending activities.
+The report preparation package is now in ../report/README.md: German chapter outline,
+verified PDF/lecture references, four rendered diagrams, current/historical screenshots,
+QA/feedback evidence, presentation plan and honest human-record templates. Read it
+before writing the final coursework. ../STARTUP.md is the short Mac startup guide.
+On 2026-12-07 a read-only check found five live reports (22,23,49,63,64), matching
+PostgreSQL, API and refreshed web UI; sequence64 is an identifier, not a row count.
 Start here, then read the relevant contract/task in implementation-plan.md.
 
 **Current decisions**
@@ -63,6 +69,8 @@ Start here, then read the relevant contract/task in implementation-plan.md.
 | tech-stack.md | Technology explanations for team understanding and the report |
 | personas.md | Markus, outdoor citizen reporter, and Sabine, desktop municipal staff |
 | ../backend/README.md | PostgreSQL and backend local setup |
+| ../STARTUP.md | Short step-by-step startup/shutdown on the current Mac |
+| ../report/README.md | Report/presentation writing package; requirements, outline, diagrams, figures, evidence and remaining human work |
 
 **Source authority and theory**
 
@@ -97,7 +105,9 @@ Home/back preserve drafts; explicit cancellation confirms discard. Only fertig e
 a successful receipt; visible/system Back do nothing there. Legacy saved draft
 categories/UUIDs and restored receipts are retained; restored tracking refreshes.
 
-Java17/Spring Boot3.3.5 uses persistent PostgreSQL16, Flyway V1/V2 and JPA validation.
+Java17/Spring Boot3.3.5 uses persistent PostgreSQL16, Flyway V1/V2 and Hibernate
+schema validation. Input validation is explicit ReportRules/PhotoService code;
+the DTOs do not use Bean Validation annotations. Maven uses wrapper3.9.9.
 Reservation row locking serializes same-UUID submission. Report/photo/submitted flag
 share one transaction; retained reservation prevents retry recreation after deletion.
 Existing optimistic versions and immutable original fingerprints remain. Actual prior
@@ -123,7 +133,7 @@ ledger and unfinished allocation after restart/restore. See dated JSON results.
 Author feedback is recorded in user-feedback.md; it is not independent volunteer UAT.
 Human UAT, physical-device testing and full assistive-technology evaluation remain pending.
 
-README.md and demo.md give startup/verification. scripts/dev.py starts existing Compose
+../STARTUP.md, README.md and demo.md give startup/verification. scripts/dev.py starts existing Compose
 volume, API and website without deleting data. Java17 on this Mac is at
 /Users/I750121/Library/Java/JavaVirtualMachines/temurin-17.0.21/Contents/Home.
 SDK: ~/Library/Android/sdk. Docker uses Colima +standalone docker-compose; persistent
@@ -144,6 +154,10 @@ sessions, observation/feedback, fixes and retest. T09 final report/presentation 
 pending. Recheck current GitHub status and CI when resuming; use test-results.md and
 report-evidence.md for substantiated claims. Keep recording report material with each
 substantive change. Do not maintain historical HTML.
+The report-preparation handoff closes diagram task #13 and pattern documentation
+#37; #28–#32 have prepared writing material and remain In Progress. Eleven issues
+remain open after this handoff. ../report/05-restarbeiten.md and the before/after
+GitHub snapshots record what is prepared versus still awaiting actual completion.
 
 Planned roles are Simon architecture/backend, Anna PM, Yoana Android, Charlene web,
 and Louis QA/documentation. Kanban uses Todo/In Progress/Done, pull-based work,
