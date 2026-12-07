@@ -1,8 +1,8 @@
 # Start City Reports on this Mac — no Python required
 
-These commands start the application directly. They work from this repository or
-from the extracted submission ZIP. For the ZIP, replace the project path below
-with the location of the extracted city-reports folder.
+These commands start the application directly on the existing Mac. The source
+submission includes a separate [SOURCE-README.md](SOURCE-README.md) with portable
+paths and no dependency on the repository's report/team documents.
 
 If <http://127.0.0.1:5173> already opens **and loads reports without an error**, skip
 the first three steps and go straight to Android. No database reset is needed.

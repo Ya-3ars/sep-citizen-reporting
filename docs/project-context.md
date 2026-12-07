@@ -6,10 +6,14 @@ formatting is readable, Android rendering has focused methods, and web requests
 have a 25-second deadline with clear uncertain-outcome errors. All 41 backend,
 5 Android local, 15 device, 10 web and 2 browser checks passed during this review.
 The three optional Python orchestration helpers stay in Git but are excluded from
-the source ZIP through export-ignore. They are not application/build dependencies;
+the source ZIP. They are not application/build dependencies;
 do not port them unless separately requested. ../STARTUP.md uses direct Java/npm/
 Docker commands. node scripts/package-submission.mjs packages a clean committed
-revision into .run/submission/ and verifies contents/integrity. Historical HTML and
+revision into .run/submission/ and verifies contents/integrity. The author clarified
+that Quelltext means source only: android/, backend/, web/, compose.yaml and a
+standalone SOURCE-README.md. Reports, screenshots/evidence, plans, team/AI documents
+and scripts stay in Git and are excluded from the ZIP. Use the new
+city-reports-source-*.zip filename; earlier broader archives are superseded. Historical HTML and
 screenshots remain unchanged. Technical inspection is not independent human UAT.
 Code milestone 16f1b19 is published with passing backend/Android/web CI. All three
 components also built from a fresh extracted source ZIP with no Python files. See
@@ -89,6 +93,7 @@ Start here, then read the relevant contract/task in implementation-plan.md.
 | ../backend/README.md | PostgreSQL and backend local setup |
 | ../STARTUP.md | Short step-by-step startup/shutdown on the current Mac |
 | ../SUBMISSION.md | Reproducible source ZIP with all build inputs and no optional Python helpers |
+| ../SOURCE-README.md | Standalone setup/build/test instructions included in the source-only archive |
 | ../report/README.md | Report/presentation writing package; requirements, outline, diagrams, figures, evidence and remaining human work |
 
 **Source authority and theory**

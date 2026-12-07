@@ -1,8 +1,10 @@
 # Source code submission — City Reports
 
 The submitted application is Java (Android/backend) and JavaScript (staff website).
-Python is **not** a runtime or build dependency. Use [STARTUP.md](STARTUP.md) to run
-it directly with Java, npm and Docker/Compose.
+Python is **not** a runtime or build dependency. The archive is strictly for source
+inspection and local reproduction. Its only Markdown file is the standalone
+[SOURCE-README.md](SOURCE-README.md), with prerequisites and build/start/test commands.
+Report/presentation material and team documentation stay in the repository.
 
 ## Create the ZIP from the Git repository
 
@@ -14,35 +16,40 @@ node scripts/package-submission.mjs
 
 Requires Git, Node 24+ and unzip (available on this Mac). The script refuses a dirty
 working tree so recent edits cannot silently be omitted. It archives the exact HEAD
-revision, verifies the ZIP and prints the resulting path and SHA-256. Outputs go to
-.run/submission/, which is excluded from Git. This packaging command is for the Git
+revision using an explicit list of allowed paths, verifies the ZIP and prints its
+path and SHA-256. Outputs are .run/submission/city-reports-source-<revision>.zip.
+The adjacent JSON manifest is for our verification and is not inside the ZIP.
+This packaging command is for the Git
 checkout; the extracted application does not need Git to build or run.
 
-The ZIP contains a city-reports/ folder with:
+The ZIP contains a city-reports/ folder with exactly these top-level entries:
 
-- Android Java source, XML layouts/resources, Gradle wrapper and build configuration.
-- Backend Java source, Maven wrapper, PostgreSQL/Flyway migrations and tests.
-- Web JavaScript/JSX/CSS, npm lockfile, Vite configuration and tests.
-- Compose configuration, direct startup instructions, source documentation and
-  the report preparation material. That material is not the final report PDF.
+- android/: Java source/tests, XML/resources, Gradle wrapper and build configuration.
+- backend/: Java source/tests, Maven wrapper, PostgreSQL/Flyway migrations/configuration.
+- web/: JavaScript/JSX/CSS, tests, npm lockfile and Vite/Playwright/lint configuration.
+- compose.yaml: local persistent PostgreSQL service.
+- SOURCE-README.md: minimal standalone setup instructions without repository-only links.
 
-Only these three optional tools are excluded through .gitattributes export-ignore:
+App resources such as Android launcher icons and web/index.html are necessary
+application files and remain included. Component template READMEs and .gitignore
+files are excluded using .gitattributes.
 
-| Repository-only helper | Purpose | Replacement for the submitted application |
-|---|---|---|
-| scripts/dev.py | Convenience service launcher | Direct Docker, Maven/Java and npm commands in STARTUP.md |
-| scripts/demo-data.py | Add synthetic examples | Create reports through Android; no seed script needed |
-| scripts/qa-recovery.py | Orchestrate the recorded recovery/load experiment | Not needed for running/building the app; historical results and scripts/qa-http.mjs remain documented |
+Excluded entirely: docs/, report/, screenshots, diagrams, saved test results/logs,
+historical HTML overviews, TEAM-HANDOVER.md, AGENTS.md, the repository README/startup/
+packaging guides, .github/ and scripts/ (including all optional Python helpers).
+These remain in GitHub for team work and preparation of the separate report/slides.
 
-Their exclusion does not remove business logic, a database migration, build inputs
-or the Java/JavaScript test suites. GitHub's language bar still counts repository
+Exclusion removes no business logic, database migration, build input or Java/
+JavaScript test suite. GitHub's language bar still counts repository
 helper scripts; it is not an inventory of the submitted ZIP or of runtime features.
 XML, SQL, Gradle Kotlin DSL, JSON/YAML and supplied shell/batch wrappers remain needed
 configuration/schema/build files. There is no Kotlin application implementation.
 
 ## Before upload
 
-- Extract into a new folder and follow STARTUP.md. Initial dependency downloads
+- Use city-reports-source-*.zip. The earlier city-reports-*.zip archives included
+  report/screenshots and are superseded; do not submit those older packages.
+- Extract into a new folder and follow SOURCE-README.md. Initial dependency downloads
   require internet. Install JDK17, JDK25, Android SDK, Node 24+ and Docker/Compose.
 - The archive contains no database dump, personal Android local.properties,
   node_modules, build outputs or Git history. Reports are created at runtime.

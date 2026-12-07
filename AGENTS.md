@@ -28,6 +28,9 @@ The user wants implementation tasks concrete enough for cheaper models. Work in
 small reviewable steps. Ask about material ambiguities only after checking current
 decisions. Ordinary reversible implementation details can follow the written plan.
 Persist substantive decisions in the appropriate Markdown document.
+The submission ZIP is source only: android/, backend/, web/, compose.yaml and
+SOURCE-README.md. Use scripts/package-submission.mjs; exclude all report/evidence/
+planning/onboarding material and repository helpers. Keep that material in Git.
 
 When the user requests the whole application, continue through T01–T07 with
 build/test/fix/documentation checkpoints. Task boundaries are not requests for

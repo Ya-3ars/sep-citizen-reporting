@@ -6,3 +6,8 @@ backend/mvnw.cmd text eol=crlf
 scripts/dev.py export-ignore
 scripts/demo-data.py export-ignore
 scripts/qa-recovery.py export-ignore
+
+# The source package has its own standalone setup guide and needs no Git metadata.
+.gitignore export-ignore
+backend/README.md export-ignore
+web/README.md export-ignore

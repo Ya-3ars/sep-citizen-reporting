@@ -23,7 +23,9 @@ Follow [STARTUP.md](STARTUP.md) to start Docker/PostgreSQL, Java and npm directl
 Python is not required. Open http://127.0.0.1:5173. Android setup and repeatable
 checks are in [docs/demo.md](docs/demo.md). Stop Java/npm with Ctrl+C; retain the DB volume.
 Create the source ZIP with node scripts/package-submission.mjs from a clean, committed
-checkout. [SUBMISSION.md](SUBMISSION.md) explains its contents and excluded optional tools.
+checkout. It includes only application source/tests, build/database configuration and
+[SOURCE-README.md](SOURCE-README.md). [SUBMISSION.md](SUBMISSION.md) explains packaging;
+report material, screenshots and team documents stay outside the source ZIP.
 The [code-quality inspection](docs/code-review.md) records the review, cleanup,
 verified fixes and why the optional Python tools are absent from the ZIP.
 The local demo has no staff login and listens only on loopback. It is not a public
