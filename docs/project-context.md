@@ -19,6 +19,10 @@ Code milestone 16f1b19 is published with passing backend/Android/web CI. All thr
 components also built from a fresh extracted source ZIP with no Python files. See
 evidence/2026-12-07-submission-check.json for exact scope. Regenerate the archive
 after future changes; #36 remains In Progress until actual final submission.
+The source-only ZIP at 6a5e820 is published as the named asset on GitHub release
+source-6a5e820 (links in ../SUBMISSION.md). GitHub's automatic repository archives
+are broader and are not the selected source submission. Later documentation-only
+commits do not change this snapshot's application inputs.
 
 The second author-feedback round is implemented: upper Android
 content alignment, matching frames/display-only photo crop, stable GPS/status,

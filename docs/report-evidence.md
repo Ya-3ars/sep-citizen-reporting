@@ -435,3 +435,10 @@ test/resource files unchanged, plus the standalone README. A full archive compar
 and integrity/scope checks passed; details are in test-results.md and the dated
 source-only-package.json. This verifies packaging without claiming another execution
 of the unchanged application suites. Old broader archives are explicitly superseded.
+
+At the author's request, the 6a5e820 source ZIP was also published as an asset on
+[GitHub release source-6a5e820](https://github.com/Ya-3ars/sep-citizen-reporting/releases/tag/source-6a5e820).
+GitHub confirms an uploaded 224620-byte ZIP with SHA-256
+ea702329ea34f2f1b7192775b5edd1008b9934066077d311b020eb77ba0694f1, matching the verified
+local file. The release is a project snapshot, not the university submission.
+README/SUBMISSION distinguish the named asset from GitHub's broader automatic archives.

@@ -6,6 +6,12 @@ inspection and local reproduction. Its only Markdown file is the standalone
 [SOURCE-README.md](SOURCE-README.md), with prerequisites and build/start/test commands.
 Report/presentation material and team documentation stay in the repository.
 
+The verified 6a5e820 snapshot is available as a
+[direct ZIP download](https://github.com/Ya-3ars/sep-citizen-reporting/releases/download/source-6a5e820/city-reports-source-6a5e82090f85.zip)
+on the [GitHub release page](https://github.com/Ya-3ars/sep-citizen-reporting/releases/tag/source-6a5e820).
+Choose the named city-reports-source ZIP asset; GitHub's automatic “Source code”
+downloads contain the broader repository. Regenerate a snapshot after source changes.
+
 ## Create the ZIP from the Git repository
 
 Commit the final reviewed state first. From the repository root:

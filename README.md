@@ -26,6 +26,8 @@ Create the source ZIP with node scripts/package-submission.mjs from a clean, com
 checkout. It includes only application source/tests, build/database configuration and
 [SOURCE-README.md](SOURCE-README.md). [SUBMISSION.md](SUBMISSION.md) explains packaging;
 report material, screenshots and team documents stay outside the source ZIP.
+The verified source snapshot is also available as a
+[direct GitHub ZIP download](https://github.com/Ya-3ars/sep-citizen-reporting/releases/download/source-6a5e820/city-reports-source-6a5e82090f85.zip).
 The [code-quality inspection](docs/code-review.md) records the review, cleanup,
 verified fixes and why the optional Python tools are absent from the ZIP.
 The local demo has no staff login and listens only on loopback. It is not a public
