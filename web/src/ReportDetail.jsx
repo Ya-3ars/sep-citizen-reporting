@@ -54,13 +54,22 @@ export default function ReportDetail({ initial, onChange, onDelete, onClose, onE
   return <section className="detail" aria-labelledby="detail-title" aria-busy={busy}>
     <button className="text-button back" disabled={busy || !!draft} onClick={onClose}>Zurück zur Übersicht</button>
     <h2 id="detail-title" tabIndex="-1" ref={title}>Meldung {formatId(report.id)}</h2>
-    <div className="report-summary"><p>{categories[report.category]}</p><p>{statuses[report.status]}</p></div><p className="metadata">{formatDate(report.createdAt)}</p>
+    <div className="report-summary"><p>{categories[report.category]}</p><p>{statuses[report.status]}</p></div>
+    <div className="report-dates metadata"><p>{formatDate(report.createdAt)}</p>
+      <p className="edited-at">bearbeitet: {report.version === 0 ? 'original' : <time dateTime={report.updatedAt}>{formatDate(report.updatedAt)}</time>}</p></div>
+    <div className="actions detail-actions">{draft ? <>
+      <button key="save" type="submit" form="edit-report" className="primary" disabled={busy}>{busy ? 'Speichern …' : 'Speichern'}</button>
+      <button key="cancel" type="button" className="text-button" disabled={busy} onClick={() => { finishEditing(); setError(null); queueMicrotask(() => editButton.current?.focus()); }}>Abbrechen</button>
+    </> : <>
+      <button key="edit" type="button" className="primary" ref={editButton} disabled={busy} onClick={edit}>Bearbeiten</button>
+      <button key="delete" type="button" className="text-button danger" disabled={busy} onClick={() => { setError(null); setConfirm(true); }}>Meldung löschen</button>
+    </>}</div>
     {error && <div className="error" role="alert"><p><strong>Aktion nicht bestätigt</strong><br />{error.message}</p>
       {error.code === 'VERSION_CONFLICT' && <p>Die Meldung wurde inzwischen geändert. Ihre Eingaben bleiben hier erhalten.</p>}
       {error.status === 404 ? <button className="text-button" onClick={() => { finishEditing(); onDelete(report.id); }}>Zur Übersicht</button>
         : <button className="text-button" disabled={busy} onClick={reload}>Aktuellen Stand laden</button>}</div>}
-    {notice && <p role="status">{notice}</p>}
-    {draft ? <form onSubmit={save} noValidate>
+    <p className="visually-hidden" role="status">{notice}</p>
+    {draft ? <form id="edit-report" onSubmit={save} noValidate>
       <label htmlFor="edit-category">Kategorie</label>
       <select id="edit-category" required disabled={busy} value={draft.category} onChange={event => setDraft({ ...draft, category: event.target.value })}>
         {Object.entries(categories).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
@@ -73,15 +82,11 @@ export default function ReportDetail({ initial, onChange, onDelete, onClose, onE
       <select id="edit-status" required disabled={busy} value={draft.status} onChange={event => setDraft({ ...draft, status: event.target.value })}>
         {Object.entries(statuses).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
       </select>
-      <div className="actions"><button className="primary" disabled={busy}>{busy ? 'Wird gespeichert …' : 'Speichern'}</button>
-        <button type="button" className="text-button" disabled={busy} onClick={() => { finishEditing(); setError(null); queueMicrotask(() => editButton.current?.focus()); }}>Abbrechen</button></div>
     </form> : <><h3>Beschreibung</h3><p className="description">{report.description}</p></>}
     <h3>Ort</h3><div className="media-frame"><ReportMap latitude={report.latitude} longitude={report.longitude} />
     <p className="metadata coordinates">{report.latitude.toFixed(6)}, {report.longitude.toFixed(6)}</p></div>
     {report.photoUrl && <><h3>Foto</h3>{photoFailed ? <p className="error" role="status">Das Foto konnte nicht geladen werden. <button className="text-button" onClick={() => setPhotoFailed(false)}>Erneut laden</button></p>
       : <a className="media-frame photo-frame" href={report.photoUrl} target="_blank" rel="noreferrer" aria-label="Foto in voller Größe öffnen"><img className="report-photo" src={report.photoUrl} alt="Foto zur Meldung" onError={() => setPhotoFailed(true)} /></a>}</>}
-    {!draft && <div className="actions"><button className="primary" ref={editButton} disabled={busy} onClick={edit}>Bearbeiten</button>
-      <button className="text-button danger" disabled={busy} onClick={() => { setError(null); setConfirm(true); }}>Meldung löschen</button></div>}
     {confirm && <ConfirmDialog title={'Meldung ' + formatId(report.id) + ' löschen?'} busy={busy} confirmText="Meldung löschen" onConfirm={remove} onCancel={() => setConfirm(false)}>
       <p>Die Meldung und ihr Foto werden dauerhaft gelöscht.</p><p className="description">{report.description.slice(0, 180)}</p>
     </ConfirmDialog>}

@@ -67,10 +67,15 @@ public class MainActivity extends AppCompatActivity {
         // This focus sink only dismisses field/keyboard focus; it is not an interactive control.
         if(android.os.Build.VERSION.SDK_INT>=26) findViewById(R.id.content).setDefaultFocusHighlightEnabled(false);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main),(view,insets) -> {
-            var bars=insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
-            view.setPadding(bars.left,bars.top,bars.right,bars.bottom); return insets;
+            var bars=insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            boolean keyboard=insets.isVisible(WindowInsetsCompat.Type.ime());
+            view.setPadding(bars.left,bars.top,bars.right,keyboard ? insets.getInsets(WindowInsetsCompat.Type.ime()).bottom : 0);
+            View footer=findViewById(R.id.footer); footer.setVisibility(keyboard ? View.GONE : View.VISIBLE);
+            footer.setPadding(0,dp(8),0,dp(8)+bars.bottom); footer.setMinimumHeight(dp(40)+bars.bottom);
+            new androidx.core.view.WindowInsetsControllerCompat(getWindow(),view).setAppearanceLightNavigationBars(keyboard);
+            return insets;
         });
-        new androidx.core.view.WindowInsetsControllerCompat(getWindow(),findViewById(R.id.main)).setAppearanceLightNavigationBars(true);
+        ((TextView)findViewById(R.id.attribution)).setMovementMethod(android.text.method.LinkMovementMethod.getInstance());
         for(int id:new int[]{R.id.category_heading,R.id.description_heading,R.id.location_heading,R.id.photo_heading,R.id.submission_question,R.id.tracking_status})
             ViewCompat.setAccessibilityHeading(findViewById(id),true);
         lookup=new LocationLookup(this);
@@ -83,13 +88,39 @@ public class MainActivity extends AppCompatActivity {
     }
     private int dp(float value) { return Math.round(value*getResources().getDisplayMetrics().density); }
     private void sizeMedia(int available) {
-        // Keep ordinary portrait pages stationary; preserve a usable map and scroll on small/large-text screens.
-        float scale=getResources().getConfiguration().fontScale;
-        int mapHeight=Math.max(dp(140),Math.min(dp(280),available-dp(260*scale)));
-        int photoHeight=Math.max(dp(140),Math.min(dp(300),available-dp(230*scale)));
-        for(int[] value:new int[][]{{R.id.map,mapHeight},{R.id.preview,photoHeight}}) {
-            View v=findViewById(value[0]); if(v.getLayoutParams().height!=value[1]) { v.getLayoutParams().height=value[1]; v.requestLayout(); }
+        // Size all three frames together. Keyboard appearance must not resize the media.
+        var insets=ViewCompat.getRootWindowInsets(findViewById(R.id.main));
+        if(insets!=null && insets.isVisible(WindowInsetsCompat.Type.ime())) {
+            TextView footer=findViewById(R.id.footer);
+            int footerBody=Math.max(dp(40),textHeight(footer,getString(R.string.copyright),dp(200))+dp(16));
+            available+=insets.getInsets(WindowInsetsCompat.Type.ime()).bottom
+                    -insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom-footerBody;
         }
+        float scale=getResources().getConfiguration().fontScale;
+        int width=Math.max(dp(80),findViewById(R.id.content_scroll).getWidth()-dp(96));
+        int titleHeight=0,explanationHeight=0;
+        TextView title=findViewById(R.id.tracking_status), explanation=findViewById(R.id.tracking_explanation);
+        for(int id:new int[]{R.string.tracking_initial,R.string.status_open,R.string.status_progress,R.string.status_resolved})
+            titleHeight=Math.max(titleHeight,textHeight(title,getString(id),width));
+        for(int id:new int[]{R.string.explanation_open,R.string.explanation_progress,R.string.explanation_resolved})
+            explanationHeight=Math.max(explanationHeight,textHeight(explanation,getString(id),width));
+        int trackingMinimum=dp(88)+textHeight(findViewById(R.id.tracking_heading),getString(R.string.tracking_heading),width)
+                +titleHeight+explanationHeight;
+        int caption=Math.max(dp(48),textHeight(findViewById(R.id.remove_photo),getString(R.string.remove_photo),width)+dp(16));
+        int viewport=Math.max(dp(140),Math.min(dp(280),available-dp(245+175*scale)));
+        int frame=Math.max(trackingMinimum,viewport+dp(32)+caption);
+        viewport=frame-dp(32)-caption;
+        setHeight(R.id.map,viewport); setHeight(R.id.preview,viewport);
+        setHeight(R.id.coordinates,caption); setHeight(R.id.remove_photo,caption);
+        setHeight(R.id.map_frame,frame); setHeight(R.id.photo_frame,frame); setHeight(R.id.tracking_frame,frame);
+    }
+    private int textHeight(TextView view,String text,int width) {
+        return android.text.StaticLayout.Builder.obtain(text,0,text.length(),view.getPaint(),width)
+                .setIncludePad(view.getIncludeFontPadding()).build().getHeight();
+    }
+    private void setHeight(int id,int height) {
+        View view=findViewById(id);
+        if(view.getLayoutParams().height!=height) { view.getLayoutParams().height=height; view.requestLayout(); }
     }
     private void setupNavigation() {
         LinearLayout row=findViewById(R.id.steps);
@@ -109,7 +140,7 @@ public class MainActivity extends AppCompatActivity {
     }
     private void back() {
         hideKeyboard(); lookup.cancel();
-        if(model.busy()) return;
+        if(model.busy() || model.submitted()) return;
         if(model.locked()) { cancelReport(); return; }
         model.back();
     }
@@ -155,7 +186,7 @@ public class MainActivity extends AppCompatActivity {
         if(model.busy()) return;
         new androidx.appcompat.app.AlertDialog.Builder(this).setTitle("Meldung abbrechen?")
                 .setMessage(model.locked() ? "Die Meldung könnte bereits eingegangen sein. Notieren Sie die Tracking-ID "+model.formattedId()+". Eine neue Meldung kann ein Duplikat erzeugen."
-                        : "Ihre Eingaben werden verworfen. Die reservierte Tracking-ID wird nicht erneut vergeben.")
+                        : "Ihre Eingaben werden verworfen.")
                 .setNegativeButton("Zurück",null).setPositiveButton("Abbrechen",(dialog,which) -> model.reset()).show();
     }
     private void ensureMap() {
@@ -206,13 +237,15 @@ public class MainActivity extends AppCompatActivity {
         map.invalidate();
     }
     private void feedback(TextView view,String value) {
-        view.setText(value); view.setVisibility(value.isEmpty() ? View.GONE : View.VISIBLE);
+        view.setText(value); view.setVisibility(value.isEmpty() ? (view==locationFeedback ? View.INVISIBLE : View.GONE) : View.VISIBLE);
     }
     private void render() {
         rendering=true;
         int screen=model.screen();
         boolean wizard=screen>=ReportViewModel.CATEGORY && screen<=ReportViewModel.SUBMIT;
         for(int i=0;i<PANELS.length;i++) findViewById(PANELS[i]).setVisibility(i==screen ? View.VISIBLE : View.GONE);
+        ((LinearLayout)findViewById(R.id.content)).setGravity(screen==ReportViewModel.SUBMIT
+                ? Gravity.CENTER : Gravity.TOP|Gravity.CENTER_HORIZONTAL);
         findViewById(R.id.navigation).setVisibility(screen==ReportViewModel.HOME ? View.GONE : View.VISIBLE);
         findViewById(R.id.steps).setVisibility(wizard ? View.VISIBLE : View.INVISIBLE);
         Button next=findViewById(R.id.next); next.setVisibility(wizard ? View.VISIBLE : View.INVISIBLE);
@@ -220,9 +253,10 @@ public class MainActivity extends AppCompatActivity {
         next.setTextColor(ContextCompat.getColor(this,model.stepValid() ? R.color.ink : R.color.secondary));
         next.setEnabled(!model.busy());
         ViewCompat.setStateDescription(next,model.stepValid() ? null : "Noch nicht verfügbar");
-        findViewById(R.id.back).setEnabled(!model.busy());
+        Button back=findViewById(R.id.back); back.setEnabled(!model.busy() && !model.submitted());
+        back.setTextColor(ContextCompat.getColor(this,back.isEnabled() ? R.color.ink : R.color.secondary));
         TextView navHint=findViewById(R.id.nav_hint); navHint.setText(model.text("navHint"));
-        navHint.setVisibility(wizard ? View.VISIBLE : View.GONE);
+        navHint.setVisibility(wizard ? View.VISIBLE : View.INVISIBLE);
         ((LinearLayout)findViewById(R.id.steps)).setContentDescription("Schritt "+screen+" von 5");
         for(int i=0;i<dots.length;i++) {
             int size=dp(i+1==screen ? 10 : 6); var params=dots[i].getLayoutParams(); params.width=size; params.height=size; dots[i].setLayoutParams(params);
@@ -272,9 +306,9 @@ public class MainActivity extends AppCompatActivity {
             case "OPEN": title=getString(R.string.status_open); explanation=getString(R.string.explanation_open); break;
             case "IN_PROGRESS": title=getString(R.string.status_progress); explanation=getString(R.string.explanation_progress); break;
             case "RESOLVED": title=getString(R.string.status_resolved); explanation=getString(R.string.explanation_resolved); break;
-            default: if(title.isEmpty()) title="Bitte Ticketnummer eingeben";
+            default: if(title.isEmpty()) title=getString(R.string.tracking_initial);
         }
-        ((TextView)findViewById(R.id.tracking_status)).setText("Status:\n"+title);
+        ((TextView)findViewById(R.id.tracking_status)).setText(title);
         feedback(findViewById(R.id.tracking_explanation),explanation);
     }
     private void updateMapLifecycle() {

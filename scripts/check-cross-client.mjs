@@ -22,11 +22,11 @@ try {
   await page.getByLabel('Kategorie',{exact:true}).selectOption('POLLUTION');
   await page.getByLabel('Status',{exact:true}).selectOption('IN_PROGRESS');
   await page.getByRole('button',{name:'Speichern',exact:true}).click();
-  await page.getByText('Änderungen gespeichert.').waitFor();
+  await page.getByRole('status').filter({hasText:'Änderungen gespeichert.'}).waitFor();
   await page.getByRole('button',{name:'Bearbeiten',exact:true}).click();
   await page.getByLabel('Status',{exact:true}).selectOption('RESOLVED');
   await page.getByRole('button',{name:'Speichern',exact:true}).click();
-  await page.getByText('Änderungen gespeichert.').waitFor();
+  await page.getByRole('status').filter({hasText:'Änderungen gespeichert.'}).waitFor();
   const edited=await (await context.request.get(path)).json(); assert.equal(edited.status,'RESOLVED'); assert.equal(edited.category,'POLLUTION');
   await page.getByRole('button',{name:'Meldung löschen',exact:true}).click();
   await page.getByRole('dialog').getByRole('button',{name:'Abbrechen'}).click(); assert((await context.request.get(path)).ok());

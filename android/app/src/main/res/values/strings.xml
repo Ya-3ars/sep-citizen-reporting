@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">City Reports</string>
+    <string name="home_intro">Lassen Sie\nuns loslegen\n<b>…</b></string>
+    <string name="copyright">© 2026</string>
     <string name="start_report">Meldung erfassen</string>
     <string name="start_tracking">Meldung verfolgen</string>
     <string name="back">zurück</string><string name="next">weiter</string><string name="finish">fertig</string>
@@ -10,14 +12,15 @@
     <string name="description_hint">Bitte beschreiben Sie knapp, was Sie melden möchten …</string>
     <string name="location_required">Ort *</string>
     <string name="map_description">Karte: Tippen Sie auf den Ort der Meldung.</string>
-    <string name="attribution">© OpenStreetMap-Mitwirkende · openstreetmap.org/copyright</string>
+    <string name="attribution"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a></string>
     <string name="use_location">Standort verwenden</string>
     <string name="photo">Foto (optional)</string>
     <string name="pick_photo">Auswählen</string><string name="take_photo">Aufnehmen</string>
     <string name="remove_photo">entfernen</string><string name="photo_preview">Vorschau des ausgewählten Fotos</string>
     <string name="submit">Abschicken</string><string name="cancel">Abbrechen</string>
     <string name="tracking_id">Tracking-ID</string><string name="tracking_hint">000000</string>
-    <string name="tracking_initial">Status:\nBitte Ticketnummer eingeben</string>
+    <string name="tracking_heading">Status:</string>
+    <string name="tracking_initial">Bitte Ticketnummer eingeben</string>
     <string name="status_open">Offen</string><string name="status_progress">In Bearbeitung</string><string name="status_resolved">Erledigt</string>
     <string name="explanation_open">Wir werden uns Ihrem Problem bald annehmen. Solange bitten wir um Ihre Geduld.</string>
     <string name="explanation_progress">Wir kümmern uns aktuell um Ihr Problem. Sie können mit der schnellstmöglichen Lösung rechnen.</string>

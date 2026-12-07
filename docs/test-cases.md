@@ -96,7 +96,7 @@ TC-3.4/TC-4.4 and QA-05. Expected behavior is accurate feedback and consistent d
 
 | ID | Setup/input | Action | Expected behavior |
 |---|---|---|---|
-| TC-1.11 | Empty Android draft; all four categories | Navigate required steps, switch radio choice, back/recreate, skip photo, cancel | One category only; required gating and grey hint; retained draft; optional photo; confirmed discard; ordinary portrait fits |
+| TC-1.11 | Empty Android draft; all four categories | Navigate required steps, switch radio choice, back/recreate, skip photo, cancel | One category only; required gating and grey hint; retained draft; optional photo; confirmed discard; ordinary portrait fits; common top anchors and matching map/photo/tracking frames; GPS feedback does not move controls |
 | TC-1.12 | Stable draft UUID; reservation retry/concurrency; sequence boundary | Reserve, lose response/retry, submit, delete/retry | Same six-digit ID before/after submit and on staff UI; no duplicate; gaps never reused; submitted deletion retires UUID;999999 accepted, next allocation503 |
 | TC-5.1 | Existing report | Enter six digits; staff sets each status and look up again | Automatic lookup; only status/explanation shown, endpoint returns exactly status and no-store |
 | TC-5.2 | Missing, reserved-only, or deleted ID | Look up | Not-found feedback, no private report content |
@@ -106,3 +106,10 @@ TC-3.4/TC-4.4 and QA-05. Expected behavior is accurate feedback and consistent d
 TC-1.3/1.4 now trigger at weiter on the location/description screen. TC-1.5 also
 covers failed reservation with preserved draft/UUID. TC-1.10 retains the success
 receipt until fertig; the new reservation ledger prevents recreation after deletion.
+
+Second feedback-round regression: TC-1.11 also checks equal media viewports, preview
+crop without upload mutation, and keyboard/footer transitions. TC-1.12 verifies
+visible/system Back cannot leave an accepted receipt and fertig can. TC-5.1 checks
+that Status: remains anchored through results. TC-3.1/3.2 include the stationary
+read/edit action row and original/latest edit timestamp after switching/reloading.
+See LayoutStabilityTest, SubmissionIntegrationTest and web/e2e/reports.spec.js.

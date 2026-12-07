@@ -62,6 +62,10 @@ public class SubmissionIntegrationTest {
                     assertFalse(model.locked()); assertFalse(model.hasPosition()); assertEquals("",model.text("description")); message.set(model.formattedId()); });
                 id=Long.parseLong(message.get()); assertEquals(reserved[0],id.longValue());
                 scenario.onActivity(a -> { var model=new ViewModelProvider(a).get(ReportViewModel.class);
+                    assertFalse(a.findViewById(R.id.back).isEnabled());
+                    model.back(); assertEquals(ReportViewModel.SUBMIT,model.screen());
+                    a.getOnBackPressedDispatcher().onBackPressed();
+                    assertEquals(ReportViewModel.SUBMIT,model.screen()); assertTrue(model.submitted());
                     assertTrue(model.stepValid()); model.next(); assertEquals(ReportViewModel.HOME,model.screen());
                     model.showTracking(); model.trackingInput(ReportViewModel.formatId(reserved[0])); });
                 await(scenario,model -> model.text("trackingStatus").equals("OPEN"));

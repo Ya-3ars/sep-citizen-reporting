@@ -167,7 +167,8 @@ are Offen / In Bearbeitung / Erledigt for OPEN / IN_PROGRESS / RESOLVED.
 
 ## Android citizen layout
 
-Home offers Meldung erfassen / Meldung verfolgen. Reporting has five centered
+Home has the user-requested large, left-aligned “Lassen Sie” / “uns loslegen” / bold
+ellipsis, followed by Meldung erfassen / Meldung verfolgen. Reporting has five horizontally centered
 steps: category, description, map/location, optional photo, confirmation. Center the
 City Reports masthead above a thin rule on every screen. Under it use zurück, five
 fixed-width dot cells and weiter; active dot grows inside its cell. Reserve hint
@@ -175,7 +176,9 @@ height below the dots so validation does not move navigation. Required-step weit
 is grey but tappable to explain “Diese Angabe\nist verpflichtend”. Fertig is unavailable
 until acceptance, then returns home. Back preserves draft; cancel confirms discard.
 
-Use24dp side margins and centered content in remaining screen height. Ordinary
+Use24dp side margins and a common top anchor24dp below the reserved navigation
+hint area. Center horizontally; only sparse confirmation/receipt remains vertically
+centered. Tracking reserves the same navigation hint space. Ordinary
 portrait must fit without page scrolling. Small/landscape screens, keyboard and
 enlarged text may scroll for accessibility (explicit user approval). Long description
 text scrolls within the bounded multiline input. Hide the keyboard when navigating.
@@ -184,13 +187,23 @@ Map and photo use a black1dp frame with16dp white internal padding and a wider
 bottom area. Map coordinates alone are centered there, attribution outside the frame.
 GPS stays a separate button; initial viewport is not a selected location. Map/photo
 height adapts to available space, preserving a usable minimum on constrained screens.
-Photo starts empty white; keep image aspect ratio and padding. Center entfernen in
+Map, photo and tracking outer frames share dimensions at a given viewport/text size.
+The map and photo viewports match too. Photo starts empty white; center-crop only
+the displayed preview, preserving white padding and the complete prepared upload. Center entfernen in
 bottom padding only when a photo exists. Aufnehmen/Auswählen share one equal-width
-row matching the frame width. Optional photo may be skipped.
+row matching the frame width. Optional photo may be skipped. Reserve GPS feedback height so progress/success
+messages do not move the map or location action. Frames do not resize when the
+keyboard opens; constrained content remains scrollable. Size tracking for the longest
+status explanation at the current font size. Anchor “Status:” independently at the
+top of its frame. A slim black footer contains white © 2026, incorporates the system
+navigation inset, and hides while the keyboard is open.
 
 Confirmation displays the reserved tracking ID before submission and the same ID
 in the receipt afterward. Black submit and white cancel are equal-sized. Hide cancel
-after success; keep Abgeschickt and enable fertig. Preserve uncertain retry snapshots.
+after success; keep Abgeschickt and enable fertig. Visible zurück is grey/inactive;
+system Back also stays on the receipt. Only fertig leaves. Ordinary cancellation
+says inputs will be discarded; reserve technical uncertainty copy for uncertain
+submissions. Preserve uncertain retry snapshots.
 Tracking has zurück without dots/next, a centered framed status/explanation, and one
 six-digit numeric input (grey000000 hint). No lookup button; debounce complete input,
 IME Done retries. Clear obsolete results immediately when input changes.
@@ -219,9 +232,13 @@ or horizontal scrolling for the main workflow.
 
 Center detail content and actions; category/status are24px plain text, date smaller.
 Use the padded black frame sparingly for map/photo, with coordinates inside the map
-frame bottom padding. Detail groups report ID/category/status/date, description, map, photo, and actions
-under clear serif headings. Editing offers category, description, and status, then
-Speichern and Abbrechen. Display dates using German formatting and local time.
+frame bottom padding. Detail groups report ID/category/status/date, a persistent grey
+“bearbeitet: original” (version0) or latest updatedAt, one action row, then description
+or form, map and photo. Bearbeiten/Meldung löschen and Speichern/Abbrechen share
+the same row immediately below date/edit time, keeping their positions stable when
+the form expands. Editing offers category, description and status. Save success is
+announced in an accessible live region; no transient visible success paragraph shifts
+the layout. The saved edit time persists across report switching and reload. Display dates using German formatting and local time.
 Keep natural-colour map/photo rectangles and preserve image aspect ratios.
 
 A square confirmation dialog returns focus to its trigger when cancelled. If deletion

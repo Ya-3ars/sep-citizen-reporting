@@ -55,3 +55,20 @@ The ID is formatted consistently in table, detail and delete confirmation.
 4. Update current requirements/UI/test/UAT/demo records, GitHub tasks and report evidence;
    coherent commits, CI and clean tree. This is actual user feedback leading to rework,
    not a fabricated volunteer session.
+
+## Second feedback round — spacing and stable controls
+
+Approved2026-12-07; detailed requests/clarifications and screenshots are in
+[user-feedback.md](user-feedback.md), F2-01–12. This refines presentation without
+changing API/schema. Ordinary Android pages share a top anchor and horizontal
+centering; submission may stay vertically centered. Map/photo/tracking frames and
+map/photo viewports match; photo cropping affects display only. GPS reserves message
+space, tracking anchors Status: independently, and the slim footer reads © 2026
+(hidden for the keyboard). Home has the requested left-aligned introduction. Only
+fertig leaves a successful receipt, including system Back. Remove the ordinary
+cancellation's reservation detail while preserving uncertain-outcome guidance.
+
+Staff actions share one row below created/edit timestamps. Existing version and
+updatedAt distinguish original from edited reports; retain accessible save feedback.
+No new DB field or migration is required. The UI guideline carries exact placement.
+Preserve prior screenshots; capture this round in evidence/feedback-round-2/.

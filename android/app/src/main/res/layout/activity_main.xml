@@ -18,9 +18,11 @@
     <ScrollView android:id="@+id/content_scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
         android:fillViewport="true" android:overScrollMode="ifContentScrolls" android:scrollbars="none">
         <LinearLayout android:id="@+id/content" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="vertical" android:gravity="center" android:padding="24dp" android:focusableInTouchMode="true">
+            android:orientation="vertical" android:gravity="top|center_horizontal" android:padding="24dp" android:focusableInTouchMode="true">
 
             <LinearLayout android:id="@+id/screen_home" style="@style/FlowPanel">
+                <TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="start" android:textSize="48sp" android:text="@string/home_intro" android:layout_marginBottom="48dp"/>
                 <androidx.appcompat.widget.AppCompatButton android:id="@+id/start_report" style="@style/QuietButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/start_report"/>
                 <androidx.appcompat.widget.AppCompatButton android:id="@+id/start_tracking" style="@style/QuietButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/start_tracking"/>
             </LinearLayout>
@@ -47,16 +49,16 @@
 
             <LinearLayout android:id="@+id/screen_location" style="@style/FlowPanel" android:visibility="gone">
                 <TextView android:id="@+id/location_heading" style="@style/StepHeading" android:text="@string/location_required"/>
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                <LinearLayout android:id="@+id/map_frame" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
                     android:orientation="vertical" android:gravity="center" android:padding="16dp" android:background="@drawable/frame">
                     <org.osmdroid.views.MapView android:id="@+id/map" android:layout_width="match_parent" android:layout_height="260dp" android:contentDescription="@string/map_description"/>
                     <TextView android:id="@+id/coordinates" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:minHeight="48dp" android:gravity="center" android:paddingTop="8dp" android:textSize="16sp" android:accessibilityLiveRegion="polite"/>
                 </LinearLayout>
-                <TextView style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/attribution"
-                    android:gravity="center" android:textSize="14sp" android:autoLink="web" android:layout_marginTop="8dp"/>
+                <TextView android:id="@+id/attribution" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/attribution"
+                    android:gravity="center" android:textSize="14sp" android:textColorLink="@color/ink" android:layout_marginTop="8dp"/>
                 <androidx.appcompat.widget.AppCompatButton android:id="@+id/location" style="@style/QuietButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/use_location" android:layout_marginTop="16dp"/>
-                <TextView android:id="@+id/location_feedback" style="@style/FlowFeedback" android:textColor="@color/secondary"/>
+                <TextView android:id="@+id/location_feedback" style="@style/FlowFeedback" android:minLines="3" android:gravity="top|center_horizontal" android:visibility="invisible" android:textColor="@color/secondary"/>
                 <TextView android:id="@+id/tile_feedback" style="@style/FlowFeedback" android:textColor="@color/error"/>
             </LinearLayout>
 
@@ -64,9 +66,9 @@
                 <TextView android:id="@+id/photo_heading" style="@style/StepHeading" android:text="@string/photo"/>
                 <LinearLayout android:id="@+id/photo_frame" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:orientation="vertical" android:gravity="center" android:padding="16dp" android:background="@drawable/frame" android:layout_marginTop="16dp">
-                    <ImageView android:id="@+id/preview" android:layout_width="match_parent" android:layout_height="240dp" android:scaleType="fitCenter" android:contentDescription="@string/photo_preview"/>
+                    <ImageView android:id="@+id/preview" android:layout_width="match_parent" android:layout_height="260dp" android:scaleType="centerCrop" android:contentDescription="@string/photo_preview"/>
                     <androidx.appcompat.widget.AppCompatButton android:id="@+id/remove_photo" style="@style/TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp" android:text="@string/remove_photo" android:visibility="invisible"/>
+                        android:text="@string/remove_photo" android:visibility="invisible"/>
                 </LinearLayout>
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:baselineAligned="false">
                     <androidx.appcompat.widget.AppCompatButton android:id="@+id/take_photo" style="@style/QuietButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/take_photo" android:layout_marginEnd="8dp"/>
@@ -85,8 +87,9 @@
             </LinearLayout>
 
             <LinearLayout android:id="@+id/screen_tracking" style="@style/FlowPanel" android:visibility="gone">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="260dp"
-                    android:orientation="vertical" android:gravity="center" android:background="@drawable/frame" android:padding="24dp">
+                <LinearLayout android:id="@+id/tracking_frame" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:gravity="top|center_horizontal" android:background="@drawable/frame" android:padding="24dp">
+                    <TextView android:id="@+id/tracking_heading" style="@style/StepHeading" android:text="@string/tracking_heading" android:layout_marginBottom="16dp"/>
                     <TextView android:id="@+id/tracking_status" style="@style/StepHeading" android:text="@string/tracking_initial" android:accessibilityLiveRegion="polite"/>
                     <TextView android:id="@+id/tracking_explanation" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:gravity="center" android:layout_marginTop="24dp" android:visibility="gone" android:accessibilityLiveRegion="polite"/>
@@ -101,4 +104,7 @@
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
+    <TextView android:id="@+id/footer" style="@style/Body" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="40dp" android:paddingTop="8dp" android:paddingBottom="8dp" android:gravity="center"
+        android:text="@string/copyright" android:textSize="14sp" android:textColor="@color/paper" android:background="@color/ink"/>
 </LinearLayout>

@@ -59,10 +59,12 @@ demonstrates citizen creation rather than relying solely on preloaded examples.
 1. Citizen: Meldung erfassen → Defekt → weiter → description → weiter → map tap.
    Optionally use Standort verwenden and correct the point. Weiter → take/select a
    photo (or skip) → weiter. Note the reserved six-digit ID, submit and show the same
-   ID in the receipt. Fertig → Meldung verfolgen → enter all six digits to show Offen.
+   ID in the receipt. Both back controls stay on the receipt; only fertig leaves.
+   Fertig → Meldung verfolgen → enter all six digits to show Offen.
 2. Staff: Aktualisieren, open that report, inspect description/map/photo.
 3. Bearbeiten: correct category/description, choose In Bearbeitung, save. Then mark
-   Erledigt. Look up the same ID on Android after each change (keyboard Done retries).
+   Erledigt. The action row stays in place while editing; bearbeitet changes from
+   original to the saved time and survives reopening. Look up the same ID on Android after each change (keyboard Done retries).
    Android shows only the status and explanation; staff sees the report content.
 4. Start deletion and cancel once; the report stays. Confirm deletion; it disappears.
    Tracking now reports no matching report. Never reuse the deleted ID.

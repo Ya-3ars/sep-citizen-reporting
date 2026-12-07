@@ -1,6 +1,7 @@
 # Human acceptance and usability session kit
 
-Status: prepared; no volunteer sessions or feedback claimed. QA-04/QA-09 and T08
+Status: prepared; no volunteer sessions claimed. The project author’s actual
+working-app feedback and resulting two refinement rounds are in user-feedback.md. QA-04/QA-09 and T08
 remain pending. Run after the technical checks in test-results.md. Recruit two
 volunteers, ideally one citizen role and one staff role; swap roles if possible.
 Use participant codes P01/P02 and synthetic report content. Ask before recording
@@ -21,11 +22,11 @@ before the unaided attempt. If help is needed, record exactly what was supplied.
 | Citizen | Start another report without a photo; first try without selecting a place | Optional-photo understanding, location validation and recovery |
 | Citizen | Decline location permission and still report the place | Manual fallback, feedback, confidence in selected point |
 | Citizen | Rotate while drafting, then complete the report | State retention, readable centered screens, keyboard; scrolling only when needed on constrained screens |
-| Citizen | Note the number on confirmation; submit, finish and track that number from home | Shared ID comprehension, success receipt, six-digit input and automatic status lookup |
+| Citizen | Note the number on confirmation; submit, finish and track that number from home | Shared ID comprehension, receipt exit via fertig only, six-digit input and automatic status lookup |
 | Citizen | Track again after staff changes status; try an unknown number | Status meaning, useful feedback, absence of private report details |
 | Citizen | Go back between steps, then cancel a draft at confirmation | Required-step feedback, retained fields, cancellation confidence |
 | Staff | Find the citizen’s report and explain its location/photo | Overview scanning, detail navigation, map interpretation |
-| Staff | Correct category and description, mark In Bearbeitung, then Erledigt | Editing clarity, save feedback, status understanding |
+| Staff | Correct category and description, mark In Bearbeitung, then Erledigt | Editing clarity, stationary action row, persistent bearbeitet timestamp, status understanding |
 | Staff | Start deletion, cancel it, then delete deliberately | Confirmation understanding, cancellation confidence, outcome visibility |
 | Staff | With the moderator’s second tab changing the same report, try saving yours | Conflict comprehension, draft preservation, reload choice |
 

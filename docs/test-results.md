@@ -345,3 +345,45 @@ and the API/site are running through scripts/dev.py --no-build. No tracked HTML
 changed relative to the prior0c03e0a handoff. The dated
 [Kanban snapshot](evidence/2026-12-07-kanban-handoff.json) records technical completion
 separately from pending human UAT/final-report work.
+
+
+## 2026-12-07 — Second author-feedback refinement
+
+**Affected checks passed.** Android five local unit tests, fifteen API37 device
+tests, lint and debug build; web six component/unit tests, lint, production build
+and two real Chrome browser scenarios. [Machine-readable summary](evidence/feedback-round-2/verification.json).
+No backend/schema changes were necessary; prior41-test/SpotBugs/recovery evidence
+is retained and was not rerun for this presentation-only change.
+
+LayoutStabilityTest checks common upper anchors, equal map/photo/tracking frames,
+equal media viewports, no normal-portrait scrolling, unchanged map/action positions
+after GPS feedback, stable Status: heading through all results, footer hiding for
+the IME and constant frame size. SubmissionIntegrationTest verifies both photo and
+no-photo receipts ignore visible/system Back and fertig returns home; prepared
+landscape images remain1600×800 rather than being cropped for upload. Existing
+navigation/state/retry/GPS/image tests remain green.
+
+The browser regression compares Bearbeiten/Speichern bounding boxes and verifies
+bearbeitet: original versus persisted updatedAt after editing, switching reports
+and reloading. The first browser run caught unintended immediate submission: React
+reused the clicked read-mode button as the form's submit control before the browser
+completed its default action. Separate keyed controls with explicit types fixed it;
+the full lifecycle/failure scenarios passed on retest. Accessible save announcements
+remain in a visually hidden live region. Screenshot paths now preserve prior evidence.
+
+**Actual device/browser walkthrough.** Synthetic report000062 used the emulator's
+real camera, matching map/photo viewports and visible white padding. Actual GPS
+success preserved map/location-action bounds. Confirmation and receipt shared000062;
+system Back stayed on the receipt. Chrome displayed the captured image, saved
+In Bearbeitung and showed permanent edit metadata; Android tracked Offen then
+In Bearbeitung with unchanged Status: bounds. Deletion removed only this fixture;
+report/photo/status then returned404. Original application records22/23/49 and their
+versions4/3/6 were retained. Historical HTML and earlier screenshots were untouched.
+
+The updated home, normal portrait steps, receipt, tracking and staff read/edit/save
+screens were visually inspected. Font1.5 portrait retained the full status explanation;
+landscape scrolling reached the numeric input. Default portrait/font1.0 were restored.
+Screenshots are indexed in [user-feedback.md](user-feedback.md), with extra enlarged/
+landscape captures in evidence/feedback-round-2/. Physical/API24 runtime, comprehensive
+screen-reader evaluation and independent volunteer UAT remain unverified. This is
+technical regression plus real author feedback, not a fabricated participant session.

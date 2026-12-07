@@ -308,3 +308,28 @@ passed for7603aa0 (links in test-results.md). The
 [rework Kanban snapshot](evidence/2026-12-07-kanban-handoff.json) records delivery and
 pending human coursework. Historical HTML remains untouched. Future sessions should
 start from project-context.md and rework-plan.md.
+
+
+### E-014 — Second author-feedback round, 2026-12-07
+
+The project author clarified that centering meant horizontal alignment and identified
+moving GPS/status content, inconsistent media sizes, duplicate receipt navigation,
+moving staff actions and temporary save feedback. [user-feedback.md](user-feedback.md)
+records both rounds, exact agreed behavior and immutable historical screenshot links.
+Codex implemented/inspected/tested this round; the author supplied the feedback and
+clarifications. Independent volunteer acceptance remains pending.
+
+Shared Android frame measurements and top anchors keep ordinary pages consistent;
+image cropping affects only display. Reserved GPS space and a separate status heading
+prevent movement. Keyboard insets hide the © 2026 footer without resizing media.
+After successful submission only fertig leaves the receipt. Staff actions share a
+fixed row; existing updatedAt/version provide persistent edit feedback with no schema
+change. Accessible live save announcements remain available.
+
+This supplies requirements clarification, iterative GUI design (Dorrhauer SE109–116),
+component/integration/system regression and validation evidence (SE145–167). Browser
+testing found immediate submission when React reused the read-mode button as a submit
+button; separate keyed controls fixed it and both browser scenarios passed. Selected
+before/after pairs and actual verification are in user-feedback.md/test-results.md.
+A screenshot is evidence of implementation; improved usability still requires the
+user’s next review or volunteer observations. Historical HTML/screenshots are retained.

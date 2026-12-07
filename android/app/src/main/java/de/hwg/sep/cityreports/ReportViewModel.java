@@ -81,8 +81,7 @@ public class ReportViewModel extends AndroidViewModel {
     }
     public void home() { cancelTracking(); state.set("screen",HOME); state.set("navHint",""); changed(); }
     public void back() {
-        if(busy() || locked()) return;
-        if(submitted()) { reset(); return; }
+        if(busy() || locked() || submitted()) return;
         if(screen()==TRACKING || screen()==CATEGORY) { home(); return; }
         if(screen()>CATEGORY && screen()<=SUBMIT) setStep(screen()-1);
     }

@@ -1,10 +1,12 @@
 # Project context
 
-Updated 2026-12-07. Approved rework is implemented: guided Android reporting,
-shared reserved IDs, status-only tracking and revised staff layout. See rework-plan.md
-for the change contract and test-results.md for current evidence. Backend milestone
-0f0d938 and client/QA milestone7603aa0 are published; backend/Android/web CI all passed.
-Technical rework is complete. Next work is human UAT (T08) and final coursework (T09).
+Updated 2026-12-07. The second author-feedback round is implemented: upper Android
+content alignment, matching frames/display-only photo crop, stable GPS/status,
+receipt Back lock and © 2026 footer; fixed staff actions and persistent edit time.
+See user-feedback.md for both real feedback rounds and before/after screenshots.
+Original flow/tracking milestones0f0d938/7603aa0 remain the backend/client baseline.
+Current technical verification is in test-results.md; human UAT(T08) and final
+coursework(T09) remain separate pending activities.
 Start here, then read the relevant contract/task in implementation-plan.md.
 
 **Current decisions**
@@ -54,6 +56,7 @@ Start here, then read the relevant contract/task in implementation-plan.md.
 | test-plan.md | Lecture test taxonomy, QA-01–10, tools, data, execution criteria |
 | test-results.md | Actual executions and future result-record format |
 | report-evidence.md | Required task wrap-up, report coverage, decision/contribution evidence and artifact index |
+| user-feedback.md | Actual project-author feedback, approved responses, historical and current screenshots |
 | ui-guidelines.md | User-selected retro/serif style, visual tokens, client layouts, accessibility and early review |
 | map-compatibility.md | Android dependency feasibility evidence and decision |
 | tech-stack.md | Technology explanations for team understanding and the report |
@@ -82,11 +85,15 @@ Code and actual test runs establish what has been implemented.
 **Implementation snapshot**
 
 T01–T07 were technically completed on2026-12-06 (7d243bb; three CI jobs passed).
-The2026-12-07 rework adds five centered citizen steps, four category radios, framed
+The2026-12-07 rework adds five horizontally centered citizen steps, four category radios, framed
 map/photo, pre-submit ID reservation, retained receipt and a separate tracking route.
 Normal portrait fits; small/landscape/keyboard/enlarged text can scroll. Required-step
 next is grey but explains invalid input. Fertig becomes available only after acceptance.
-Home/back preserve drafts; explicit cancellation confirms discard. Legacy saved draft
+Ordinary pages now share upper content alignment; confirmation stays centered.
+Map/photo/tracking share dimensions, preview cropping preserves the upload, and GPS
+feedback/Status: labels stay anchored. A slim © 2026 footer hides for the keyboard.
+Home/back preserve drafts; explicit cancellation confirms discard. Only fertig exits
+a successful receipt; visible/system Back do nothing there. Legacy saved draft
 categories/UUIDs and restored receipts are retained; restored tracking refreshes.
 
 Java17/Spring Boot3.3.5 uses persistent PostgreSQL16, Flyway V1/V2 and JPA validation.
@@ -101,15 +108,18 @@ Runtime tested on Medium_Phone_API_37.0. API base http://127.0.0.1:8080 through 
 reverse. Reapply reverse after cold boot. OSMDroid is archived; API24 and physical
 runtime remain unverified. React19/Vite8 uses relative /api proxy and responsive
 register/detail, all four editable categories and padded shared IDs. Detail/masthead
-are centered, map/photo framed; table columns Meldung/Status/Eingang/Kategorie.
+are centered, map/photo framed; table columns Meldung/Status/Eingang/Kategorie. The staff action row stays below
+date/edit time in both modes; version0 means bearbeitet: original, otherwise show
+updatedAt. No second-round backend/schema change was necessary.
 
-Current verification: 41 backend tests + SpotBugs; 5 Android local unit tests + 14 device
+Current verification: 41 backend tests + SpotBugs; 5 Android local unit tests + 15 device
 tests + lint; 6 web component/unit tests, 2 browser scenarios + lint/build. Device checks
 cover gating/back/cancel, map lifecycle/GPS, photo/no-photo API submission, lost
 responses, restored state and obsolete tracking callbacks. Actual camera/Chrome/
 Android tracking walkthrough and screenshots are in dated evidence. Bounded
 load/security/recovery checks were rerun on2026-12-07, now including the reservation
 ledger and unfinished allocation after restart/restore. See dated JSON results.
+Author feedback is recorded in user-feedback.md; it is not independent volunteer UAT.
 Human UAT, physical-device testing and full assistive-technology evaluation remain pending.
 
 README.md and demo.md give startup/verification. scripts/dev.py starts existing Compose
